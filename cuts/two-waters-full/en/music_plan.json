@@ -1,0 +1,47 @@
+{
+  "timebase": "Full-film seconds; stereo 48000 Hz; all source intervals are half-open.",
+  "sources": {
+    "principal": {
+      "filename": "videoplayback (1).m4a",
+      "sha256": "698348dc1c9e831b080db32596e4a4f4973edf932ab78b66e1bcc54f8fc8c5c4",
+      "credit": "Flowing Streams / 流水 · guqin. Project-supplied principal recording. NASA's Voyager music catalogue credits Guan Pinghu (Kuan P’ing-hu).",
+      "catalogue": "https://science.nasa.gov/mission/voyager/golden-record-contents/sounds/",
+      "guide": "Huang Quanfeng, Listening to Chinese Music, pp. 33–34. The guide places the beginnings of sections VII and IX at about 4:55 and 6:30, respectively; these are orientation points."
+    },
+    "comparison": {
+      "filename": "videoplayback.m4a",
+      "sha256": "3b8d7fd7c1c88d37e846d408077ec743d73bb9f6ec7c68ef3334e590006d2ae4",
+      "credit": "Classroom comparison recording / 课堂比较录音 · a second performance supplied by the project group; its performer is unconfirmed.",
+      "gainLinear": 1.55
+    },
+    "surf": {
+      "filename": "surf.wav",
+      "sha256": "93a25ce100610548aefefc920aaffc4daa162889190be3fd3f76df77f5d7f04b",
+      "credit": "NASA · Wind, Rain, Surf · CC BY-NC. Classroom excerpt of the surf, 73.600–80.600; same trim, gain and fades as the opening.",
+      "link": "https://soundcloud.com/nasa/wind-rain-surf"
+    }
+  },
+  "clips": {
+    "rolls": {"asset":"principal","filmStart":309,"filmEnd":325,"sourceStart":254,"sourceEnd":270,"fades":[0.030,0.055]},
+    "transition": {"asset":"principal","filmStart":390,"filmEnd":440,"sourceStart":265,"sourceEnd":315,"headroomDb":-1.7,"gainNote":"One constant trim for the full take accommodates an unusually strong attack near source 4:37.63 without clipping or limiting.","fades":[0.035,0.080]},
+    "comparison": {"asset":"comparison","filmStart":530,"filmEnd":562,"sourceStart":388.9,"sourceEnd":420.9,"fades":[0.025,0.045]},
+    "return": {"asset":"principal","filmStart":611,"filmEnd":646,"sourceStart":360,"sourceEnd":395,"fades":[0.035,0.070]},
+    "surf": {"asset":"surf","filmStart":670,"filmEnd":677,"sourceStart":73.6,"sourceEnd":80.6,"excerptStartsAt":73.6,"fades":[0.075,0.105]},
+    "coda": {"asset":"principal","filmStart":705,"filmEnd":720,"sourceStart":433.25,"sourceEnd":448.25,"fades":[0.08,0]}
+  },
+  "comparisonReplay": {
+    "filmStart":495,"filmEnd":515,"sourceStart":400.9,"sourceEnd":420.9,
+    "continuousPassMatchStart":542,"sampleOffset":576000,
+    "description":"Identical 960000 stereo PCM frames in both presentations, including their edges. The longer presentation is continuous at the join."
+  },
+  "readingHold": {"filmStart":265,"filmEnd":271},
+  "underNarration": [
+    {"asset":"principal","filmStart":448.70,"filmEnd":455.50,"sourceStart":267.00,"relativeGainDb":-12},
+    {"asset":"principal","filmStart":456.75,"filmEnd":463.55,"sourceStart":295.00,"relativeGainDb":-9}
+  ],
+  "listeningNotes": {
+    "transition": {"tapering":[290,293],"separatedNotes":[295,302],"unit":"approximate principal-recording seconds"},
+    "return": {"denseReturn":[378.6,390.6],"unit":"approximate principal-recording seconds; a listening guide, not a fingering transcription"},
+    "coda": "The last pluck is near 442 s. This selection contains its natural decay and ends before the appended digital silence at the end of the supplied container."
+  }
+}

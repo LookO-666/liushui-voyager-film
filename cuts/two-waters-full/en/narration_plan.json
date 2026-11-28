@@ -1,0 +1,1013 @@
+{
+  "voices": {
+    "en-US": "en-US-AndrewNeural",
+    "zh-CN": "zh-CN-YunyangNeural"
+  },
+  "speech": [
+    {
+      "id": "story",
+      "start": 215.65,
+      "end": 223.8,
+      "en": "Long before this recording, there was a story about a musician and the person who understood him.",
+      "zh": "早在这段录音出现之前，就有一个琴家与知音的故事。",
+      "parts": [
+        {
+          "en": "Long before this recording, there was a story about a musician and the person who understood him.",
+          "zh": "早在这段录音出现之前，就有一个琴家与知音的故事。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Long before this recording, there was a story about a musician and the person who understood him."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boya",
+      "start": 224,
+      "end": 230.75,
+      "en": "An old text tells the story: the Annals of Lü Buwei. Boya is at his qin, thinking of running water.",
+      "zh": "古书《吕氏春秋》记着这个故事。伯牙抚琴，心里想到了流水。",
+      "parts": [
+        {
+          "en": "An old text tells the story: the Annals of Lü Buwei.",
+          "zh": "古书《吕氏春秋》记着这个故事。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "An old text tells the story."
+            },
+            {
+              "lang": "zh-CN",
+              "text": "吕氏春秋。"
+            }
+          ]
+        },
+        {
+          "en": "Boya is at his qin, thinking of running water.",
+          "zh": "伯牙抚琴，心里想到了流水。",
+          "read": [
+            {
+              "lang": "zh-CN",
+              "text": "伯牙"
+            },
+            {
+              "lang": "en-US",
+              "text": "is playing, thinking of running water."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ziqi",
+      "start": 231,
+      "end": 240.8,
+      "en": "His listener, Zhong Ziqi, says, “Vast and surging, like flowing water.”",
+      "zh": "钟子期听后说：“汤汤乎若流水。”",
+      "parts": [
+        {
+          "en": "His listener, Zhong Ziqi, says, “Vast and surging, like flowing water.”",
+          "zh": "钟子期听后说：“汤汤乎若流水。”",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "His listener,"
+            },
+            {
+              "lang": "zh-CN",
+              "text": "钟子期，"
+            },
+            {
+              "lang": "en-US",
+              "text": "says,"
+            },
+            {
+              "lang": "zh-CN",
+              "text": "汤汤乎若流水。",
+              "spoken": "商商乎若流水。"
+            },
+            {
+              "lang": "en-US",
+              "text": "Vast and surging, like flowing water."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recognition",
+      "start": 241.05,
+      "end": 247.45,
+      "en": "He even catches the force of the water. The player knows he has been understood.",
+      "zh": "连水势的浩大都听出来了。伯牙知道，对面这个人听懂了。",
+      "parts": [
+        {
+          "en": "He even catches the force of the water. The player knows he has been understood.",
+          "zh": "连水势的浩大都听出来了。伯牙知道，对面这个人听懂了。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "He even catches the force of the water. The player knows he has been understood."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "old_rolls",
+      "start": 247.7,
+      "end": 254.65,
+      "en": "Did Boya play the very same sweeping strokes we just heard?",
+      "zh": "刚听过的这几下扫弦，当年伯牙也这样弹吗？",
+      "parts": [
+        {
+          "en": "Did Boya play the very same sweeping strokes we just heard?",
+          "zh": "刚听过的这几下扫弦，当年伯牙也这样弹吗？",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Did"
+            },
+            {
+              "lang": "zh-CN",
+              "text": "伯牙"
+            },
+            {
+              "lang": "en-US",
+              "text": "play the very same sweeping strokes we just heard?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what_survives",
+      "start": 254.8,
+      "end": 264.75,
+      "en": "The story preserves what one listener said. To trace what a player's hands did, we need a different kind of evidence: a score.",
+      "zh": "古书记下了听琴者说的话。要追查演奏者双手怎样动作，就得看另一类证据：琴谱。",
+      "parts": [
+        {
+          "en": "The story preserves what one listener said.",
+          "zh": "古书记下了听琴者说的话。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "The story preserves what one listener said."
+            }
+          ]
+        },
+        {
+          "en": "To trace what a player's hands did, we need a different kind of evidence: a score.",
+          "zh": "要追查演奏者双手怎样动作，就得看另一类证据：琴谱。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "To trace what a player's hands did, we need a different kind of evidence: a score."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first_score",
+      "start": 271.35,
+      "end": 279.8,
+      "en": "In 1425, Flowing Streams appears in a collection called the Shenqi Mipu.",
+      "zh": "1425 年刊行的《神奇秘谱》里，已经收有《流水》。",
+      "parts": [
+        {
+          "en": "In 1425, Flowing Streams appears in a collection called the Shenqi Mipu.",
+          "zh": "1425 年刊行的《神奇秘谱》里，已经收有《流水》。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "In fourteen twenty-five, Flowing Streams appears in a collection called the"
+            },
+            {
+              "lang": "zh-CN",
+              "text": "神奇秘谱。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hands_score",
+      "start": 280.05,
+      "end": 287,
+      "en": "The tablature shows where to place a finger, which string to sound, and how to set it ringing.",
+      "zh": "琴谱会告诉演奏者手指落在哪里，拨哪根弦，又怎样让它响起来。",
+      "parts": [
+        {
+          "en": "The tablature shows where to place a finger,",
+          "zh": "琴谱会告诉演奏者手指落在哪里，",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "The tablature shows where to place a finger,"
+            }
+          ]
+        },
+        {
+          "en": "which string to sound, and how to set it ringing.",
+          "zh": "拨哪根弦，又怎样让它响起来。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "which string to sound, and how to set it ringing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zhang",
+      "start": 287.3,
+      "end": 296.8,
+      "en": "More than four centuries later, a musician in Sichuan, Zhang Kongshan, passed down a version with a much longer sixth section.",
+      "zh": "四百多年后，四川琴家张孔山传下了一个版本，其中第六段大幅展开。",
+      "parts": [
+        {
+          "en": "More than four centuries later, a musician in Sichuan, Zhang Kongshan,",
+          "zh": "四百多年后，四川琴家张孔山传下了一个版本，",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "More than four centuries later, a musician in"
+            },
+            {
+              "lang": "zh-CN",
+              "text": "四川，"
+            },
+            {
+              "lang": "zh-CN",
+              "text": "张孔山，"
+            }
+          ]
+        },
+        {
+          "en": "passed down a version with a much longer sixth section.",
+          "zh": "其中第六段大幅展开。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "passed down a version with a much longer sixth section."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "later_score",
+      "start": 297,
+      "end": 308.5,
+      "en": "His version survives in the Tianwenge Qinpu, published in 1876. Listen to the rush of strings late in that sixth section.",
+      "zh": "这个版本见于 1876 年刊行的《天闻阁琴谱》。再听一次第六段后半的扫弦。",
+      "parts": [
+        {
+          "en": "His version survives in the Tianwenge Qinpu, published in 1876.",
+          "zh": "这个版本见于 1876 年刊行的《天闻阁琴谱》。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "His version survives in the"
+            },
+            {
+              "lang": "zh-CN",
+              "text": "天闻阁琴谱，"
+            },
+            {
+              "lang": "en-US",
+              "text": "published in eighteen seventy-six."
+            }
+          ]
+        },
+        {
+          "en": "Listen to the rush of strings late in that sixth section.",
+          "zh": "再听一次第六段后半的扫弦。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Listen to the rush of strings late in that sixth section."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guan_record",
+      "start": 325.55,
+      "end": 335.45,
+      "en": "The Chinese Music Archive lists a 1956 performance based on this score. The player was Guan Pinghu.",
+      "zh": "中国民族音乐资料馆列有一份 1956 年的录音，依据这部琴谱。演奏者是管平湖。",
+      "parts": [
+        {
+          "en": "The Chinese Music Archive lists a 1956 performance",
+          "zh": "中国民族音乐资料馆列有一份 1956 年的录音，",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "The Chinese Music Archive lists a nineteen fifty-six performance"
+            }
+          ]
+        },
+        {
+          "en": "based on this score. The player was Guan Pinghu.",
+          "zh": "依据这部琴谱。演奏者是管平湖。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "based on this score. The player was"
+            },
+            {
+              "lang": "zh-CN",
+              "text": "管平湖。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nasa_row",
+      "start": 335.7,
+      "end": 345.95,
+      "en": "In 1977, the two Voyagers carried his playing into space. Find China in NASA's list of music and read across the row.",
+      "zh": "1977 年，两艘旅行者号带着他的琴声飞向太空。在 NASA 音乐目录里找到“中国”，沿着这一行读过去。",
+      "parts": [
+        {
+          "en": "In 1977, the two Voyagers carried his playing into space.",
+          "zh": "1977 年，两艘旅行者号带着他的琴声飞向太空。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "In 1977, the two Voyagers carried his playing into space."
+            }
+          ]
+        },
+        {
+          "en": "Find China in NASA's list of music and read across the row.",
+          "zh": "在 NASA 音乐目录里找到“中国”，沿着这一行读过去。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Find China in NASA's list of music and read across the row."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catalog_name",
+      "start": 346.1,
+      "end": 354.45,
+      "en": "Alongside the title and the length, there's the player's name. Guan Pinghu.",
+      "zh": "曲名和时长旁边，还有琴家的名字。管平湖。",
+      "parts": [
+        {
+          "en": "Alongside the title and the length, there's the player's name.",
+          "zh": "曲名和时长旁边，还有琴家的名字。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Alongside the title and the length, there's the player's name."
+            }
+          ]
+        },
+        {
+          "en": "Guan Pinghu.",
+          "zh": "管平湖。",
+          "read": [
+            {
+              "lang": "zh-CN",
+              "text": "管平湖。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boat_image",
+      "start": 355.6,
+      "end": 363.85,
+      "en": "One account of this passage puts the listener in a precarious little boat.",
+      "zh": "一份琴评把听者放进了一条险象环生的小船里。",
+      "parts": [
+        {
+          "en": "One account of this passage puts the listener in a precarious little boat.",
+          "zh": "一份琴评把听者放进了一条险象环生的小船里。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "One account of this passage puts the listener in a precarious little boat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boat_words",
+      "start": 364.15,
+      "end": 373.7,
+      "en": "“As if sitting in a boat in peril.” Those five characters put the listener right on the water.",
+      "zh": "“宛然坐危舟。”短短五个字，听者仿佛已置身水上。",
+      "parts": [
+        {
+          "en": "“As if sitting in a boat in peril.”",
+          "zh": "“宛然坐危舟。”",
+          "read": [
+            {
+              "lang": "zh-CN",
+              "text": "宛然坐危舟。"
+            },
+            {
+              "lang": "en-US",
+              "text": "As if sitting in a boat in peril."
+            }
+          ]
+        },
+        {
+          "en": "Those five characters put the listener right on the water.",
+          "zh": "短短五个字，听者仿佛已置身水上。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Those five characters put the listener right on the water."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boat_listen",
+      "start": 374.1,
+      "end": 381.35,
+      "en": "Keep listening as the sweeps grow dense and then thin out.",
+      "zh": "把这段连着听下去，留意扫弦怎样密起来，又怎样疏开。",
+      "parts": [
+        {
+          "en": "Keep listening as the sweeps grow dense and then thin out.",
+          "zh": "把这段连着听下去，留意扫弦怎样密起来，又怎样疏开。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Keep listening as the sweeps grow dense and then thin out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what_returns",
+      "start": 382,
+      "end": 389.5,
+      "en": "Once that rush has passed, what's the first sound you can pick out again?",
+      "zh": "等那阵急流过去，哪种声音最先又能分辨出来？",
+      "parts": [
+        {
+          "en": "Once that rush has passed, what's the first sound you can pick out again?",
+          "zh": "等那阵急流过去，哪种声音最先又能分辨出来？",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Once that rush has passed, what's the first sound you can pick out again?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rings",
+      "start": 440.45,
+      "end": 448.4,
+      "en": "Hear the bright harmonics come through again? There’s room now for one note to ring before the next begins.",
+      "zh": "听见重新露出来的清亮泛音了吗？现在，一声响完，还有空隙等下一声。",
+      "parts": [
+        {
+          "en": "Hear the bright harmonics come through again?",
+          "zh": "听见重新露出来的清亮泛音了吗？",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Hear the bright harmonics come through again?"
+            }
+          ]
+        },
+        {
+          "en": "There’s room now for one note to ring before the next begins.",
+          "zh": "现在，一声响完，还有空隙等下一声。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "There’s room now for one note to ring before the next begins."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yijing",
+      "start": 448.7,
+      "end": 456.5,
+      "en": "That change gives us a way into a Chinese idea about art: yijing.",
+      "zh": "从这处变化，可以听懂中国艺术里的一个概念：意境。",
+      "parts": [
+        {
+          "en": "That change gives us a way into a Chinese idea about art: yijing.",
+          "zh": "从这处变化，可以听懂中国艺术里的一个概念：意境。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "That change gives us a way into a Chinese idea about art."
+            },
+            {
+              "lang": "zh-CN",
+              "text": "意境。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jingqing",
+      "start": 456.75,
+      "end": 466.5,
+      "en": "The spacing between the notes gives the water its shape. The danger the writer feels belongs to someone riding those waters.",
+      "zh": "琴声的疏密让人听见水势的起落。而琴评里的惊险，属于那个置身其中的人。",
+      "parts": [
+        {
+          "en": "The spacing between the notes gives the water its shape.",
+          "zh": "琴声的疏密让人听见水势的起落。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "The spacing between the notes gives the water its shape."
+            }
+          ]
+        },
+        {
+          "en": "The danger the writer feels belongs to someone riding those waters.",
+          "zh": "而琴评里的惊险，属于那个置身其中的人。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "The danger the writer feels belongs to someone riding those waters."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "start": 466.85,
+      "end": 479.2,
+      "en": "You might feel the swell, or the relief as it passes. The old image leaves a question. Listening to the same stretch of water, where do you find yourself?",
+      "zh": "听到同一段，有人感到水势逼近，有人听见它退去时的松弛。那条危舟留下一个问题：同样听水，你觉得自己身在何处？",
+      "parts": [
+        {
+          "en": "You might feel the swell, or the relief as it passes.",
+          "zh": "听到同一段，有人感到水势逼近，有人听见它退去时的松弛。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "You might feel the swell, or the relief as it passes."
+            }
+          ]
+        },
+        {
+          "en": "The old image leaves a question. Listening to the same stretch of water, where do you find yourself?",
+          "zh": "那条危舟留下一个问题：同样听水，你觉得自己身在何处？",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "The old image leaves a question. Listening to the same stretch of water, where do you find yourself?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cut_test",
+      "start": 480.6,
+      "end": 487.55,
+      "en": "Try an experiment with a second recording. Listen to this short phrase on its own.",
+      "zh": "我们用另一份录音做个比较。先把这一小句单独听一遍。",
+      "parts": [
+        {
+          "en": "Try an experiment with a second recording.",
+          "zh": "我们用另一份录音做个比较。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Try an experiment with a second recording."
+            }
+          ]
+        },
+        {
+          "en": "Listen to this short phrase on its own.",
+          "zh": "先把这一小句单独听一遍。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Listen to this short phrase on its own."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one_word",
+      "start": 488.4,
+      "end": 494.5,
+      "en": "Hold on to one word that describes how it feels to you.",
+      "zh": "听的时候，在心里留下一个形容词。",
+      "parts": [
+        {
+          "en": "Hold on to one word that describes how it feels to you.",
+          "zh": "听的时候，在心里留下一个形容词。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Hold on to one word that describes how it feels to you."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "play_again",
+      "start": 515.6,
+      "end": 523.15,
+      "en": "Now hear the same phrase again. This time the recording starts twelve seconds earlier.",
+      "zh": "再听同一句。这次把录音的起点往前挪十二秒。",
+      "parts": [
+        {
+          "en": "Now hear the same phrase again.",
+          "zh": "再听同一句。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Now hear the same phrase again."
+            }
+          ]
+        },
+        {
+          "en": "This time the recording starts twelve seconds earlier.",
+          "zh": "这次把录音的起点往前挪十二秒。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "This time the recording starts twelve seconds earlier."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "same_end",
+      "start": 523.5,
+      "end": 529.4,
+      "en": "Listen all the way to the same last note.",
+      "zh": "一直听到上一次的那个末音。",
+      "parts": [
+        {
+          "en": "Listen all the way to the same last note.",
+          "zh": "一直听到上一次的那个末音。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Listen all the way to the same last note."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "same_samples",
+      "start": 562.45,
+      "end": 570.2,
+      "en": "The last twenty seconds were exactly the same: the same performance, at the same speed and volume.",
+      "zh": "最后二十秒，两遍完全相同。同一段演奏，速度、音量都一样。",
+      "parts": [
+        {
+          "en": "The last twenty seconds were exactly the same:",
+          "zh": "最后二十秒，两遍完全相同。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "The last twenty seconds were exactly the same:"
+            }
+          ]
+        },
+        {
+          "en": "the same performance, at the same speed and volume.",
+          "zh": "同一段演奏，速度、音量都一样。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "the same performance, at the same speed and volume."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiet",
+      "start": 570.4,
+      "end": 579.55,
+      "en": "Heard alone: “quiet.” With the rush still in your ears: “growing quiet.”",
+      "zh": "单独听，“很静”。前面的急流还在耳边，同一句又像是“静下来了”。",
+      "parts": [
+        {
+          "en": "Heard alone: “quiet.”",
+          "zh": "单独听，“很静”。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Heard alone:"
+            },
+            {
+              "lang": "zh-CN",
+              "text": "很静。"
+            },
+            {
+              "lang": "en-US",
+              "text": "Quiet."
+            }
+          ]
+        },
+        {
+          "en": "With the rush still in your ears: “growing quiet.”",
+          "zh": "前面的急流还在耳边，同一句又像是“静下来了”。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "With the rush still in your ears:"
+            },
+            {
+              "lang": "zh-CN",
+              "text": "静下来了。"
+            },
+            {
+              "lang": "en-US",
+              "text": "Growing quiet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "change",
+      "start": 579.8,
+      "end": 589.8,
+      "en": "“Growing” gives quiet a past. The dense strokes have already passed, but you still carry them into the next sound.",
+      "zh": "“下来”说的是一个过程。密集拨弦已经过去，记忆却跟着你进入了下一声。",
+      "parts": [
+        {
+          "en": "“Growing” gives quiet a past.",
+          "zh": "“下来”说的是一个过程。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "“Growing” gives quiet a past."
+            }
+          ]
+        },
+        {
+          "en": "The dense strokes have already passed, but you still carry them into the next sound.",
+          "zh": "密集拨弦已经过去，记忆却跟着你进入了下一声。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "The dense strokes have already passed, but you still carry them into the next sound."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back_to_guan",
+      "start": 590,
+      "end": 599.45,
+      "en": "Return to Guan Pinghu's performance. Late in the piece, a familiar sound gives that memory something to catch on.",
+      "zh": "再回到管平湖的演奏。曲子快结束时，一个熟悉的声音又牵起这段记忆。",
+      "parts": [
+        {
+          "en": "Return to Guan Pinghu's performance.",
+          "zh": "再回到管平湖的演奏。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Return to"
+            },
+            {
+              "lang": "zh-CN",
+              "text": "管平湖"
+            },
+            {
+              "lang": "en-US",
+              "text": "and his performance."
+            }
+          ]
+        },
+        {
+          "en": "Late in the piece, a familiar sound gives that memory something to catch on.",
+          "zh": "曲子快结束时，一个熟悉的声音又牵起这段记忆。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Late in the piece, a familiar sound gives that memory something to catch on."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short_return",
+      "start": 600.55,
+      "end": 610.5,
+      "en": "Near the end of the eighth section the sweeps return: gun and fu. Listen for how long they last this time.",
+      "zh": "第八段末尾，滚拂又出现了。听听这一次持续了多久。",
+      "parts": [
+        {
+          "en": "Near the end of the eighth section the sweeps return: gun and fu.",
+          "zh": "第八段末尾，滚拂又出现了。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Near the end of the eighth section the sweeps return."
+            },
+            {
+              "lang": "zh-CN",
+              "text": "滚、拂。"
+            }
+          ]
+        },
+        {
+          "en": "Listen for how long they last this time.",
+          "zh": "听听这一次持续了多久。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Listen for how long they last this time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short_burst",
+      "start": 646.55,
+      "end": 654.35,
+      "en": "Just a brief burst. Earlier, the long sweeps drove the music to its crest.",
+      "zh": "只有短短一阵。先前，连片的扫弦把乐曲推向高潮。",
+      "parts": [
+        {
+          "en": "Just a brief burst. Earlier, the long sweeps drove the music to its crest.",
+          "zh": "只有短短一阵。先前，连片的扫弦把乐曲推向高潮。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Just a brief burst. Earlier, the long sweeps drove the music to its crest."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "afterwash",
+      "start": 654.6,
+      "end": 664.7,
+      "en": "Just a handful of strokes brings that whole current back to mind. These are yubo, the ripples left in its wake.",
+      "zh": "到了这里，几下扫弦就让人想起先前那股水势。这几声仿佛是水流过后留下的“余波”。",
+      "parts": [
+        {
+          "en": "Just a handful of strokes brings that whole current back to mind.",
+          "zh": "到了这里，几下扫弦就让人想起先前那股水势。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Just a handful of strokes brings that whole current back to mind."
+            }
+          ]
+        },
+        {
+          "en": "These are yubo, the ripples left in its wake.",
+          "zh": "这几声仿佛是水流过后留下的“余波”。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "These are"
+            },
+            {
+              "lang": "zh-CN",
+              "text": "余波，"
+            },
+            {
+              "lang": "en-US",
+              "text": "the ripples left in its wake."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back_record",
+      "start": 665.05,
+      "end": 669.55,
+      "en": "Back to the Golden Record. Listen.",
+      "zh": "再回到金唱片。听。",
+      "parts": [
+        {
+          "en": "Back to the Golden Record. Listen.",
+          "zh": "再回到金唱片。听。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Back to the Golden Record. Listen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "surf_kept",
+      "start": 677.35,
+      "end": 684.05,
+      "en": "One track keeps the sound of surf breaking on the shore.",
+      "zh": "一项录音保存了海浪在岸边破碎的声音。",
+      "parts": [
+        {
+          "en": "One track keeps the sound of surf breaking on the shore.",
+          "zh": "一项录音保存了海浪在岸边破碎的声音。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "One track keeps the sound of surf breaking on the shore."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qin_kept",
+      "start": 684.25,
+      "end": 692.8,
+      "en": "The other keeps the way one player made seven strings rise and fall, so someone else could hear water.",
+      "zh": "另一项保存了一个人怎样拨动七弦、弹出起伏，让另一个人也能从中听见水。",
+      "parts": [
+        {
+          "en": "The other keeps the way one player made seven strings rise and fall,",
+          "zh": "另一项保存了一个人怎样拨动七弦、弹出起伏，",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "The other keeps the way one player made seven strings rise and fall,"
+            }
+          ]
+        },
+        {
+          "en": "so someone else could hear water.",
+          "zh": "让另一个人也能从中听见水。",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "so someone else could hear water."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "last_question",
+      "start": 693.05,
+      "end": 704.75,
+      "en": "Both sounds went into space. For someone who's never seen this instrument, which note in seven minutes and thirty-seven seconds might first bring water to mind?",
+      "zh": "两种声音都被送往太空。对一个从没见过古琴的听者来说，这七分三十七秒里，哪一声会最先让他想到水？",
+      "parts": [
+        {
+          "en": "Both sounds went into space. For someone who's never seen this instrument,",
+          "zh": "两种声音都被送往太空。对一个从没见过古琴的听者来说，",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "Both sounds went into space. For someone who's never seen this instrument,"
+            }
+          ]
+        },
+        {
+          "en": "which note in seven minutes and thirty-seven seconds might first bring water to mind?",
+          "zh": "这七分三十七秒里，哪一声会最先让他想到水？",
+          "read": [
+            {
+              "lang": "en-US",
+              "text": "which note in seven minutes and thirty-seven seconds might first bring water to mind?"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

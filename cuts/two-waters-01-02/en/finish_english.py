@@ -39,7 +39,7 @@ def lines(text, font, width, language):
         raise ValueError('Split long caption at a narration pause: '+text)
     return result
 
-def make_ass(cues,opt):
+def make_ass(cues,opt,duration=215,opening_credit=True):
     ens=typeface(opt.en_font_file,52)
     zhs=typeface(opt.zh_font_file,40)
     header=f"""[Script Info]
@@ -60,7 +60,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
     prev=0
     for cue in cues:
         t0,t1=cue['start'],cue['end']
-        if not prev<=t0<t1<=215:raise ValueError(f'Caption overlaps or falls outside cut: {cue}')
+        if not prev<=t0<t1<=duration:raise ValueError(f'Caption overlaps or falls outside cut: {cue}')
         prev=t1
         en=lines(cue['en'],ens,1630,'en')
         zh=lines(cue['zh'],zhs,1640,'zh')
@@ -70,8 +70,9 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
         for style,y,content in placed:
             result.append(f'Dialogue: 2,{ass_time(t0)},{ass_time(t1)},{style},,0,0,0,,'+
                           f'{{\\pos(960,{y})\\fad(55,70)}}'+content)
-    result.append(r'Dialogue: 1,0:00:21.05,0:00:28.00,Credit,,0,0,0,,{\fad(300,400)}'
-                  + r'{\fn' + opt.zh_font + '}海浪录音' + r'{\rCredit}  /  Surf recording   ·   NASA   ·   Wind, Rain, Surf   ·   CC BY-NC')
+    if opening_credit:
+        result.append(r'Dialogue: 1,0:00:21.05,0:00:28.00,Credit,,0,0,0,,{\fad(300,400)}'
+                      + r'{\fn' + opt.zh_font + '}海浪录音' + r'{\rCredit}  /  Surf recording   ·   NASA   ·   Wind, Rain, Surf   ·   CC BY-NC')
     return '\n'.join(result)+'\n'
 
 def main():
