@@ -1,0 +1,12 @@
+{
+  "id": "timbre",
+  "title": "A 的二十秒：听出琴音",
+  "start_s": 95,
+  "end_s": 240,
+  "owner": "A",
+  "reviewer": "B",
+  "status": "planned",
+  "brief": "选择可闻的音色对照。保留首次聆听和复听，同时给出原声时间与技法依据。",
+  "source_notes": [],
+  "review_note": ""
+}

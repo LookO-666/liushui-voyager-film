@@ -1,0 +1,12 @@
+{
+  "id": "context",
+  "title": "C 的二十秒：听出前文",
+  "start_s": 405,
+  "end_s": 570,
+  "owner": "C",
+  "reviewer": "A",
+  "status": "planned",
+  "brief": "先播二十秒，再连播前置十二秒和同一二十秒。两次采用同一增益。可复用审片 V2 的结构。",
+  "source_notes": [],
+  "review_note": ""
+}

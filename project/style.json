@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "reference": "project/pilot.json",
+  "frame_basis_px": [1280, 720],
+  "palette_srgb": {
+    "ink": "#030608",
+    "title": "#F4E7C4",
+    "original_cut": "#F0CA86",
+    "earlier_cut": "#77C5BD"
+  },
+  "type": {
+    "title_face": "STZhongsong",
+    "title_fallback": "Noto Serif CJK SC",
+    "caption_face": "Microsoft YaHei",
+    "caption_fallback": "Noto Sans CJK SC",
+    "title_keyword_px": 102,
+    "question_px": 46,
+    "dialogue_px": 32,
+    "source_label_px": 22,
+    "caption_margin_x_px": 50,
+    "dialogue_margin_bottom_px": 47,
+    "source_margin_bottom_px": 94
+  },
+  "listening_comparisons": {
+    "preserve_source_speed": true,
+    "match_gain_between_repeats": true,
+    "speech_and_foley_under_comparison": false,
+    "separate_feature_from_interpretation": true
+  },
+  "transition_objects": ["唱片沟槽", "琴弦", "音带"],
+  "reference_frames": "docs/assets/pilot-reference.jpg",
+  "guide": "docs/style-guide.md"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "pilot",
+  "title": "如果只能寄出二十秒 · 审片 V2",
+  "scope": "reference_only",
+  "duration_s": 70,
+  "path": "local/renders/pilot-v2.mp4",
+  "music": {
+    "path": "local/media/liushui.m4a",
+    "performer": null,
+    "source_duration_s": 506.91,
+    "cut_s": 400.9,
+    "cues": [
+      {
+        "film_start_s": 5,
+        "film_end_s": 25,
+        "source_start_s": 400.9,
+        "source_end_s": 420.9
+      },
+      {
+        "film_start_s": 29,
+        "film_end_s": 61,
+        "source_start_s": 388.9,
+        "source_end_s": 420.9
+      }
+    ],
+    "reentry_s": 41
+  },
+  "attribution": "课堂参考录音由小组提供，演奏者及版本待确认。旅行者金唱片上的管平湖录音是独立的史料条目。"
+}

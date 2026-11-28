@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Voice,Microsoft YaHei,32,&H00E5EFEF,&H00E5EFEF,&HAA0D1115,&H85060A0A,0,0,0,0,100,100,1,0,1,1,1,2,50,50,47,1
+Style: Edit,Microsoft YaHei,32,&H00E0ECF5,&H00E0ECF5,&HAA0D1115,&H85060A0A,0,0,0,0,100,100,1,0,1,1,1,2,50,50,47,1
+Style: Label,Microsoft YaHei,22,&H00BCDEEC,&H00BCDEEC,&H20151719,&H50090D0D,0,0,0,0,100,100,1,0,1,1.5,0.5,2,50,50,94,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.13,0:00:03.38,Label,,0,0,0,,{\fad(120,160)}1977 · 旅行者金唱片普通话问候
+Dialogue: 2,0:00:00.17,0:00:01.47,Voice,,0,0,0,,{\fad(70,70)}“各位都好吧？”
+Dialogue: 2,0:00:01.48,0:00:03.41,Voice,,0,0,0,,{\fad(70,130)}“我们都很想念你们。”
+Dialogue: 2,0:00:03.53,0:00:07.35,Edit,,0,0,0,,{\fad(240,440)}这次，换你寄一段古琴《流水》。
+Dialogue: 2,0:00:25.23,0:00:28.87,Edit,,0,0,0,,{\fad(150,220)}再听一次。刚才的开头，藏在这一遍里。
+Dialogue: 2,0:01:01.55,0:01:06.94,Edit,,0,0,0,,{\fad(280,300)}你愿意舍掉结尾，换回开头那十二秒吗？
+Dialogue: 1,0:01:07.12,0:01:09.81,Label,,0,0,0,,{\fad(220,240)}1977 · 旅行者金唱片普通话问候
+Dialogue: 2,0:01:07.29,0:01:09.81,Voice,,0,0,0,,{\fad(100,240)}“有空请到这儿来玩。”

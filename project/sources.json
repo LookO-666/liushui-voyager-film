@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "sources": {
+    "group-recording": {
+      "kind": "local_audio",
+      "credit_zh": "古琴《流水》，小组提供的录音节选",
+      "original_filename": "videoplayback.m4a",
+      "path": "local/media/liushui.m4a",
+      "sha256": "3b8d7fd7c1c88d37e846d408077ec743d73bb9f6ec7c68ef3334e590006d2ae4",
+      "duration_s_approx": 506.91,
+      "performer": null,
+      "distribution": "小组原素材。版本及公开分发授权待核。"
+    },
+    "voyager-mandarin": {
+      "kind": "archival_voice",
+      "credit_zh": "1977 · 旅行者金唱片普通话问候",
+      "path": "local/media/voyager-mandarin.m4a",
+      "sha256": "359d0daee9b84dd96d86c8971c20fadb6b536e0e9ba7499d3f29eea6ab57dc56",
+      "catalog": "https://science.nasa.gov/mission/voyager/golden-record-contents/greetings/",
+      "reference_copy": "https://github.com/gourneau/golden-record/blob/main/vendor/audio/greetings/mandarin.m4a",
+      "scope": "问候语史料，见片头片尾。"
+    },
+    "voyager-catalog": {
+      "kind": "catalog",
+      "url": "https://science.nasa.gov/mission/voyager/golden-record-contents/sounds/",
+      "credit": "NASA, Golden Record Sounds and Music",
+      "verified": "历史曲目表记载 Kuan P’ing-hu 演奏 Flowing Streams，7:37。",
+      "scope": "只用于历史曲目表。与 group-recording 的版本关系待核。"
+    },
+    "course-rubric": {
+      "kind": "course",
+      "credit": "Noah B FANG, UCUG 2500 Music of China, Final Project Rubric",
+      "scope": "小组给出的作业要求。三类评分各 10 分；三人时长示例 12 分钟；每人独立报告。"
+    },
+    "vibe-production": {
+      "kind": "production_reference",
+      "credit": "艺雨 YiLight，《Vibe 知识｜如何用代码做视频》",
+      "url": "https://www.douyin.com/video/7693423690747336037",
+      "scope": "脚本、画面运动和声音节奏的制作方法。"
+    },
+    "vibe-visual": {
+      "kind": "production_reference",
+      "credit": "Iwanau，《运气的形状》",
+      "url": "https://www.douyin.com/video/7690344836800913785",
+      "frame_analysis": "https://navxd.com/prompt-template-library/showcase/vibe-shape-of-luck/",
+      "scope": "物件如何连续演变、首尾如何呼应。"
+    }
+  }
+}

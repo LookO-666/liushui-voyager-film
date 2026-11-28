@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "title": "寄给外星人的七分三十七秒",
+  "duration_s": 720,
+  "roles": [
+    "A",
+    "B",
+    "C"
+  ],
+  "stage_order": [
+    "planned",
+    "editing",
+    "review",
+    "approved"
+  ],
+  "delivery": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "pixel_format": "yuv420p",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2
+  },
+  "segments": [
+    "opening",
+    "voyager",
+    "timbre",
+    "water",
+    "context",
+    "choices",
+    "credits"
+  ],
+  "reference": "project/pilot.json",
+  "render_dir": "local/renders",
+  "final": "local/renders/film.mp4"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "water",
+  "title": "B 的二十秒：听出水势",
+  "start_s": 240,
+  "end_s": 405,
+  "owner": "B",
+  "reviewer": "C",
+  "status": "planned",
+  "brief": "让观众先听乐句疏密变化，再显示变化发生的位置。指法判断须有对应版本的证据。",
+  "source_notes": [],
+  "review_note": ""
+}
