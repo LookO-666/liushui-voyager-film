@@ -1,0 +1,429 @@
+{
+  "source_sha256": "698348dc1c9e831b080db32596e4a4f4973edf932ab78b66e1bcc54f8fc8c5c4",
+  "excerpt": {
+    "source_start": 36.5,
+    "source_end": 56.5,
+    "film_start": 70,
+    "film_end": 90
+  },
+  "caveat": "Schematic route only. Mixed-recording spectral peaks and plausible node/string choices are separate fields.",
+  "peak_fields": [
+    "weight",
+    "frequency_hz",
+    "nearest_equal_tempered_midi",
+    "post_amplitude",
+    "post_pre_ratio"
+  ],
+  "events": [
+    {
+      "relative_s": 0.875,
+      "source_s": 37.375,
+      "film_s": 70.875,
+      "strongest_new_partial_hz": 267.8,
+      "illustrative_string_zero_based": 0,
+      "illustrative_node_fraction_from_bridge": 0.5,
+      "illustrative_register_hz": 134.5,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 1.355,
+      "source_s": 37.855,
+      "film_s": 71.355,
+      "strongest_new_partial_hz": 455.6,
+      "illustrative_string_zero_based": 4,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 455.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 1.82,
+      "source_s": 38.32,
+      "film_s": 71.82,
+      "strongest_new_partial_hz": 604.9,
+      "illustrative_string_zero_based": 6,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 605.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 2.295,
+      "source_s": 38.795,
+      "film_s": 72.295,
+      "strongest_new_partial_hz": 538.3,
+      "illustrative_string_zero_based": 5,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 538.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 2.755,
+      "source_s": 39.255,
+      "film_s": 72.755,
+      "strongest_new_partial_hz": 809.5,
+      "illustrative_string_zero_based": 5,
+      "illustrative_node_fraction_from_bridge": 0.5,
+      "illustrative_register_hz": 269.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 3.24,
+      "source_s": 39.74,
+      "film_s": 73.24,
+      "strongest_new_partial_hz": 538.3,
+      "illustrative_string_zero_based": 5,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 538.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 4.2,
+      "source_s": 40.7,
+      "film_s": 74.2,
+      "strongest_new_partial_hz": 716.7,
+      "illustrative_string_zero_based": 2,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 358.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 4.845,
+      "source_s": 41.345,
+      "film_s": 74.845,
+      "strongest_new_partial_hz": 806.1,
+      "illustrative_string_zero_based": 3,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 403.6,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 5.04,
+      "source_s": 41.54,
+      "film_s": 75.04,
+      "strongest_new_partial_hz": 1830.3,
+      "illustrative_string_zero_based": 4,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 455.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 5.465,
+      "source_s": 41.965,
+      "film_s": 75.465,
+      "strongest_new_partial_hz": 1372.7,
+      "illustrative_string_zero_based": 4,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 455.0,
+      "ambiguous": true
+    },
+    {
+      "relative_s": 5.865,
+      "source_s": 42.365,
+      "film_s": 75.865,
+      "strongest_new_partial_hz": 602.3,
+      "illustrative_string_zero_based": 6,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 605.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 6.325,
+      "source_s": 42.825,
+      "film_s": 76.325,
+      "strongest_new_partial_hz": 1213.3,
+      "illustrative_string_zero_based": 6,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 605.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 6.755,
+      "source_s": 43.255,
+      "film_s": 76.755,
+      "strongest_new_partial_hz": 1213.3,
+      "illustrative_string_zero_based": 6,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 605.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 7.19,
+      "source_s": 43.69,
+      "film_s": 77.19,
+      "strongest_new_partial_hz": 539.7,
+      "illustrative_string_zero_based": 5,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 538.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 8.04,
+      "source_s": 44.54,
+      "film_s": 78.04,
+      "strongest_new_partial_hz": 455.6,
+      "illustrative_string_zero_based": 4,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 455.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 8.285,
+      "source_s": 44.785,
+      "film_s": 78.285,
+      "strongest_new_partial_hz": 1211.9,
+      "illustrative_string_zero_based": 3,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 403.6,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 8.475,
+      "source_s": 44.975,
+      "film_s": 78.475,
+      "strongest_new_partial_hz": 715.3,
+      "illustrative_string_zero_based": 2,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 358.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 9.39,
+      "source_s": 45.89,
+      "film_s": 79.39,
+      "strongest_new_partial_hz": 1220.7,
+      "illustrative_string_zero_based": 6,
+      "illustrative_node_fraction_from_bridge": 0.5,
+      "illustrative_register_hz": 302.5,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 9.78,
+      "source_s": 46.28,
+      "film_s": 79.78,
+      "strongest_new_partial_hz": 714.6,
+      "illustrative_string_zero_based": 2,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 358.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 10.225,
+      "source_s": 46.725,
+      "film_s": 80.225,
+      "strongest_new_partial_hz": 716.0,
+      "illustrative_string_zero_based": 2,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 358.0,
+      "ambiguous": true
+    },
+    {
+      "relative_s": 10.635,
+      "source_s": 47.135,
+      "film_s": 80.635,
+      "strongest_new_partial_hz": 812.2,
+      "illustrative_string_zero_based": 5,
+      "illustrative_node_fraction_from_bridge": 0.5,
+      "illustrative_register_hz": 269.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 11.065,
+      "source_s": 47.565,
+      "film_s": 81.065,
+      "strongest_new_partial_hz": 809.5,
+      "illustrative_string_zero_based": 5,
+      "illustrative_node_fraction_from_bridge": 0.5,
+      "illustrative_register_hz": 269.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 11.94,
+      "source_s": 48.44,
+      "film_s": 81.94,
+      "strongest_new_partial_hz": 680.3,
+      "illustrative_string_zero_based": 4,
+      "illustrative_node_fraction_from_bridge": 0.5,
+      "illustrative_register_hz": 227.5,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 12.63,
+      "source_s": 49.13,
+      "film_s": 82.63,
+      "strongest_new_partial_hz": 810.2,
+      "illustrative_string_zero_based": 5,
+      "illustrative_node_fraction_from_bridge": 0.5,
+      "illustrative_register_hz": 269.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 12.81,
+      "source_s": 49.31,
+      "film_s": 82.81,
+      "strongest_new_partial_hz": 910.5,
+      "illustrative_string_zero_based": 6,
+      "illustrative_node_fraction_from_bridge": 0.5,
+      "illustrative_register_hz": 302.5,
+      "ambiguous": true
+    },
+    {
+      "relative_s": 13.235,
+      "source_s": 49.735,
+      "film_s": 83.235,
+      "strongest_new_partial_hz": 1211.9,
+      "illustrative_string_zero_based": 6,
+      "illustrative_node_fraction_from_bridge": 0.5,
+      "illustrative_register_hz": 302.5,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 13.7,
+      "source_s": 50.2,
+      "film_s": 83.7,
+      "strongest_new_partial_hz": 717.3,
+      "illustrative_string_zero_based": 2,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 358.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 14.31,
+      "source_s": 50.81,
+      "film_s": 84.31,
+      "strongest_new_partial_hz": 808.8,
+      "illustrative_string_zero_based": 3,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 403.6,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 14.49,
+      "source_s": 50.99,
+      "film_s": 84.49,
+      "strongest_new_partial_hz": 456.9,
+      "illustrative_string_zero_based": 4,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 455.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 14.905,
+      "source_s": 51.405,
+      "film_s": 84.905,
+      "strongest_new_partial_hz": 1367.4,
+      "illustrative_string_zero_based": 4,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 455.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 15.295,
+      "source_s": 51.795,
+      "film_s": 85.295,
+      "strongest_new_partial_hz": 681.7,
+      "illustrative_string_zero_based": 4,
+      "illustrative_node_fraction_from_bridge": 0.5,
+      "illustrative_register_hz": 227.5,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 15.69,
+      "source_s": 52.19,
+      "film_s": 85.69,
+      "strongest_new_partial_hz": 808.2,
+      "illustrative_string_zero_based": 5,
+      "illustrative_node_fraction_from_bridge": 0.5,
+      "illustrative_register_hz": 269.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 15.9,
+      "source_s": 52.4,
+      "film_s": 85.9,
+      "strongest_new_partial_hz": 1623.1,
+      "illustrative_string_zero_based": 5,
+      "illustrative_node_fraction_from_bridge": 0.5,
+      "illustrative_register_hz": 269.0,
+      "ambiguous": true
+    },
+    {
+      "relative_s": 16.135,
+      "source_s": 52.635,
+      "film_s": 86.135,
+      "strongest_new_partial_hz": 810.2,
+      "illustrative_string_zero_based": 5,
+      "illustrative_node_fraction_from_bridge": 0.5,
+      "illustrative_register_hz": 269.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 16.535,
+      "source_s": 53.035,
+      "film_s": 86.535,
+      "strongest_new_partial_hz": 909.1,
+      "illustrative_string_zero_based": 6,
+      "illustrative_node_fraction_from_bridge": 0.5,
+      "illustrative_register_hz": 302.5,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 16.955,
+      "source_s": 53.455,
+      "film_s": 86.955,
+      "strongest_new_partial_hz": 604.3,
+      "illustrative_string_zero_based": 6,
+      "illustrative_node_fraction_from_bridge": 0.5,
+      "illustrative_register_hz": 302.5,
+      "ambiguous": true
+    },
+    {
+      "relative_s": 17.735,
+      "source_s": 54.235,
+      "film_s": 87.735,
+      "strongest_new_partial_hz": 708.6,
+      "illustrative_string_zero_based": 2,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 358.0,
+      "ambiguous": true
+    },
+    {
+      "relative_s": 18.14,
+      "source_s": 54.64,
+      "film_s": 88.14,
+      "strongest_new_partial_hz": 807.5,
+      "illustrative_string_zero_based": 3,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 403.6,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 18.575,
+      "source_s": 55.075,
+      "film_s": 88.575,
+      "strongest_new_partial_hz": 455.6,
+      "illustrative_string_zero_based": 4,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 455.0,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 18.98,
+      "source_s": 55.48,
+      "film_s": 88.98,
+      "strongest_new_partial_hz": 805.5,
+      "illustrative_string_zero_based": 3,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 403.6,
+      "ambiguous": false
+    },
+    {
+      "relative_s": 19.75,
+      "source_s": 56.25,
+      "film_s": 89.75,
+      "strongest_new_partial_hz": 806.8,
+      "illustrative_string_zero_based": 3,
+      "illustrative_node_fraction_from_bridge": 0.25,
+      "illustrative_register_hz": 403.6,
+      "ambiguous": true
+    }
+  ]
+}

@@ -5,6 +5,9 @@ const paper = '#EDE7DA', amber = '#DDB777', aqua = '#8BCABF', stone = '#A5B4B6';
 const serif = '"STKaiti", "KaiTi", "SimSun", serif';
 const song = '"SimSun", "Songti SC", serif';
 const sans = '"Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
+const displayEn = '"Georgia", "Times New Roman", serif';
+const uiEn = '"Segoe UI", Arial, sans-serif';
+const dualSans = '"Segoe UI", "Microsoft YaHei", sans-serif';
 const mono = '"Consolas", "SFMono-Regular", monospace';
 const sat = x => Math.max(0, Math.min(1, x));
 const smooth = x => { const u = sat(x); return u*u*(3-2*u); };
@@ -117,21 +120,34 @@ function tc(s) {s=Math.max(0,s);return Math.floor(s/60).toString().padStart(2,'0
 function strip(c,shared,t,config){
   const {title,source,duration,key,absolute=0,start=0,end=0,initial=0}=config;
   const x=150,w=1620,y=764;const p=start===end?initial:sat((t-start)/(end-start));
-  type(c,title,x,700,20,'#B9C3BE',sans);
-  type(c,tc(source)+'  —  '+tc(source+duration),x+w,700,20,stone,mono,'right');
+  pair(c,title[0],title[1],x,698,28,24,paper,stone);
+  type(c,tc(source)+'  —  '+tc(source+duration),x+w,698,25,stone,mono,'right');
   line(c,x,y,x+w,y,'rgba(181,200,191,.22)',.85);
   peaks(c,shared?.peaks?.sections?.[key],x,y,w,41,p,key==='harm'?'#ADC7BD':'#C1C3A9');
   for(let sec=0;sec<=duration;sec++){const pos=x+w*sec/duration;
     line(c,pos,800,pos,sec%5?804:810,'rgba(165,184,181,'+(sec%5?.24:.50)+')',.8);
-    if(!(sec%5)&&sec<duration)type(c,String(sec)+'s',pos,831,16,'#889E9E',mono);}
+    if(!(sec%5)&&sec<duration)type(c,String(sec)+'s',pos,833,20,'#A0B4B3',mono);}
   const xp=x+w*p;line(c,xp,y-49,xp,y+29,amber,1.5);circ(c,xp,y-50,2.8,amber);
-  if(absolute&&t>=start&&t<end)type(c,tc(source+duration*p),Math.max(x+32,Math.min(x+w-35,xp)),728,16,amber,mono,'center');
+  if(absolute&&t>=start&&t<end)type(c,tc(source+duration*p),Math.max(x+32,Math.min(x+w-35,xp)),729,19,amber,mono,'center');
 }
-function textHeader(c,eyebrow,title,alpha=1) {
-  withAlpha(c,alpha,()=>{
-    line(c,151,119,187,119,amber,2);type(c,eyebrow,204,126,23,'#B3BDB7',sans);
-    type(c,title,145,220,77,paper,song);
-  });
+// A pair reads along a single baseline in small labels. Width is measured in
+// the actual face so the rule never lands on a Chinese or Latin glyph.
+function pair(c,en,zh,x,y,enSize=27,zhSize=23,enColor=paper,zhColor=stone) {
+  type(c,en,x,y,enSize,enColor,uiEn);
+  const ruleX=x+c.measureText(en).width+19;
+  line(c,ruleX,y-enSize*.69,ruleX,y-1,'rgba(194,176,141,.57)',1.3);
+  type(c,zh,ruleX+18,y,zhSize,zhColor,sans);
+}
+function textHeader(c,eyebrowEn,eyebrowZh,titleEn,titleZh,lead='en') {
+  line(c,151,101,187,101,amber,2);
+  pair(c,eyebrowEn,eyebrowZh,204,109,25,23,'#D1C6AF','#BBC7C1');
+  if(lead==='zh'){
+    type(c,titleZh,145,188,70,paper,song);
+    type(c,titleEn,150,238,39,'#D0DAD0',displayEn);
+  } else {
+    type(c,titleEn,147,201,65,paper,displayEn);
+    type(c,titleZh,151,257,39,'#D0DAD0',song);
+  }
 }
 function tintEdge(c,x,y,w,h) {
   c.fillStyle=grad(c,x,0,x+w,0,[[0,'rgba(11,17,26,.91)'],[.20,'rgba(11,17,26,.12)'],[.6,'rgba(11,17,26,0)'],[1,'rgba(11,17,26,0)']]);c.fillRect(x,y,w,h);
@@ -142,27 +158,66 @@ function qinBody(c,x,y,z,tilt=0,events=[]) {
   renderStrings(c,events);
   c.restore();
 }
-// Strong attack transients in source 00:36.5–00:56.5, relative to the excerpt.
-// The same illustrative course is used for each articulation, without inferring fingerings from the audio.
+// Attack times from the recording, relative to 00:36.50. The visual fingering
+// is one playable example for each acoustic family, not a claim about Guan's fingers.
 const harmonicAttacks=[.875,1.355,1.82,2.295,2.755,3.24,4.2,4.845,5.04,5.465,5.865,6.325,6.755,7.19,8.04,8.285,8.475,9.39,9.78,10.225,10.635,11.065,11.94,12.63,12.81,13.235,13.7,14.31,14.49,14.905,15.295,15.69,15.9,16.135,16.535,16.955,17.735,18.14,18.575,18.98,19.75];
+// Nominal families of newly energised partials (the historic transfer is
+// slightly sharp). Repeated members can belong to one gesture or a repeated pitch.
+const noteFamilies=(
+  'C3 A4 D5 C5 C4 C5 F4 G4 A4 A4 D5 D5 D5 C5 '+
+  'A4 G4 F4 D4 F4 F4 C4 C4 A3 C4 D4 D4 F4 G4 '+
+  'A4 A4 A3 C4 C4 C4 D4 D4 F4 G4 A4 G4 G4'
+).split(' ');
+// One fingering per family under C D F G A C D tuning.
+// Each value is [zero-based string from outer edge, harmonic order].
+const harmonicFingering={
+  C3:[0,2], A3:[4,2], C4:[5,2], D4:[6,2],
+  F4:[2,4], G4:[3,4], A4:[4,4], C5:[5,4], D5:[6,4]
+};
+const indistinctAttacks=new Set([5.465,10.225,15.9,16.955,17.735,19.75]);
 function mainQin(c,t) {
   const p=ease(t,56,72),lift=ease(t,69,89);
   const scale=lerp(.88,1.075,p)+lift*.035;
   const bx=lerp(169,65,p)-lift*18,by=lerp(392,365,p);
   const tilt=-.073+lift*.006;
-  const ages=harmonicAttacks.map(a=>t-70-a);
-  const voices=ages.filter(age=>age>=-.045&&age<=.38)
-    .map(age=>({j:2,age,x:1294,strength:3.5,direction:-1,harmonic:true}));
+  const voices=[];
+  for(let n=0;n<harmonicAttacks.length;n++){
+    const age=t-70-harmonicAttacks[n];
+    if(age<-.047||age>.43)continue;
+    const [j,partial]=harmonicFingering[noteFamilies[n]];
+    const node=bridge-(bridge-tail)/partial;
+    const x=bridge-Math.min(170,(bridge-node)*.45)+(j-3)*4.3;
+    const strength=indistinctAttacks.has(harmonicAttacks[n])?2.9:4.2;
+    voices.push({j,age,x,node,partial,strength,direction:-1});
+  }
   qinBody(c,bx,by,scale,tilt,voices);
-  // The 7th hui is a node. This callout indicates a sample harmonic contact point.
+  c.save();c.translate(bx,by);c.rotate(tilt);c.scale(scale,scale);
+  for(const p of voices){
+    const touch=smooth((p.age+.047)/.047)*(1-ease(p.age,.075,.29));
+    withAlpha(c,touch,()=>touchMarker(c,p.node,sy(p.j,p.node),8.5));
+  }
+  c.restore();
+  withAlpha(c,ease(t,69.4,70.4)*(1-ease(t,89.0,90.1)),()=>{
+    touchMarker(c,161,631,8);
+    pair(c,'Left-hand touch','左手轻触',185,641,26,24,'#CDE5DB',stone);
+    circ(c,669,631,6.3,amber);
+    pair(c,'Right-hand pluck','右手拨弦',693,641,26,24,'#E8D6B6',stone);
+    pair(c,'Sample fingering','弦位示意',1370,641,25,23,'#BDCAC5',stone);
+  });
+  // A separate left-hand touch diagram follows the listening window.
   const show=ease(t,89,91)*(1-ease(t,99,102));
   withAlpha(c,show,()=>{
-    const hx=(tail+bridge)/2,hy=sy(2,hx),tx=bx+scale*(hx*Math.cos(tilt)-hy*Math.sin(tilt)),ty=by+scale*(hx*Math.sin(tilt)+hy*Math.cos(tilt));
-    c.beginPath();c.arc(tx,ty,10,0,TAU);c.strokeStyle=aqua;c.lineWidth=1.3;c.stroke();circ(c,tx,ty,2.6,aqua);
-    poly(c,[[tx-8,ty-9],[tx-64,ty-79],[tx-162,ty-79]],'rgba(164,202,188,.75)',1.1);
-    type(c,'Touch · 轻触',tx-169,ty-73,24,aqua,sans,'right');
-    type(c,'位置示意',tx-169,ty-45,17,stone,sans,'right');
+    const [j,partial]=harmonicFingering[noteFamilies.at(-1)];
+    const hx=bridge-(bridge-tail)/partial,hy=sy(j,hx),tx=bx+scale*(hx*Math.cos(tilt)-hy*Math.sin(tilt)),ty=by+scale*(hx*Math.sin(tilt)+hy*Math.cos(tilt));
+    touchMarker(c,tx,ty,9);
+    poly(c,[[tx-8,ty-9],[tx-78,ty-110],[tx-162,ty-110]],'rgba(164,202,188,.75)',1.1);
+    type(c,'Light touch · 轻触',tx-171,ty-108,29,aqua,dualSans,'right');
+    type(c,'Example position · 位置示意',tx-171,ty-75,22,'#BDCCC7',dualSans,'right');
   });
+}
+function touchMarker(c,x,y,r){
+  c.beginPath();c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath();
+  c.fillStyle='rgba(19,40,42,.82)';c.fill();c.lineWidth=2.2;c.strokeStyle=aqua;c.stroke();circ(c,x,y,2.1,'#CBEAE1');
 }
 function line(c,x1,y1,x2,y2,color,width=1) {
   c.beginPath(); c.moveTo(x1,y1); c.lineTo(x2,y2); c.strokeStyle=color; c.lineWidth=width; c.stroke();
@@ -267,7 +322,9 @@ function renderStrings(c,events) {
     const width=1.65-j*.119;
     const active=events.filter(e=>e.j===j&&e.age>=-.047&&e.age<.43);
     const displace=x=>active.reduce((sum,p)=>{
-      const lo=p.harmonic?(bridge+tail)*.5:tail, widthLeft=p.harmonic?180:124;
+      // For a harmonic, the segment between the bridge and its nearest node
+      // can move while the node itself stays at rest.
+      const lo=p.partial?bridge-(bridge-tail)/p.partial:tail, widthLeft=p.partial?140:124;
       if(x<=lo||x>=bridge)return sum;
       // Keep the largest visible excursion local to the player's point of contact.
       const taper=x<p.x?Math.max(0,(x-lo)/(p.x-lo)):Math.max(0,(bridge-x)/(bridge-p.x));
@@ -289,10 +346,23 @@ function renderStrings(c,events) {
     for(const p of active) {
       const bright=p.age<0?smooth((p.age+.047)/.047):Math.exp(-p.age*13);
       const x=p.x, y=sy(j,x)+Math.max(-4.5,Math.min(4.5,displace(x)));
+      // Colour the vibrating path itself around the release point. Its identity
+      // stays readable at classroom scale without adding an extra moving string.
+      const reach=p.partial?155:78;
+      const lightUp=p.age<0?smooth((p.age+.047)/.047):Math.exp(-p.age*5.6);
+      c.save();c.globalAlpha*=lightUp;
+      c.beginPath();c.rect(x-reach,sy(j,x)-10,Math.min(bridge,x+reach*.78)-x+reach,20);c.clip();
+      c.strokeStyle=grad(c,x-reach,0,x+reach*.78,0,[[0,'rgba(255,215,135,0)'],[.35,'#FBE1A9'],[.65,'#FFF0C3'],[1,'rgba(255,215,135,0)']]);
+      c.lineWidth=p.partial?3.15:2.6;c.stroke(path);c.restore();
       const light=c.createRadialGradient(x,y,0,x,y,18);
       light.addColorStop(0,'rgba(246,221,168,'+.38*bright+')');light.addColorStop(1,'rgba(246,221,168,0)');
       c.fillStyle=light;c.fillRect(x-18,y-18,36,36);
       circ(c,x,y,1.3+bright*.9,'rgba(255,238,193,'+(.66*bright)+')');
+      if(p.partial){
+        c.save();c.globalAlpha*=lightUp;
+        c.beginPath();c.arc(x,y,7.5+4.0*sat(p.age/.30),0,TAU);
+        c.lineWidth=2.25;c.strokeStyle='#F4CA80';c.stroke();circ(c,x,y,3.0,'#FFE3A4');c.restore();
+      }
     }
   }
 }
@@ -308,59 +378,78 @@ function speechTime(shared,id,fallback) {
 function diagram(c,t,shared) {
   const gunStart=speechTime(shared,'gun',140.05),fuStart=speechTime(shared,'fu',148.1);
   const joinStart=speechTime(shared,'overlap',155.05), leftStart=speechTime(shared,'slide',163.75);
-  const joining=t>=joinStart&&t<leftStart;
-  const cycle=joining?1.52:2.65;
-  const since=t-(joining?joinStart:t>=fuStart?fuStart:gunStart);
-  const phase=since<0?-1:since%cycle;
-  const target=t>=leftStart?'left':joining?(Math.floor(since/cycle)%2?'fu':'gun'):(t>=fuStart?'fu':'gun');
-  const outward=target==='gun', step=joining?.21:.32, dir=outward?-1:1;
   const ix=1375,z=2.59,screenX=1196,screenY=495;
   const ox=screenX-z*ix,oy=screenY-z*XY;
-  const hit=outward?5:1,strokeStart=.19;
-  const contactX=ix+(outward?0:8);
-  const events=[];
-  if(target!=='left'){
-    for(let n=0;n<5;n++)events.push({j:hit+dir*n,age:phase-strokeStart-step*n,x:contactX,
-      strength:4.15,direction:dir,harmonic:false});
-  }else{
-    const age=t-(leftStart+.42);
-    events.push({j:3,age,x:contactX,strength:3.2,direction:1,harmonic:false});
+  // Right-hand study. Index 0 is the outer (low) string. Contact points follow
+  // a shallow diagonal across the fan of strings. In the joined demonstration,
+  // each return picks up on the neighbouring course after the turn.
+  const strokes=[
+    {at:gunStart+.20,from:6,to:2,step:.36},
+    {at:gunStart+3.12,from:5,to:0,step:.34},
+    {at:fuStart+.18,from:0,to:4,step:.36},
+    {at:fuStart+3.20,from:1,to:6,step:.34}
+  ];
+  for(let n=0;n<6;n++){
+    const outward=n%2===0;
+    strokes.push({at:joinStart+.19+n*1.43,from:outward?5:1,to:outward?0:6,step:.224});
   }
+  const stroke=strokes.filter(s=>t>=s.at-.14).at(-1)||strokes[0];
+  const target=t>=leftStart?'left':t<fuStart?'gun':t<joinStart?'fu':stroke.from>stroke.to?'gun':'fu';
+  const contactX=(j,direction)=>ix+(j-3)*5+(direction<0?-4:8);
+  const events=[];
+  for(const s of strokes){
+    const dir=Math.sign(s.to-s.from);
+    for(let n=0;n<=Math.abs(s.to-s.from);n++){
+      const j=s.from+dir*n, age=t-s.at-s.step*n;
+      if(age>=-.047&&age<=.43)events.push({j,age,x:contactX(j,dir),strength:4.3,direction:dir});
+    }
+  }
+  const slideString=3;
+  if(target==='left')events.push({j:slideString,age:t-(leftStart+.42),x:contactX(slideString,1),strength:3.5,direction:1});
   // The animated span is painted on a string-free body at the same scale as the lit contact.
   c.save();c.beginPath();c.rect(414,207,1506,536);c.clip();
   qinBody(c,ox,oy,z,0,events);
   c.restore();
   c.fillStyle=grad(c,411,0,770,0,[[0,'#111B23'],[.52,'rgba(16,26,34,.76)'],[1,'rgba(16,26,34,0)']]);c.fillRect(411,180,360,574);
-  type(c,({gun:'滚',fu:'拂',left:'滑音'})[target],143,492,target==='left'?105:135,paper,serif);
+  const technique={
+    gun:['滚','Gǔn','Ring finger sweeps outward','无名指由内向外扫弦'],
+    fu:['拂','Fú','Index finger sweeps inward','食指由外向内扫弦'],
+    left:['滑音','Huáyīn','The left hand slides','左手沿弦移动']
+  }[target];
+  type(c,technique[0],143,492,target==='left'?105:135,paper,serif);
+  const romanX=157+c.measureText(technique[0]).width;
+  type(c,technique[1],romanX,477,36,amber,uiEn);
   line(c,150,531,234,531,amber,1.8);
-  type(c,({gun:'Gǔn  /  outward sweep',fu:'Fú  /  inward sweep',left:'Slide  /  left hand'})[target],
-    150,583,29,'#E5CEAC',sans);
-  type(c,({gun:'无名指 · 由内向外',fu:'食指 · 由外向内',left:'左手沿弦移动'})[target],151,631,27,stone,sans);
+  type(c,technique[2],150,586,34,'#EAD8B9',uiEn);
+  type(c,technique[3],151,631,28,'#BECAC5',sans);
   const qtop=oy+z*sy(0,ix), qbottom=oy+z*sy(6,ix);
-  type(c,'外侧',1662,qtop-5,22,stone,sans);type(c,'OUTER',1662,qtop+19,16,stone,mono);
-  type(c,'内侧',1662,qbottom+8,22,stone,sans);type(c,'INNER',1662,qbottom+31,16,stone,mono);
+  type(c,'Outer',1662,qtop-5,26,'#DFE5DA',uiEn);type(c,'外侧',1662,qtop+23,22,'#B8C6C1',sans);
+  type(c,'Inner',1662,qbottom+8,26,'#DFE5DA',uiEn);type(c,'内侧',1662,qbottom+36,22,'#B8C6C1',sans);
   if(target==='left'){
     const motion=ease(t,leftStart+.7,leftStart+4.5);
-    const movingX=775+308*motion, yn=oy+z*sy(3,ix);
+    const movingX=775+308*motion, yn=oy+z*sy(slideString,(movingX-ox)/z);
     line(c,748,yn+20,1140,yn+20,'rgba(139,202,191,.4)',1.25);
     arrow(c,768,yn+39,1118,yn+39,aqua,2);
     circ(c,movingX,yn,5.6,'#F1D293');c.beginPath();c.arc(movingX,yn,15.5,0,TAU);
     c.lineWidth=1.4;c.strokeStyle=aqua;c.stroke();return;
   }
-  const col=outward?amber:aqua,xx=ox+z*contactX;
-  const y=j=>oy+z*sy(j,contactX);
-  const position=lerp(hit,hit+dir*4,sat((phase-strokeStart)/(4*step)));
-  const py=y(position);
-  const alpha=phase<0?.28:1-ease(phase,cycle-.36,cycle-.04);
+  const dir=Math.sign(stroke.to-stroke.from), col=dir<0?amber:aqua;
+  const age=t-stroke.at, duration=Math.abs(stroke.to-stroke.from)*stroke.step;
+  const position=lerp(stroke.from,stroke.to,sat(age/duration));
+  const x=j=>ox+z*contactX(j,dir);
+  const y=j=>oy+z*sy(j,contactX(j,dir));
+  const px=x(position),py=y(position);
+  // Release the pointer once the sweep ends, including while the narrator pauses.
+  const alpha=ease(age,-.13,.02)*(1-ease(age,duration+.08,duration+.33));
   withAlpha(c,alpha,()=>{
-    arrow(c,xx+58,y(hit)-dir*19,xx+58,py+dir*17,col,2.8);
+    arrow(c,x(stroke.from)+63,y(stroke.from)-dir*19,px+63,py+dir*17,col,2.8);
     for(const event of events){
       const age=event.age;if(age<0||age>.34)continue;
       // A brief rim just beside the string reads as an impact, not a duplicate string.
       const a=Math.exp(-age*11);c.save();c.globalAlpha*=a;
-      c.beginPath();c.arc(xx,y(event.j),8+age*40,0,TAU);c.strokeStyle=col;c.lineWidth=1.55;c.stroke();c.restore();
+      c.beginPath();c.arc(ox+z*event.x,oy+z*sy(event.j,event.x),8+age*40,0,TAU);c.strokeStyle=col;c.lineWidth=1.55;c.stroke();c.restore();
     }
-    c.beginPath();c.arc(xx,py,11,0,TAU);c.strokeStyle=col;c.lineWidth=1.25;c.stroke();
+    c.beginPath();c.arc(px,py,11,0,TAU);c.strokeStyle=col;c.lineWidth=1.6;c.stroke();
   });
 }
 function startRuler(c,shared,t){
@@ -374,26 +463,29 @@ function startRuler(c,shared,t){
 function sceneHarm(c,t,shared) {
   const intro=ease(t,55,59.5);
   withAlpha(c,intro,()=>{
-    textHeader(c,'《流水》 · 古琴独奏','一声能走多远？');
+    textHeader(c,'Flowing Streams · Guqin solo','《流水》· 古琴独奏',
+      'How far can one note travel?','一声能走多远？');
     mainQin(c,t);
-    strip(c,shared,t,{title:'泛音  /  选段',source:36.5,duration:20,key:'harm',start:70,end:90,absolute:1});
+    strip(c,shared,t,{title:['Harmonics','泛音选段'],source:36.5,duration:20,key:'harm',start:70,end:90,absolute:1});
   });
   startRuler(c,shared,t);
 }
 function sceneRush(c,t,shared) {
-  textHeader(c,'《流水》 · 第六段后半','从一颗音，到一股水');
+  textHeader(c,'Flowing Streams · Section 6, second half','《流水》· 第六段后半',
+    'From one note to a current','从一颗音，到一股水','zh');
   const phase=t-104,power=t>=104&&t<=134?.67+.3*(shared?.amp?.(t)||0):.65;
   ripple(c,phase,power);
-  strip(c,shared,t,{title:'连续拨弦  /  选段',source:247,duration:30,key:'rush',start:104,end:134,absolute:1});
+  strip(c,shared,t,{title:['Successive plucks','连续拨弦选段'],source:247,duration:30,key:'rush',start:104,end:134,absolute:1});
 }
 function sceneTechnique(c,t,shared) {
   diagram(c,t,shared);
-  textHeader(c,'《流水》 · 演奏技法','一去，一回');
+  textHeader(c,'Flowing Streams · Playing technique','《流水》· 演奏技法',
+    'An outward sweep, then a return','一去，一回','zh');
   const u=ease(t,135,140);withAlpha(c,u,()=>{
     line(c,150,769,1770,769,'rgba(161,185,171,.21)',1);
-    type(c,'滚拂',150,811,23,amber,sans);
-    type(c,'右手扫过数弦',245,811,23,'#B5BBB3',sans);
-    type(c,'左手滑音',1660,811,23,t>158?aqua:'#889698',sans,'right');
+    pair(c,'Gǔn–fú','滚拂',150,812,28,25,amber,amber);
+    pair(c,'Right hand sweeps across strings','右手扫过数弦',450,812,27,25,'#D1D7CE','#B4C2BB');
+    pair(c,'Left hand slides','左手滑音',1345,812,27,25,t>158?aqua:'#B3BEBC','#B4C2BB');
   });
 }
 // Each envelope comes from the same continuous source at the same scale. The three
@@ -453,14 +545,14 @@ function sceneFigures(c,t,shared) {
   const reset=1-ease(t,b.end+.26,both.start-.19);
   const heardA=follow!==null?follow:a.source_start+(sourcePos(a)-a.source_start)*reset;
   const heardB=follow!==null?follow:b.source_start+(sourcePos(b)-b.source_start)*reset;
-  textHeader(c,'《流水》  /  LISTENING LAB',afterBoth?'前一串未尽，后一串已至':'两串拨弦，怎样相接？');
-  type(c,afterBoth?'One figure rings into the next':'Two figures from the same performance',
-    151,268,30,'#AEBEB8',sans);
-  let label=(t>=both.start-.5)?'A + B':t>=b.start-.4?'B':'A';
-  let caption={A:'前一串  /  FIRST FIGURE',B:'后一串  /  NEXT FIGURE','A + B':'连续原录  /  ORIGINAL AT FULL SPEED'}[label];
-  if(isCoda)caption='回到乐句  /  IN CONTEXT';
+  textHeader(c,'Flowing Streams · Close listening','《流水》· 细听',
+    afterBoth?'One figure rings into the next':'How do the two figures meet?',
+    afterBoth?'前一串未尽，后一串已至':'两串拨弦，怎样相接？');
+  const label=(t>=both.start-.5)?'A + B':t>=b.start-.4?'B':'A';
+  const caption=isCoda?['Back in the phrase','回到乐句']:
+    {A:['First figure','前一串'],B:['Second figure','后一串'],'A + B':['Uncut, at full speed','连续原录 · 原速']}[label];
   type(c,label,149,405,62,label==='B'?aqua:amber,mono);
-  type(c,caption,label==='A + B'?379:228,401,26,'#D7DAD1',sans);
+  pair(c,caption[0],caption[1],label==='A + B'?379:228,401,33,27,'#DCE1D7','#BECAC4');
   const aw=sourceX(a.source_end)-sourceX(a.source_start),bw=sourceX(b.source_end)-sourceX(b.source_start);
   const dim='rgba(168,190,178,.39)';
   line(c,drawStartA,y,drawStartA+aw,y,dim,1);
@@ -489,17 +581,18 @@ function sceneFigures(c,t,shared) {
   withAlpha(c,join,()=>{
     const jx=sourceX(b.source_start), hi=ease(t,both.start+(a.source_end-a.source_start)-.13,both.start+(a.source_end-a.source_start)+.17);
     c.save();c.setLineDash([3,6]);line(c,jx,y-91,jx,y+70,'rgba(242,222,167,.70)',1.2);c.restore();
-    type(c,'原录接点  /  JOIN',jx,y+169,18,hi?stone:'#9EADA8',sans,'center');
+    type(c,'Join · 原录接点',jx,y+169,24,hi?'#C0CEC6':'#ADBBB2',dualSans,'center');
   });
   line(c,150,763,1770,763,'rgba(161,185,171,.25)',1);
-  type(c,'来源  /  SOURCE',150,808,20,stone,sans);
-  type(c,isCoda?'04:21.00   —   04:27.00':'04:21.62   —   04:26.23',360,808,22,'#CFD4CA',mono);
-  type(c,joinedLegend(t,both,coda),1770,807,22,'#B3BFB7',sans,'right');
+  pair(c,'Source time','原录位置',150,808,26,24,'#C9D3CB',stone);
+  type(c,isCoda?'04:21.00  —  04:27.00':'04:21.62  —  04:26.23',470,808,26,'#D5DACF',mono);
+  const legend=joinedLegend(t,both,coda);
+  pair(c,legend[0],legend[1],1300,808,27,24,'#C9D3CB',stone);
 }
 function joinedLegend(t,joined,coda) {
-  if(t>=coda.start-.4)return '上下文  /  FULL PHRASE';
-  if(t>=joined.start-.5)return '一个连续片段  /  CONTINUOUS TAKE';
-  return '分开听  /  IN ISOLATION';
+  if(t>=coda.start-.4)return ['In context','在乐句中'];
+  if(t>=joined.start-.5)return ['Continuous take','连续片段'];
+  return ['In isolation','分开听'];
 }
 export async function prepareQin() {
   if(layers.qin)return;

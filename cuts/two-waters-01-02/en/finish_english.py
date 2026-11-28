@@ -52,7 +52,7 @@ WrapStyle: 2
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
 Style: English,{opt.en_font},52,&H00ECF1F5,&H00FFFFFF,&H4520120A,&H90150D08,0,0,0,0,100,100,0,0,1,1.9,1,5,100,100,0,1
 Style: Chinese,{opt.zh_font},40,&H00CBD8DE,&H00FFFFFF,&H4520120A,&H90150D08,0,0,0,0,100,100,0.5,0,1,1.5,1,5,100,100,0,1
-Style: Credit,{opt.en_font},26,&H00BAD0D0,&H00FFFFFF,&H8020150A,&H94100804,0,0,0,0,100,100,0,0,1,1,0,1,150,118,204,1
+Style: Credit,{opt.en_font},27,&H00CCDEDE,&H00FFFFFF,&H8020150A,&H94100804,0,0,0,0,100,100,0,0,1,1,0,1,150,118,204,1
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """
@@ -70,7 +70,8 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
         for style,y,content in placed:
             result.append(f'Dialogue: 2,{ass_time(t0)},{ass_time(t1)},{style},,0,0,0,,'+
                           f'{{\\pos(960,{y})\\fad(55,70)}}'+content)
-    result.append(r'Dialogue: 1,0:00:21.05,0:00:28.00,Credit,,0,0,0,,{\fad(300,400)}Surf excerpt · NASA / Wind, Rain, Surf / CC BY-NC')
+    result.append(r'Dialogue: 1,0:00:21.05,0:00:28.00,Credit,,0,0,0,,{\fad(300,400)}'
+                  + r'{\fn' + opt.zh_font + '}海浪录音' + r'{\rCredit}  /  Surf recording   ·   NASA   ·   Wind, Rain, Surf   ·   CC BY-NC')
     return '\n'.join(result)+'\n'
 
 def main():
@@ -90,7 +91,13 @@ def main():
     with tempfile.TemporaryDirectory(prefix='en-bilingual-cut-') as tmp:
         d=Path(tmp)
         (d/'captions.ass').write_text(ass,encoding='utf-8-sig')
-        (d/'meta.txt').write_text(';FFMETADATA1\ntitle=Two Waters on the Golden Record | Parts 1 and 2\ncomment=English narration with bilingual English and Chinese captions. NASA, Wind, Rain, Surf, CC BY-NC (https://soundcloud.com/nasa/wind-rain-surf). Guqin recording supplied by the project team.\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=0\nEND=55000\ntitle=Two Waters on the Golden Record\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=55000\nEND=215000\ntitle=When Do Individual Notes Become a Current?\n',encoding='utf-8')
+        (d/'meta.txt').write_text(
+            ';FFMETADATA1\ntitle=Two Waters on the Golden Record | 金唱片上的两种水\n'
+            'comment=English narration with bilingual graphics and captions. NASA, Wind, Rain, Surf, '
+            'CC BY-NC (https://soundcloud.com/nasa/wind-rain-surf). Guqin recording supplied by the project team.\n'
+            '[CHAPTER]\nTIMEBASE=1/1000\nSTART=0\nEND=55000\ntitle=Two Waters on the Golden Record / 金唱片上的两种水\n'
+            '[CHAPTER]\nTIMEBASE=1/1000\nSTART=55000\nEND=215000\ntitle=When Do Individual Notes Become a Current? / 从一颗音，到一股水\n',
+            encoding='utf-8')
         subprocess.run([ff,'-y','-nostdin','-hide_banner','-loglevel','error','-i',str(o.picture.resolve()),
                         '-i',str(o.audio.resolve()),'-f','ffmetadata','-i','meta.txt','-map','0:v:0','-map','1:a:0',
                         '-map_metadata','2','-map_chapters','2','-metadata:s:a:0','language=eng','-metadata:s:a:0','title=English narration',

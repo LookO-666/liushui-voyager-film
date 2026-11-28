@@ -23,8 +23,9 @@ def main():
     opts.scratch.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='en-engine-',dir=opts.scratch) as tmp:
         engine=Path(tmp)
-        for name in ('render_film.py','stage.mjs','opening.mjs'):
+        for name in ('render_film.py','stage.mjs'):
             shutil.copyfile(opts.base/name,engine/name)
+        shutil.copyfile(HERE/'opening_en.mjs',engine/'opening.mjs')
         shutil.copyfile(HERE/'qin_en.mjs',engine/'qin.mjs')
         cmd=[sys.executable,'-u',str(engine/'render_film.py'),'--clean',
              '--cues',str(opts.cues.resolve()),'--peaks',str((opts.peaks or HERE/'peaks_en.json').resolve()),
