@@ -1,0 +1,366 @@
+{
+  "speech": [
+    {
+      "id": "listen",
+      "start": 0.35,
+      "end": 2.8,
+      "en": "Listen to these two sounds.",
+      "zh": "先听这两种声音。",
+      "parts": [
+        {
+          "en": "Listen to these two sounds.",
+          "zh": "先听这两种声音。"
+        }
+      ],
+      "tts": "Listen to these two sounds."
+    },
+    {
+      "id": "coast",
+      "start": 20.7,
+      "end": 23.85,
+      "en": "First, waves breaking on the shore.",
+      "zh": "第一段，是浪打在岸上。",
+      "parts": [
+        {
+          "en": "First, waves breaking on the shore.",
+          "zh": "第一段，是浪打在岸上。"
+        }
+      ],
+      "tts": "First, waves breaking on the shore."
+    },
+    {
+      "id": "qin_reveal",
+      "start": 24,
+      "end": 27.25,
+      "en": "Then, the seven strings of a guqin.",
+      "zh": "第二段，是一张七弦古琴。",
+      "parts": [
+        {
+          "en": "Then, the seven strings of a guqin.",
+          "zh": "第二段，是一张七弦古琴。"
+        }
+      ],
+      "tts": "Then, the seven strings of a 古琴."
+    },
+    {
+      "id": "destination",
+      "start": 27.55,
+      "end": 30.95,
+      "en": "Both sounds made the same journey.",
+      "zh": "这两种声音有一个共同的去处。",
+      "parts": [
+        {
+          "en": "Both sounds made the same journey.",
+          "zh": "这两种声音有一个共同的去处。"
+        }
+      ],
+      "tts": "Both sounds made the same journey."
+    },
+    {
+      "id": "launch",
+      "start": 31.15,
+      "end": 37.8,
+      "en": "In 1977, each Voyager spacecraft left Earth carrying a Golden Record.",
+      "zh": "1977 年，两艘旅行者号各带着一张金唱片飞离地球。",
+      "parts": [
+        {
+          "en": "In 1977, each Voyager spacecraft",
+          "zh": "1977 年，两艘旅行者号"
+        },
+        {
+          "en": "left Earth carrying a Golden Record.",
+          "zh": "各带着一张金唱片飞离地球。"
+        }
+      ],
+      "tts": "In 1977, each Voyager spacecraft left Earth carrying a Golden Record."
+    },
+    {
+      "id": "collection",
+      "start": 38.1,
+      "end": 43.5,
+      "en": "Alongside the surf is Flowing Streams, played by Guan Pinghu.",
+      "zh": "除海浪外，唱片中还有管平湖演奏的《流水》。",
+      "parts": [
+        {
+          "en": "Alongside the surf is Flowing Streams, played by Guan Pinghu.",
+          "zh": "除海浪外，唱片中还有管平湖演奏的《流水》。"
+        }
+      ],
+      "tts": "Alongside the surf is Flowing Streams, played by 管平湖."
+    },
+    {
+      "id": "duration",
+      "start": 43.85,
+      "end": 47.5,
+      "en": "Seven minutes, thirty-seven seconds.",
+      "zh": "曲长七分三十七秒。",
+      "parts": [
+        {
+          "en": "Seven minutes, thirty-seven seconds.",
+          "zh": "曲长七分三十七秒。"
+        }
+      ],
+      "tts": "Seven minutes, thirty-seven seconds."
+    },
+    {
+      "id": "opening_question",
+      "start": 48.1,
+      "end": 54.05,
+      "en": "The waves carried the sound of water. What else can the music carry?",
+      "zh": "海浪已经带去了水的声音。这首琴曲又能带去什么？",
+      "parts": [
+        {
+          "en": "The waves carried the sound of water.",
+          "zh": "海浪已经带去了水的声音。"
+        },
+        {
+          "en": "What else can the music carry?",
+          "zh": "这首琴曲又能带去什么？"
+        }
+      ],
+      "tts": "The waves carried the sound of water. What else can the music carry?"
+    },
+    {
+      "id": "single_note",
+      "start": 55.55,
+      "end": 59.9,
+      "en": "Early in the piece, listen for a few soft notes.",
+      "zh": "从曲子前面听起，留意这几个轻轻的音。",
+      "parts": [
+        {
+          "en": "Early in the piece, listen for a few soft notes.",
+          "zh": "从曲子前面听起，留意这几个轻轻的音。"
+        }
+      ],
+      "tts": "Early in the piece, listen for a few soft notes."
+    },
+    {
+      "id": "decay",
+      "start": 60.1,
+      "end": 64.55,
+      "en": "Each pluck is distinct, and the note rings on.",
+      "zh": "拨弦的那一下很清晰，余音还在延续。",
+      "parts": [
+        {
+          "en": "Each pluck is distinct, and the note rings on.",
+          "zh": "拨弦的那一下很清晰，余音还在延续。"
+        }
+      ],
+      "tts": "Each pluck is distinct, and the note rings on."
+    },
+    {
+      "id": "listen_decay",
+      "start": 64.75,
+      "end": 69.45,
+      "en": "Pick one note. Follow it until it fades.",
+      "zh": "挑其中一声，听它怎样慢慢消失。",
+      "parts": [
+        {
+          "en": "Pick one note. Follow it until it fades.",
+          "zh": "挑其中一声，听它怎样慢慢消失。"
+        }
+      ],
+      "tts": "Pick one note. Follow it until it fades."
+    },
+    {
+      "id": "harmonics",
+      "start": 90.45,
+      "end": 93.1,
+      "en": "Those are harmonics.",
+      "zh": "这些清亮的声音叫作泛音。",
+      "parts": [
+        {
+          "en": "Those are harmonics.",
+          "zh": "这些清亮的声音叫作泛音。"
+        }
+      ],
+      "tts": "Those are harmonics."
+    },
+    {
+      "id": "touch",
+      "start": 93.3,
+      "end": 97.8,
+      "en": "The left hand lightly touches the string. The right hand plucks it.",
+      "zh": "左手轻轻触弦，右手将弦拨响。",
+      "parts": [
+        {
+          "en": "The left hand lightly touches the string.",
+          "zh": "左手轻轻触弦，"
+        },
+        {
+          "en": "The right hand plucks it.",
+          "zh": "右手将弦拨响。"
+        }
+      ],
+      "tts": "The left hand lightly touches the string. The right hand plucks it."
+    },
+    {
+      "id": "to_dense",
+      "start": 98.05,
+      "end": 103.65,
+      "en": "Now, section six. Can you still follow a single note to the end?",
+      "zh": "现在听第六段。还能把其中一声一直听到尾吗？",
+      "parts": [
+        {
+          "en": "Now, section six.",
+          "zh": "现在听第六段。"
+        },
+        {
+          "en": "Can you still follow a single note to the end?",
+          "zh": "还能把其中一声一直听到尾吗？"
+        }
+      ],
+      "tts": "Now, section six. Can you still follow a single note to the end?"
+    },
+    {
+      "id": "right_hand",
+      "start": 135.05,
+      "end": 139.8,
+      "en": "Watch the right hand sweep out, then back.",
+      "zh": "看右手怎样向外一扫，再扫回来。",
+      "parts": [
+        {
+          "en": "Watch the right hand sweep out, then back.",
+          "zh": "看右手怎样向外一扫，再扫回来。"
+        }
+      ],
+      "tts": "Watch the right hand sweep out, then back."
+    },
+    {
+      "id": "gun",
+      "start": 140.05,
+      "end": 147.35,
+      "en": "The ring finger sweeps outward across several strings. This stroke is called gǔn.",
+      "zh": "无名指向外扫过数根弦。这个动作叫“滚”。",
+      "parts": [
+        {
+          "en": "The ring finger sweeps outward across several strings.",
+          "zh": "无名指向外扫过数根弦。"
+        },
+        {
+          "en": "This stroke is called gǔn.",
+          "zh": "这个动作叫“滚”。"
+        }
+      ],
+      "tts": "The ring finger sweeps outward across several strings. This stroke is called 滚."
+    },
+    {
+      "id": "fu",
+      "start": 148.1,
+      "end": 154.5,
+      "en": "The index finger sweeps back the other way. This is fú.",
+      "zh": "食指换个方向扫回来。这叫“拂”。",
+      "parts": [
+        {
+          "en": "The index finger sweeps back the other way.",
+          "zh": "食指换个方向扫回来。"
+        },
+        {
+          "en": "This is fú.",
+          "zh": "这叫“拂”。"
+        }
+      ],
+      "tts": "The index finger sweeps back the other way. This is 拂."
+    },
+    {
+      "id": "overlap",
+      "start": 155.05,
+      "end": 163,
+      "en": "As the strokes alternate, one sweep is still ringing when the next begins.",
+      "zh": "这两种指法交替出现，前一串余音还在，下一串已经响起。",
+      "parts": [
+        {
+          "en": "As the strokes alternate,",
+          "zh": "这两种指法交替出现，"
+        },
+        {
+          "en": "one sweep is still ringing when the next begins.",
+          "zh": "前一串余音还在，下一串已经响起。"
+        }
+      ],
+      "tts": "As the strokes alternate, one sweep is still ringing when the next begins."
+    },
+    {
+      "id": "slide",
+      "start": 163.75,
+      "end": 171.6,
+      "en": "Meanwhile, the left hand slides along the string, bending the pitch up or down as the note rings.",
+      "zh": "与此同时，左手沿着琴弦滑动，让仍在响着的音升高或降低。",
+      "parts": [
+        {
+          "en": "Meanwhile, the left hand slides along the string,",
+          "zh": "与此同时，左手沿着琴弦滑动，"
+        },
+        {
+          "en": "bending the pitch up or down as the note rings.",
+          "zh": "让仍在响着的音升高或降低。"
+        }
+      ],
+      "tts": "Meanwhile, the left hand slides along the string, bending the pitch up or down as the note rings."
+    },
+    {
+      "id": "replay",
+      "start": 171.85,
+      "end": 176.65,
+      "en": "Hear A, then B, then the uncut phrase.",
+      "zh": "先听 A，再听 B，最后听连起来的原句。",
+      "parts": [
+        {
+          "en": "Hear A, then B, then the uncut phrase.",
+          "zh": "先听 A，再听 B，最后听连起来的原句。"
+        }
+      ],
+      "tts": "Hear A, then B, then the uncut phrase."
+    },
+    {
+      "id": "catchup",
+      "start": 192.5,
+      "end": 197.3,
+      "en": "When B begins, A is still ringing.",
+      "zh": "B 进来时，A 的尾音还在响。",
+      "parts": [
+        {
+          "en": "When B begins, A is still ringing.",
+          "zh": "B 进来时，A 的尾音还在响。"
+        }
+      ],
+      "tts": "When B begins, A is still ringing."
+    },
+    {
+      "id": "blur",
+      "start": 197.55,
+      "end": 202.2,
+      "en": "The new plucks stand out. The ringing strings blend together.",
+      "zh": "新的拨弦清晰可辨，弦上的余音却交叠在一起。",
+      "parts": [
+        {
+          "en": "The new plucks stand out.",
+          "zh": "新的拨弦清晰可辨，"
+        },
+        {
+          "en": "The ringing strings blend together.",
+          "zh": "弦上的余音却交叠在一起。"
+        }
+      ],
+      "tts": "The new plucks stand out. The ringing strings blend together."
+    },
+    {
+      "id": "flow",
+      "start": 202.35,
+      "end": 208.65,
+      "en": "That’s how the guqin evokes rapids: each sweep overtaking the last.",
+      "zh": "古琴的急流感从这里来：一串拨弦追上了前一串。",
+      "parts": [
+        {
+          "en": "That’s how the guqin evokes rapids:",
+          "zh": "古琴的急流感从这里来："
+        },
+        {
+          "en": "each sweep overtaking the last.",
+          "zh": "一串拨弦追上了前一串。"
+        }
+      ],
+      "tts": "That’s how the 古琴 evokes rapids: each sweep overtaking the last."
+    }
+  ]
+}

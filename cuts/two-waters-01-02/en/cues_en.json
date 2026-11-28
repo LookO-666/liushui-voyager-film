@@ -1,0 +1,473 @@
+{
+  "version": 1,
+  "duration": 215,
+  "sample_rate": 48000,
+  "narrator": "en-US-AndrewMultilingualNeural",
+  "music_source_duration": 456.78295833333334,
+  "source_sha256": "698348dc1c9e831b080db32596e4a4f4973edf932ab78b66e1bcc54f8fc8c5c4",
+  "music": [
+    {
+      "id": "surf",
+      "start": 3,
+      "end": 10,
+      "source_start": 0,
+      "source_end": 7,
+      "source": "surf"
+    },
+    {
+      "id": "qin_intro",
+      "start": 10.15,
+      "end": 20.15,
+      "source_start": 262,
+      "source_end": 272,
+      "source": "guqin"
+    },
+    {
+      "id": "harmonics",
+      "start": 70,
+      "end": 90,
+      "source_start": 36.5,
+      "source_end": 56.5,
+      "source": "guqin"
+    },
+    {
+      "id": "rolls",
+      "start": 104,
+      "end": 134,
+      "source_start": 247,
+      "source_end": 277,
+      "source": "guqin"
+    },
+    {
+      "id": "figure_a",
+      "start": 177.6,
+      "end": 179.32,
+      "source_start": 261.62,
+      "source_end": 263.34,
+      "source": "guqin"
+    },
+    {
+      "id": "figure_b",
+      "start": 181.1,
+      "end": 183.99,
+      "source_start": 263.34,
+      "source_end": 266.23,
+      "source": "guqin"
+    },
+    {
+      "id": "figures_joined",
+      "start": 186.4,
+      "end": 191.01,
+      "source_start": 261.62,
+      "source_end": 266.23,
+      "source": "guqin"
+    },
+    {
+      "id": "coda",
+      "start": 209.0,
+      "end": 215.0,
+      "source_start": 261.0,
+      "source_end": 267.0,
+      "source": "guqin"
+    }
+  ],
+  "speech": [
+    {
+      "id": "listen",
+      "start": 0.35,
+      "end": 1.94,
+      "en": "Listen to these two sounds.",
+      "zh": "先听这两种声音。",
+      "duration_fit_ratio": 1.0
+    },
+    {
+      "id": "coast",
+      "start": 20.7,
+      "end": 23.136,
+      "en": "First, waves breaking on the shore.",
+      "zh": "第一段，是浪打在岸上。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "qin_reveal",
+      "start": 24,
+      "end": 26.514,
+      "en": "Then, the seven strings of a guqin.",
+      "zh": "第二段，是一张七弦古琴。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "destination",
+      "start": 27.55,
+      "end": 29.34,
+      "en": "Both sounds made the same journey.",
+      "zh": "这两种声音有一个共同的去处。",
+      "duration_fit_ratio": 1.0
+    },
+    {
+      "id": "launch",
+      "start": 31.15,
+      "end": 37.688,
+      "en": "In 1977, each Voyager spacecraft left Earth carrying a Golden Record.",
+      "zh": "1977 年，两艘旅行者号各带着一张金唱片飞离地球。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "collection",
+      "start": 38.1,
+      "end": 43.243,
+      "en": "Alongside the surf is Flowing Streams, played by Guan Pinghu.",
+      "zh": "除海浪外，唱片中还有管平湖演奏的《流水》。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "duration",
+      "start": 43.85,
+      "end": 46.375,
+      "en": "Seven minutes, thirty-seven seconds.",
+      "zh": "曲长七分三十七秒。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "opening_question",
+      "start": 48.1,
+      "end": 51.614,
+      "en": "The waves carried the sound of water. What else can the music carry?",
+      "zh": "海浪已经带去了水的声音。这首琴曲又能带去什么？",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "single_note",
+      "start": 55.55,
+      "end": 58.907,
+      "en": "Early in the piece, listen for a few soft notes.",
+      "zh": "从曲子前面听起，留意这几个轻轻的音。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "decay",
+      "start": 60.1,
+      "end": 63.118,
+      "en": "Each pluck is distinct, and the note rings on.",
+      "zh": "拨弦的那一下很清晰，余音还在延续。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "listen_decay",
+      "start": 64.75,
+      "end": 67.691,
+      "en": "Pick one note. Follow it until it fades.",
+      "zh": "挑其中一声，听它怎样慢慢消失。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "harmonics",
+      "start": 90.45,
+      "end": 91.55,
+      "en": "Those are harmonics.",
+      "zh": "这些清亮的声音叫作泛音。",
+      "duration_fit_ratio": 1.0
+    },
+    {
+      "id": "touch",
+      "start": 93.3,
+      "end": 97.741,
+      "en": "The left hand lightly touches the string. The right hand plucks it.",
+      "zh": "左手轻轻触弦，右手将弦拨响。",
+      "duration_fit_ratio": 0.946
+    },
+    {
+      "id": "to_dense",
+      "start": 98.05,
+      "end": 102.827,
+      "en": "Now, section six. Can you still follow a single note to the end?",
+      "zh": "现在听第六段。还能把其中一声一直听到尾吗？",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "right_hand",
+      "start": 135.05,
+      "end": 137.412,
+      "en": "Watch the right hand sweep out, then back.",
+      "zh": "看右手怎样向外一扫，再扫回来。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "gun",
+      "start": 140.05,
+      "end": 145.641,
+      "en": "The ring finger sweeps outward across several strings. This stroke is called gǔn.",
+      "zh": "无名指向外扫过数根弦。这个动作叫“滚”。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "fu",
+      "start": 148.1,
+      "end": 151.794,
+      "en": "The index finger sweeps back the other way. This is fú.",
+      "zh": "食指换个方向扫回来。这叫“拂”。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "overlap",
+      "start": 155.05,
+      "end": 160.506,
+      "en": "As the strokes alternate, one sweep is still ringing when the next begins.",
+      "zh": "这两种指法交替出现，前一串余音还在，下一串已经响起。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "slide",
+      "start": 163.75,
+      "end": 170.241,
+      "en": "Meanwhile, the left hand slides along the string, bending the pitch up or down as the note rings.",
+      "zh": "与此同时，左手沿着琴弦滑动，让仍在响着的音升高或降低。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "replay",
+      "start": 171.85,
+      "end": 175.914,
+      "en": "Hear A, then B, then the uncut phrase.",
+      "zh": "先听 A，再听 B，最后听连起来的原句。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "catchup",
+      "start": 192.5,
+      "end": 195.152,
+      "en": "When B begins, A is still ringing.",
+      "zh": "B 进来时，A 的尾音还在响。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "blur",
+      "start": 197.55,
+      "end": 201.455,
+      "en": "The new plucks stand out. The ringing strings blend together.",
+      "zh": "新的拨弦清晰可辨，弦上的余音却交叠在一起。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "flow",
+      "start": 202.35,
+      "end": 207.741,
+      "en": "That’s how the guqin evokes rapids: each sweep overtaking the last.",
+      "zh": "古琴的急流感从这里来：一串拨弦追上了前一串。",
+      "duration_fit_ratio": 0.94
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.35,
+      "end": 1.94,
+      "en": "Listen to these two sounds.",
+      "zh": "先听这两种声音。"
+    },
+    {
+      "start": 20.7,
+      "end": 23.136,
+      "en": "First, waves breaking on the shore.",
+      "zh": "第一段，是浪打在岸上。"
+    },
+    {
+      "start": 24,
+      "end": 26.514,
+      "en": "Then, the seven strings of a guqin.",
+      "zh": "第二段，是一张七弦古琴。"
+    },
+    {
+      "start": 27.55,
+      "end": 29.34,
+      "en": "Both sounds made the same journey.",
+      "zh": "这两种声音有一个共同的去处。"
+    },
+    {
+      "start": 31.15,
+      "end": 34.841,
+      "en": "In 1977, each Voyager spacecraft",
+      "zh": "1977 年，两艘旅行者号"
+    },
+    {
+      "start": 34.841,
+      "end": 37.688,
+      "en": "left Earth carrying a Golden Record.",
+      "zh": "各带着一张金唱片飞离地球。"
+    },
+    {
+      "start": 38.1,
+      "end": 43.243,
+      "en": "Alongside the surf is Flowing Streams, played by Guan Pinghu.",
+      "zh": "除海浪外，唱片中还有管平湖演奏的《流水》。"
+    },
+    {
+      "start": 43.85,
+      "end": 46.375,
+      "en": "Seven minutes, thirty-seven seconds.",
+      "zh": "曲长七分三十七秒。"
+    },
+    {
+      "start": 48.1,
+      "end": 50.244,
+      "en": "The waves carried the sound of water.",
+      "zh": "海浪已经带去了水的声音。"
+    },
+    {
+      "start": 50.244,
+      "end": 51.614,
+      "en": "What else can the music carry?",
+      "zh": "这首琴曲又能带去什么？"
+    },
+    {
+      "start": 55.55,
+      "end": 58.907,
+      "en": "Early in the piece, listen for a few soft notes.",
+      "zh": "从曲子前面听起，留意这几个轻轻的音。"
+    },
+    {
+      "start": 60.1,
+      "end": 63.118,
+      "en": "Each pluck is distinct, and the note rings on.",
+      "zh": "拨弦的那一下很清晰，余音还在延续。"
+    },
+    {
+      "start": 64.75,
+      "end": 67.691,
+      "en": "Pick one note. Follow it until it fades.",
+      "zh": "挑其中一声，听它怎样慢慢消失。"
+    },
+    {
+      "start": 90.45,
+      "end": 91.55,
+      "en": "Those are harmonics.",
+      "zh": "这些清亮的声音叫作泛音。"
+    },
+    {
+      "start": 93.3,
+      "end": 96.442,
+      "en": "The left hand lightly touches the string.",
+      "zh": "左手轻轻触弦，"
+    },
+    {
+      "start": 96.442,
+      "end": 97.741,
+      "en": "The right hand plucks it.",
+      "zh": "右手将弦拨响。"
+    },
+    {
+      "start": 98.05,
+      "end": 100.171,
+      "en": "Now, section six.",
+      "zh": "现在听第六段。"
+    },
+    {
+      "start": 100.171,
+      "end": 102.827,
+      "en": "Can you still follow a single note to the end?",
+      "zh": "还能把其中一声一直听到尾吗？"
+    },
+    {
+      "start": 135.05,
+      "end": 137.412,
+      "en": "Watch the right hand sweep out, then back.",
+      "zh": "看右手怎样向外一扫，再扫回来。"
+    },
+    {
+      "start": 140.05,
+      "end": 144.333,
+      "en": "The ring finger sweeps outward across several strings.",
+      "zh": "无名指向外扫过数根弦。"
+    },
+    {
+      "start": 144.333,
+      "end": 145.641,
+      "en": "This stroke is called gǔn.",
+      "zh": "这个动作叫“滚”。"
+    },
+    {
+      "start": 148.1,
+      "end": 150.859,
+      "en": "The index finger sweeps back the other way.",
+      "zh": "食指换个方向扫回来。"
+    },
+    {
+      "start": 150.859,
+      "end": 151.794,
+      "en": "This is fú.",
+      "zh": "这叫“拂”。"
+    },
+    {
+      "start": 155.05,
+      "end": 156.841,
+      "en": "As the strokes alternate,",
+      "zh": "这两种指法交替出现，"
+    },
+    {
+      "start": 156.841,
+      "end": 160.506,
+      "en": "one sweep is still ringing when the next begins.",
+      "zh": "前一串余音还在，下一串已经响起。"
+    },
+    {
+      "start": 163.75,
+      "end": 167.471,
+      "en": "Meanwhile, the left hand slides along the string,",
+      "zh": "与此同时，左手沿着琴弦滑动，"
+    },
+    {
+      "start": 167.471,
+      "end": 170.241,
+      "en": "bending the pitch up or down as the note rings.",
+      "zh": "让仍在响着的音升高或降低。"
+    },
+    {
+      "start": 171.85,
+      "end": 175.914,
+      "en": "Hear A, then B, then the uncut phrase.",
+      "zh": "先听 A，再听 B，最后听连起来的原句。"
+    },
+    {
+      "start": 192.5,
+      "end": 195.152,
+      "en": "When B begins, A is still ringing.",
+      "zh": "B 进来时，A 的尾音还在响。"
+    },
+    {
+      "start": 197.55,
+      "end": 199.129,
+      "en": "The new plucks stand out.",
+      "zh": "新的拨弦清晰可辨，"
+    },
+    {
+      "start": 199.129,
+      "end": 201.455,
+      "en": "The ringing strings blend together.",
+      "zh": "弦上的余音却交叠在一起。"
+    },
+    {
+      "start": 202.35,
+      "end": 205.422,
+      "en": "That’s how the guqin evokes rapids:",
+      "zh": "古琴的急流感从这里来："
+    },
+    {
+      "start": 205.422,
+      "end": 207.741,
+      "en": "each sweep overtaking the last.",
+      "zh": "一串拨弦追上了前一串。"
+    }
+  ],
+  "pcm_peak_dbfs": -2.02,
+  "comparison": {
+    "source_join": 263.34,
+    "joined_film_seam": 188.12,
+    "speed": 1.0,
+    "gain_db": 3.931
+  },
+  "narration_underscore": {
+    "start": 134.8,
+    "end": 173.3,
+    "source_start": 239.2,
+    "gain_between_utterances_db": -1.88
+  }
+}

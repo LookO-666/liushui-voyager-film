@@ -20,3 +20,5 @@ __pycache__/
 Thumbs.db
 !/cuts/two-waters-01-02/review.mp4
 !/cuts/two-waters-01-02/narration/*.mp3
+!/cuts/two-waters-01-02/en/review.mp4
+!/cuts/two-waters-01-02/en/narration/*.mp3
