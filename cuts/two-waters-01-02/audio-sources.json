@@ -1,0 +1,37 @@
+{
+  "sample_rate": 48000,
+  "duration": 215,
+  "track_credit": "《流水》｜项目组提供的录音片段。NASA 目录列管平湖演奏，7分37秒。",
+  "guqin": {
+    "required_filename": "videoplayback (1).m4a",
+    "sha256": "698348dc1c9e831b080db32596e4a4f4973edf932ab78b66e1bcc54f8fc8c5c4",
+    "duration_decoded_seconds": 456.78294,
+    "original_format": "AAC LC, 44.1 kHz stereo, MP4/M4A",
+    "container_artist": null,
+    "catalog": "https://science.nasa.gov/mission/voyager/golden-record-contents/sounds/",
+    "guide": "黄泉锋《听赏中国音乐》，第33–34页。第六段后半密集滚拂；段首时间按发行源核对。"
+  },
+  "surf": {
+    "title": "Wind, Rain, Surf",
+    "credited_to": "NASA",
+    "url": "https://soundcloud.com/nasa/wind-rain-surf",
+    "source_seconds": [
+      73.6,
+      80.6
+    ],
+    "excerpt_sha256": "93a25ce100610548aefefc920aaffc4daa162889190be3fd3f76df77f5d7f04b",
+    "attribution_license": "CC BY-NC, as listed by NASA's SoundCloud track. Classroom edit: excerpt, level adjustment and brief edge fades."
+  },
+  "voice": {
+    "display_name": "中文知识旁白",
+    "voice": "zh-CN-YunxiNeural",
+    "stems": 23,
+    "voice_generation": "edge-tts 7.3.1, nominal rate −3%, pitch −1 Hz; rendered stems are the deterministic mix inputs."
+  },
+  "master": {
+    "sha256": "1525ba4e926b44e83dffa2bdff59413f3e4ffdecc8ae3eafa89eb5b5d4093dd5",
+    "integrated_lufs": -18.6,
+    "true_peak_dbtp": -1.5,
+    "range_lu": 8.1
+  }
+}

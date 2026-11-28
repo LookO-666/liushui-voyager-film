@@ -18,3 +18,5 @@ __pycache__/
 *.drp
 .DS_Store
 Thumbs.db
+!/cuts/two-waters-01-02/review.mp4
+!/cuts/two-waters-01-02/narration/*.mp3

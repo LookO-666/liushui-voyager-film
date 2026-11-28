@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "duration": 215,
+  "sample_rate": 48000,
+  "music_source_duration": 456.78294,
+  "narration_provisional": false,
+  "speech": [
+    {
+      "id": "listen",
+      "start": 0.35,
+      "end": 1.565,
+      "text": "先听这两个声音。",
+      "verbatim": "先听这两个声音。",
+      "duration_fit_ratio": 1.0
+    },
+    {
+      "id": "coast",
+      "start": 20.7,
+      "end": 22.82,
+      "text": "第一段，是浪打在岸上。",
+      "verbatim": "第一段，是浪打在岸上。",
+      "duration_fit_ratio": 1.0
+    },
+    {
+      "id": "qin_reveal",
+      "start": 24,
+      "end": 26.17,
+      "text": "第二段，是一张七弦琴。",
+      "verbatim": "第二段，是一张七弦琴。",
+      "duration_fit_ratio": 1.0
+    },
+    {
+      "id": "destination",
+      "start": 27.55,
+      "end": 30.399,
+      "text": "这两种声音，有一个共同的去处。",
+      "verbatim": "这两种声音，有一个共同的去处。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "launch",
+      "start": 31.15,
+      "end": 36.57,
+      "text": "1977 年，两艘旅行者号各带着一张金唱片飞向太空。",
+      "verbatim": "一九七七年，两艘旅行者号，各带着一张金唱片飞向太空。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "collection",
+      "start": 38.1,
+      "end": 43.003,
+      "text": "唱片里录进了海浪，也收录了琴家管平湖演奏的《流水》。",
+      "verbatim": "唱片里录进了海浪，也收录了琴家管平湖演奏的《流水》。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "duration",
+      "start": 43.85,
+      "end": 46.685,
+      "text": "曲目表上写着，七分三十七秒。",
+      "verbatim": "曲目表上写着，七分三十七秒。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "opening_question",
+      "start": 48.1,
+      "end": 53.473,
+      "text": "海浪已经带去了水的声音。再听这首琴曲，还能听见什么？",
+      "verbatim": "海浪已经带去了水的声音。再听这首琴曲，还能听见什么？",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "single_note",
+      "start": 55.55,
+      "end": 59.016,
+      "text": "从曲子的前面听起。有几个音很轻。",
+      "verbatim": "从曲子的前面听起。有几个音很轻。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "decay",
+      "start": 60.1,
+      "end": 63.268,
+      "text": "拨响的那一下很清楚，余音还可以追一会儿。",
+      "verbatim": "拨响的那一下很清楚，余音还可以追一会儿。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "listen_decay",
+      "start": 64.75,
+      "end": 67.808,
+      "text": "挑其中一声，听它怎样慢慢消失。",
+      "verbatim": "挑其中一声，听它怎样慢慢消失。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "harmonics",
+      "start": 90.45,
+      "end": 91.21,
+      "text": "这叫泛音。",
+      "verbatim": "这叫泛音。",
+      "duration_fit_ratio": 1.0
+    },
+    {
+      "id": "touch",
+      "start": 93.3,
+      "end": 97.224,
+      "text": "左手轻轻触弦，右手拨响，声音透亮。",
+      "verbatim": "左手轻轻触弦，右手拨响，声音透亮。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "to_dense",
+      "start": 98.05,
+      "end": 103.596,
+      "text": "现在跳到第六段。刚刚响起的那一声，还能一直听到尾吗？",
+      "verbatim": "现在跳到第六段。刚刚响起的那一声，还能一直听到尾吗？",
+      "duration_fit_ratio": 0.957
+    },
+    {
+      "id": "right_hand",
+      "start": 135.05,
+      "end": 137.88,
+      "text": "先看右手，这么一去，一回。",
+      "verbatim": "先看右手，这么一去，一回。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "gun",
+      "start": 140.05,
+      "end": 144.973,
+      "text": "无名指从内侧向外侧，扫过几根弦。这叫滚。",
+      "verbatim": "无名指从内侧向外侧，扫过几根弦。这叫滚。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "fu",
+      "start": 148.1,
+      "end": 151.932,
+      "text": "食指换个方向，再扫回来。这叫拂。",
+      "verbatim": "食指换个方向，再扫回来。这叫拂。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "overlap",
+      "start": 155.05,
+      "end": 160.119,
+      "text": "滚和拂接连起来，前一串余音还在，新的琴声已经响起。",
+      "verbatim": "滚和拂接连起来，前一串余音还在，新的琴声已经响起。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "slide",
+      "start": 163.75,
+      "end": 169.533,
+      "text": "再看左手。它沿着弦滑动，让响着的音向上、或者向下走。",
+      "verbatim": "再看左手。它沿着弦滑动，让响着的音向上、或者向下走。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "replay",
+      "start": 171.85,
+      "end": 176.571,
+      "text": "回到刚才的乐句。听这两串琴声，在哪里接上。",
+      "verbatim": "回到刚才的乐句。听这两串琴声，在哪里接上。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "catchup",
+      "start": 192.5,
+      "end": 195.521,
+      "text": "前一串还在响，下一串已经赶上来。",
+      "verbatim": "前一串还在响，下一串已经赶上来。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "blur",
+      "start": 197.55,
+      "end": 201.388,
+      "text": "每一下都有来处，连起来，却很难再分开。",
+      "verbatim": "每一下都有来处，连起来，却很难再分开。",
+      "duration_fit_ratio": 0.94
+    },
+    {
+      "id": "flow",
+      "start": 202.35,
+      "end": 207.128,
+      "text": "古琴弹出急流，靠的就是这样一串拨弦，追上另一串。",
+      "verbatim": "古琴弹出急流，靠的就是这样一串拨弦，追上另一串。",
+      "duration_fit_ratio": 0.94
+    }
+  ],
+  "music": [
+    {
+      "id": "surf",
+      "start": 3,
+      "end": 10,
+      "source_start": 0,
+      "source_end": 7,
+      "source": "surf"
+    },
+    {
+      "id": "qin_intro",
+      "start": 10.15,
+      "end": 20.15,
+      "source_start": 262,
+      "source_end": 272,
+      "source": "guqin"
+    },
+    {
+      "id": "harmonics",
+      "start": 70,
+      "end": 90,
+      "source_start": 36.5,
+      "source_end": 56.5,
+      "source": "guqin"
+    },
+    {
+      "id": "rolls",
+      "start": 104,
+      "end": 134,
+      "source_start": 247,
+      "source_end": 277,
+      "source": "guqin"
+    },
+    {
+      "id": "returns",
+      "start": 177,
+      "end": 192,
+      "source_start": 258,
+      "source_end": 273,
+      "source": "guqin"
+    },
+    {
+      "id": "coda",
+      "start": 209,
+      "end": 215,
+      "source_start": 271,
+      "source_end": 277,
+      "source": "guqin"
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.35,
+      "end": 1.565,
+      "text": "先听这两个声音。"
+    },
+    {
+      "start": 20.7,
+      "end": 22.82,
+      "text": "第一段，是浪打在岸上。"
+    },
+    {
+      "start": 24,
+      "end": 26.17,
+      "text": "第二段，是一张七弦琴。"
+    },
+    {
+      "start": 27.55,
+      "end": 30.399,
+      "text": "这两种声音，有一个共同的去处。"
+    },
+    {
+      "start": 31.15,
+      "end": 32.52,
+      "text": "1977 年，"
+    },
+    {
+      "start": 32.52,
+      "end": 36.57,
+      "text": "两艘旅行者号各带着一张金唱片飞向太空。"
+    },
+    {
+      "start": 38.1,
+      "end": 39.85,
+      "text": "唱片里录进了海浪，"
+    },
+    {
+      "start": 39.85,
+      "end": 43.003,
+      "text": "也收录了琴家管平湖演奏的《流水》。"
+    },
+    {
+      "start": 43.85,
+      "end": 46.685,
+      "text": "曲目表上写着，七分三十七秒。"
+    },
+    {
+      "start": 48.1,
+      "end": 50.54,
+      "text": "海浪已经带去了水的声音。"
+    },
+    {
+      "start": 50.54,
+      "end": 53.473,
+      "text": "再听这首琴曲，还能听见什么？"
+    },
+    {
+      "start": 55.55,
+      "end": 59.016,
+      "text": "从曲子的前面听起。有几个音很轻。"
+    },
+    {
+      "start": 60.1,
+      "end": 63.268,
+      "text": "拨响的那一下很清楚，余音还可以追一会儿。"
+    },
+    {
+      "start": 64.75,
+      "end": 67.808,
+      "text": "挑其中一声，听它怎样慢慢消失。"
+    },
+    {
+      "start": 90.45,
+      "end": 91.21,
+      "text": "这叫泛音。"
+    },
+    {
+      "start": 93.3,
+      "end": 97.224,
+      "text": "左手轻轻触弦，右手拨响，声音透亮。"
+    },
+    {
+      "start": 98.05,
+      "end": 101.99,
+      "text": "现在跳到第六段。刚刚响起的那一声，"
+    },
+    {
+      "start": 101.99,
+      "end": 103.596,
+      "text": "还能一直听到尾吗？"
+    },
+    {
+      "start": 135.05,
+      "end": 137.88,
+      "text": "先看右手，这么一去，一回。"
+    },
+    {
+      "start": 140.05,
+      "end": 144.973,
+      "text": "无名指从内侧向外侧，扫过几根弦。这叫滚。"
+    },
+    {
+      "start": 148.1,
+      "end": 151.932,
+      "text": "食指换个方向，再扫回来。这叫拂。"
+    },
+    {
+      "start": 155.05,
+      "end": 158.29,
+      "text": "滚和拂接连起来，前一串余音还在，"
+    },
+    {
+      "start": 158.29,
+      "end": 160.119,
+      "text": "新的琴声已经响起。"
+    },
+    {
+      "start": 163.75,
+      "end": 166.44,
+      "text": "再看左手。它沿着弦滑动，"
+    },
+    {
+      "start": 166.44,
+      "end": 169.533,
+      "text": "让响着的音向上、或者向下走。"
+    },
+    {
+      "start": 171.85,
+      "end": 176.571,
+      "text": "回到刚才的乐句。听这两串琴声，在哪里接上。"
+    },
+    {
+      "start": 192.5,
+      "end": 195.521,
+      "text": "前一串还在响，下一串已经赶上来。"
+    },
+    {
+      "start": 197.55,
+      "end": 201.388,
+      "text": "每一下都有来处，连起来，却很难再分开。"
+    },
+    {
+      "start": 202.35,
+      "end": 207.128,
+      "text": "古琴弹出急流，靠的就是这样一串拨弦，追上另一串。"
+    }
+  ],
+  "narration_underscore": {
+    "start": 134.8,
+    "end": 173.3,
+    "source_start": 239.2,
+    "source": "guqin",
+    "gain_between_utterances_db": -1.88
+  },
+  "narrator": "zh-CN-YunxiNeural",
+  "source_sha256": "698348dc1c9e831b080db32596e4a4f4973edf932ab78b66e1bcc54f8fc8c5c4",
+  "music_gain_db": 3.93,
+  "surf_gain_db": 1.01,
+  "pcm_peak_dbfs": -1.45
+}
