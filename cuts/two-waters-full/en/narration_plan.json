@@ -464,12 +464,12 @@
       "zh": "单独听，很静。听过那阵急流，静下来了。",
       "parts": [
         {
-          "spoken": "On its own, 很静. Quiet.",
+          "spoken": "On its own, quiet.",
           "en": "On its own: “quiet.”",
           "zh": "单独听，很静。"
         },
         {
-          "spoken": "After the rush, 静下来了. Growing quiet.",
+          "spoken": "After the rush, growing quiet.",
           "en": "After the rush: “growing quiet.”",
           "zh": "听过那阵急流，静下来了。"
         }
@@ -595,8 +595,8 @@
     },
     {
       "id": "qin_kept",
-      "start": 684.25,
-      "end": 692.8,
+      "start": 688.45,
+      "end": 694.2,
       "en": "The other keeps the way one player made seven strings rise and fall, so someone else could hear water.",
       "zh": "另一项保存了一个人怎样拨动七弦、弹出起伏，让另一个人也能从中听见水。",
       "parts": [
@@ -614,7 +614,7 @@
     },
     {
       "id": "last_question",
-      "start": 693.05,
+      "start": 694.35,
       "end": 704.75,
       "en": "Both sounds went into space. For someone who's never seen this instrument, which note in seven minutes and thirty-seven seconds might first bring water to mind?",
       "zh": "两种声音都被送往太空。对一个从没见过古琴的听者来说，这七分三十七秒里，哪一声会最先让他想到水？",

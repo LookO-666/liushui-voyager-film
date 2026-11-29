@@ -14,7 +14,7 @@ import unicodedata
 
 HERE=Path(__file__).resolve().parent
 RATE=48000
-WINDOWS=((265,271),(309,325),(390,440),(495,515),(530,562),(611,646),(670,677),(705,720))
+WINDOWS=((265,271),(309,325),(390,440),(495,515),(530,562),(611,646),(670,677),(681.1,688.1),(705,720))
 
 def text_for(cue):
     return ' '.join(p['spoken'] for p in cue['parts'])
@@ -108,7 +108,7 @@ def make_mix(plan,cache,base,ff,output,cues_path):
         spoken.append(dict(id=cue['id'],start=cue['start'],end=finish,en=cue['en'],zh=cue['zh'],duration_fit_ratio=round(float(speed),4)))
         utterances.append(dict(cue=cue['id'],start=cue['start'],end=finish,voice=plan['voice'],single_take=f.name,
             words=[dict(word=w['word'],start=time_at(w['t']),end=time_at(w['t']+w['d'])) for w in marks]))
-    for a,b in WINDOWS:assert not np.any(track[(a-215)*RATE:(b-215)*RATE])
+    for a,b in WINDOWS:assert not np.any(track[round((a-215)*RATE):round((b-215)*RATE)])
     output.parent.mkdir(parents=True,exist_ok=True);cues_path.parent.mkdir(parents=True,exist_ok=True)
     wavfile.write(output,RATE,np.round(track*32767).astype('<i2'))
     result=dict(voice=plan['voice'],voices={'en-US':plan['voice'],'zh-CN':plan['voice']},

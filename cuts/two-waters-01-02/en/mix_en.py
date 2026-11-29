@@ -70,7 +70,8 @@ def main():
     import hashlib
     if hashlib.sha256(a.music.read_bytes()).hexdigest()!=lib.MUSIC_SHA256:p.error('Unmatched guqin file hash.')
     old=json.loads((a.base/'audio_plan.json').read_text(encoding='utf-8'))
-    script=json.loads(a.plan.read_text(encoding='utf-8'))['speech']
+    plan=json.loads(a.plan.read_text(encoding='utf-8'))
+    script=plan['speech']
     src=lib.get_pcm(a.ffmpeg,a.music);surf=lib.get_pcm(a.ffmpeg,a.surf)
     if len(surf)<7*lib.FS-24:raise ValueError('The selected surf excerpt is shorter than 7s')
     if len(surf)<7*lib.FS:surf=np.pad(surf,((0,7*lib.FS-len(surf)),(0,0)))
@@ -88,6 +89,9 @@ def main():
         audio,gain=(surf,surf_gain) if cue['source']=='surf' else (src,music_gain)
         lo=round(cue['source_start']*lib.FS);hi=round(cue['source_end']*lib.FS)
         fades=(.075,.105) if cue['id'] in ('surf','qin_intro','harmonics','rolls') else (.010,.012)
+        if cue['id']=='qin_intro' and 'intro_fade_out_seconds' in plan:
+            cue['fade_out_seconds']=plan['intro_fade_out_seconds']
+            fades=(fades[0],cue['fade_out_seconds'])
         if cue['id']=='coda':fades=(.035,.22)
         lib.write_clip(master,cue['start'],audio[lo:hi]*gain,*fades)
     cues=[];caps=[]

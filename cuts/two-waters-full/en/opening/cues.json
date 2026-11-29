@@ -20,7 +20,8 @@
       "end": 20.15,
       "source_start": 262,
       "source_end": 272,
-      "source": "guqin"
+      "source": "guqin",
+      "fade_out_seconds": 2.0
     },
     {
       "id": "harmonics",
@@ -83,17 +84,17 @@
     {
       "id": "coast",
       "start": 20.7,
-      "end": 23.52,
-      "en": "First, waves breaking on the shore.",
-      "zh": "第一段，是浪打在岸上。",
+      "end": 23.437,
+      "en": "A is the sound of waves breaking on shore.",
+      "zh": "A 是海浪拍岸的声音。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "qin_reveal",
       "start": 24,
-      "end": 26.801,
-      "en": "Then a guqin, a seven-string zither.",
-      "zh": "接着是古琴，一种七弦乐器。",
+      "end": 27.164,
+      "en": "B is a guqin, a seven-string zither.",
+      "zh": "B 是古琴，一种七弦乐器。",
       "duration_fit_ratio": 0.94
     },
     {
@@ -107,17 +108,17 @@
     {
       "id": "launch",
       "start": 31.15,
-      "end": 36.868,
-      "en": "In 1977, each Voyager spacecraft left Earth carrying a Golden Record.",
-      "zh": "1977 年，两艘旅行者号各带着一张金唱片飞离地球。",
+      "end": 35.494,
+      "en": "In 1977, two Voyager spacecraft left Earth.",
+      "zh": "1977 年，两艘旅行者号飞离地球。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "collection",
-      "start": 38.1,
-      "end": 42.061,
-      "en": "Alongside the surf you hear Guan Pinghu playing Flowing Streams.",
-      "zh": "和海浪一同收录的，还有管平湖演奏的《流水》。",
+      "start": 35.95,
+      "end": 42.171,
+      "en": "Each carried a Golden Record on which you can hear the song of the surf and Guan Pinghu playing Flowing Streams.",
+      "zh": "它们各带着一张金唱片。唱片里能听见海浪的歌声，还有管平湖弹奏的《流水》。",
       "duration_fit_ratio": 0.94
     },
     {
@@ -139,17 +140,17 @@
     {
       "id": "single_note",
       "start": 55.55,
-      "end": 59.003,
-      "en": "Early in the piece, listen for a few soft notes.",
-      "zh": "从曲子前面听起，留意这几个轻轻的音。",
-      "duration_fit_ratio": 0.94
+      "end": 59.815,
+      "en": "Flowing Streams opens with a few soft, widely spaced notes.",
+      "zh": "《流水》以几声疏落、轻柔的琴音开篇。",
+      "duration_fit_ratio": 0.991
     },
     {
       "id": "decay",
       "start": 60.1,
-      "end": 63.374,
-      "en": "Each pluck is distinct, and the note rings on.",
-      "zh": "拨弦的那一下很清晰，余音还在延续。",
+      "end": 64.125,
+      "en": "Each pluck of the guqin leaves a clear tone hanging in the air.",
+      "zh": "琴弦轻拨，清亮的余音仍在空中回荡。",
       "duration_fit_ratio": 0.94
     },
     {
@@ -226,11 +227,11 @@
     },
     {
       "id": "replay",
-      "start": 171.85,
-      "end": 174.554,
-      "en": "Hear A, then B, then the uncut phrase.",
-      "zh": "先听 A，再听 B，最后听连起来的原句。",
-      "duration_fit_ratio": 0.94
+      "start": 173.4,
+      "end": 175.015,
+      "en": "How do the two figures meet?",
+      "zh": "两串拨弦，怎样相接？",
+      "duration_fit_ratio": 1.0
     },
     {
       "id": "catchup",
@@ -266,15 +267,15 @@
     },
     {
       "start": 20.7,
-      "end": 23.52,
-      "en": "First, waves breaking on the shore.",
-      "zh": "第一段，是浪打在岸上。"
+      "end": 23.437,
+      "en": "A is the sound of waves breaking on shore.",
+      "zh": "A 是海浪拍岸的声音。"
     },
     {
       "start": 24,
-      "end": 26.801,
-      "en": "Then a guqin, a seven-string zither.",
-      "zh": "接着是古琴，一种七弦乐器。"
+      "end": 27.164,
+      "en": "B is a guqin, a seven-string zither.",
+      "zh": "B 是古琴，一种七弦乐器。"
     },
     {
       "start": 27.55,
@@ -284,21 +285,27 @@
     },
     {
       "start": 31.15,
-      "end": 34.534,
-      "en": "In 1977, each Voyager spacecraft",
-      "zh": "1977 年，两艘旅行者号"
+      "end": 35.494,
+      "en": "In 1977, two Voyager spacecraft left Earth.",
+      "zh": "1977 年，两艘旅行者号飞离地球。"
     },
     {
-      "start": 34.534,
-      "end": 36.868,
-      "en": "left Earth carrying a Golden Record.",
-      "zh": "各带着一张金唱片飞离地球。"
+      "start": 35.95,
+      "end": 37.615,
+      "en": "Each carried a Golden Record",
+      "zh": "它们各带着一张金唱片。"
     },
     {
-      "start": 38.1,
-      "end": 42.061,
-      "en": "Alongside the surf you hear Guan Pinghu playing Flowing Streams.",
-      "zh": "和海浪一同收录的，还有管平湖演奏的《流水》。"
+      "start": 37.615,
+      "end": 39.873,
+      "en": "on which you can hear the song of the surf",
+      "zh": "唱片里能听见海浪的歌声，"
+    },
+    {
+      "start": 39.873,
+      "end": 42.171,
+      "en": "and Guan Pinghu playing Flowing Streams.",
+      "zh": "还有管平湖弹奏的《流水》。"
     },
     {
       "start": 43.85,
@@ -320,15 +327,15 @@
     },
     {
       "start": 55.55,
-      "end": 59.003,
-      "en": "Early in the piece, listen for a few soft notes.",
-      "zh": "从曲子前面听起，留意这几个轻轻的音。"
+      "end": 59.815,
+      "en": "Flowing Streams opens with a few soft, widely spaced notes.",
+      "zh": "《流水》以几声疏落、轻柔的琴音开篇。"
     },
     {
       "start": 60.1,
-      "end": 63.374,
-      "en": "Each pluck is distinct, and the note rings on.",
-      "zh": "拨弦的那一下很清晰，余音还在延续。"
+      "end": 64.125,
+      "en": "Each pluck of the guqin leaves a clear tone hanging in the air.",
+      "zh": "琴弦轻拨，清亮的余音仍在空中回荡。"
     },
     {
       "start": 64.75,
@@ -421,10 +428,10 @@
       "zh": "让仍在响着的音升高或降低。"
     },
     {
-      "start": 171.85,
-      "end": 174.554,
-      "en": "Hear A, then B, then the uncut phrase.",
-      "zh": "先听 A，再听 B，最后听连起来的原句。"
+      "start": 173.4,
+      "end": 175.015,
+      "en": "How do the two figures meet?",
+      "zh": "两串拨弦，怎样相接？"
     },
     {
       "start": 192.5,

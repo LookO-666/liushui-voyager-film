@@ -10,8 +10,8 @@
   "narrator": "en-US-BrianMultilingualNeural",
   "classroomMaster": {
     "file": "Two_Waters_Full_1080p60.mp4",
-    "bytes": 281400964,
-    "sha256": "39d339a0e6360f41876c2338a591bea6d9c6b28917db09db7d615d1b3de67290"
+    "bytes": 294874811,
+    "sha256": "496815bbe52b0570a0b7f5e302303a6d7d4644762de064536095289b9294c8fb"
   },
   "approvedStandaloneOpening": {
     "seconds": 215,
@@ -22,38 +22,38 @@
     {
       "name": "review.mp4",
       "seconds": 720,
-      "bytes": 23751370,
-      "sha256": "8452019efc50ecf0ccb13b41db589841782f622ce33a92f88be7db12df973e6d"
+      "bytes": 25351865,
+      "sha256": "b084ea9abd2bfc3714b3daf6563cfdbf3590eb47fabe46a55c661f8886e8bdb6"
     },
     {
       "name": "01-02-listening.mp4",
       "seconds": 215,
-      "bytes": 9702986,
-      "sha256": "61b8c312bc5da038b5883da1ebce633415dc57733b1f0e0d0369a120c2710c84"
+      "bytes": 43115729,
+      "sha256": "5644fa9f8a1c8f7752faa791588a4d5409a9e83982dc7c1035b9e4620d90083b"
     },
     {
       "name": "03-score.mp4",
       "seconds": 140,
-      "bytes": 39631881,
-      "sha256": "2e352954c40c046973d4d1174a5a50b4b29c0ce43f82715db3f064c50e0dd4e8"
+      "bytes": 39685398,
+      "sha256": "cf011f45cf6fae4c6370ede9bb061f5c970e2f36411aa69d40266cc1fa1efc81"
     },
     {
       "name": "04-boat.mp4",
       "seconds": 125,
-      "bytes": 20960783,
-      "sha256": "68bce9da895e171477dd919b861c62e13502a2b04d3a95dd578d741def7a9407"
+      "bytes": 21014142,
+      "sha256": "3dcd1a693d68175944a78c5c761812ae6738786ef3cdc8bed2f9f65dd8ba0e12"
     },
     {
       "name": "05-edit.mp4",
       "seconds": 120,
-      "bytes": 10334815,
-      "sha256": "9d0f6b7587817cdf9eb1af8d657dfa2de9b14a23d9c82bdf39e68ea083d2e3d6"
+      "bytes": 9569786,
+      "sha256": "5f4459d33c6ee34bd57c49b69b92956fb6a211ae053d375e581ecfe914c61328"
     },
     {
       "name": "06-return.mp4",
       "seconds": 120,
-      "bytes": 13196994,
-      "sha256": "c529979bcdf454e2f99d9950871fece6f4f78293d66a512fe9dba0996a18a6d5"
+      "bytes": 17676346,
+      "sha256": "5e7331ffbe769f5df67c4d85b871c7ec9bf906342feab128e54ac0dc30313af9"
     }
   ]
 }

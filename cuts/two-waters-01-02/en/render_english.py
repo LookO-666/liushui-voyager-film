@@ -13,7 +13,9 @@ def main():
     parser.add_argument('--base', type=Path, default=HERE.parent,
                         help='Original two-waters-01-02 project containing render_film.py and opening.mjs')
     parser.add_argument('--peaks', type=Path)
-    parser.add_argument('--cues', type=Path, default=HERE/'cues_en.json')
+    parser.add_argument('--cues', type=Path)
+    parser.add_argument('--full-cut', action='store_true',
+                        help='Render the full film’s revised current, hand study and title transitions.')
     parser.add_argument('--scratch', type=Path, required=True)
     parser.add_argument('--output', type=Path, default=Path('picture_en.mp4'))
     parser.add_argument('--workers', type=int, default=3)
@@ -26,9 +28,15 @@ def main():
         for name in ('render_film.py','stage.mjs'):
             shutil.copyfile(opts.base/name,engine/name)
         shutil.copyfile(HERE/'opening_en.mjs',engine/'opening.mjs')
-        shutil.copyfile(HERE/'qin_en.mjs',engine/'qin.mjs')
+        full_opening=HERE.parent.parent/'two-waters-full'/'en'/'opening'
+        if opts.full_cut:
+            shutil.copyfile(HERE/'qin_en.mjs',engine/'qin-base.mjs')
+            shutil.copyfile(full_opening/'listening-picture.mjs',engine/'qin.mjs')
+        else:
+            shutil.copyfile(HERE/'qin_en.mjs',engine/'qin.mjs')
+        cues=opts.cues or (full_opening/'cues.json' if opts.full_cut else HERE/'cues_en.json')
         cmd=[sys.executable,'-u',str(engine/'render_film.py'),'--clean',
-             '--cues',str(opts.cues.resolve()),'--peaks',str((opts.peaks or HERE/'peaks_en.json').resolve()),
+             '--cues',str(cues.resolve()),'--peaks',str((opts.peaks or HERE/'peaks_en.json').resolve()),
              '--scratch',str((opts.scratch/'parts').resolve()),'--output',str(opts.output.resolve()),
              '--workers',str(opts.workers)]
         if opts.shots:

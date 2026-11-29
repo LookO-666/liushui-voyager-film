@@ -181,7 +181,7 @@ function fourth(c,t,clip){
   atAlpha(c,visible(t,398,401,435,439),()=>{
     pair(c,'Flowing Streams','流水',SX,176,29,26);
   });
-  atAlpha(c,visible(t,440,441.7,448,449.6),()=>{
+  atAlpha(c,visible(t,440,441.7,448,449),()=>{
     eyebrow(c,'Hearing the change','重听这一处变化');
     headline(c,'Space opens between the notes.','拨弦疏开，泛音重新浮现。');
   });
@@ -268,14 +268,13 @@ function compareTracks(c,t,clip){
 }
 function fifth(c,t,clip){
   eyebrow(c,'Listening experiment','剪点实验');
-  const understand=smooth(t,568.7,572);
-  atAlpha(c,1-understand,()=>{
-    if(t<516){headline(c,'How would you describe this phrase?','给这句琴声，留一个形容词。')}
-    else if(t<562){atAlpha(c,smooth(t,516,517.3),()=>headline(c,'Start twelve seconds earlier.','让剪点提前十二秒。'))}
-    else{atAlpha(c,smooth(t,562,563.3),()=>headline(c,'One take, at the same level.','同一段原录，同样的响度。'))}
+  atAlpha(c,1-smooth(t,568.7,570),()=>{
+    atAlpha(c,1-smooth(t,515,516),()=>headline(c,'How would you describe this phrase?','给这句琴声，留一个形容词。'));
+    atAlpha(c,visible(t,516,517.3,562,562.65),()=>headline(c,'Start twelve seconds earlier.','让剪点提前十二秒。'));
+    atAlpha(c,smooth(t,562.65,563.75),()=>headline(c,'One take, at the same level.','同一段原录，同样的响度。'));
   });
   compareTracks(c,t,clip);
-  atAlpha(c,understand,()=>{
+  atAlpha(c,smooth(t,570,571.3),()=>{
     text(c,'静',147,219,91,song,paper);text(c,'Quiet',260,212,47,roman,soft);
     line(c,432,181,576,181,'rgba(224,193,135,.68)',1.5);
     text(c,'静',625,219,91,song,paper);const w=c.measureText('静').width;

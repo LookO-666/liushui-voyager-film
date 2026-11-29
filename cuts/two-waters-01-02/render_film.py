@@ -48,6 +48,8 @@ def run_piece(opt, first, last, scratch, samples=None):
         def do_GET(self):
             path=urllib.parse.urlsplit(self.path).path
             assets={'/stage.mjs':ROOT/'stage.mjs','/opening.mjs':ROOT/'opening.mjs','/qin.mjs':ROOT/'qin.mjs','/peaks.json':opt.peaks,'/cues.json':opt.cues}
+            if (ROOT/'qin-base.mjs').is_file():
+                assets['/qin-base.mjs']=ROOT/'qin-base.mjs'
             assets.update(getattr(opt,'scene_files',{}))
             if path=='/':
                 self.answer(200,PAGE,'text/html; charset=utf-8');return

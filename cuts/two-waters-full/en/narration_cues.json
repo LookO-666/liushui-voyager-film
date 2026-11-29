@@ -217,7 +217,7 @@
     {
       "id": "quiet",
       "start": 570.4,
-      "end": 576.509,
+      "end": 574.5,
       "en": "On its own: “quiet.” After the rush: “growing quiet.”",
       "zh": "单独听，很静。听过那阵急流，静下来了。",
       "duration_fit_ratio": 0.94
@@ -280,16 +280,16 @@
     },
     {
       "id": "qin_kept",
-      "start": 684.25,
-      "end": 689.8,
+      "start": 688.45,
+      "end": 694.0,
       "en": "The other keeps the way one player made seven strings rise and fall, so someone else could hear water.",
       "zh": "另一项保存了一个人怎样拨动七弦、弹出起伏，让另一个人也能从中听见水。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "last_question",
-      "start": 693.05,
-      "end": 702.743,
+      "start": 694.35,
+      "end": 704.043,
       "en": "Both sounds went into space. For someone who's never seen this instrument, which note in seven minutes and thirty-seven seconds might first bring water to mind?",
       "zh": "两种声音都被送往太空。对一个从没见过古琴的听者来说，这七分三十七秒里，哪一声会最先让他想到水？",
       "duration_fit_ratio": 0.94
@@ -562,13 +562,13 @@
     },
     {
       "start": 570.4,
-      "end": 572.913,
+      "end": 572.381,
       "en": "On its own: “quiet.”",
       "zh": "单独听，很静。"
     },
     {
-      "start": 572.913,
-      "end": 576.509,
+      "start": 572.381,
+      "end": 574.5,
       "en": "After the rush: “growing quiet.”",
       "zh": "听过那阵急流，静下来了。"
     },
@@ -639,26 +639,26 @@
       "zh": "一项录音保存了海浪在岸边破碎的声音。"
     },
     {
-      "start": 684.25,
-      "end": 688.047,
+      "start": 688.45,
+      "end": 692.247,
       "en": "The other keeps the way one player made seven strings rise and fall,",
       "zh": "另一项保存了一个人怎样拨动七弦、弹出起伏，"
     },
     {
-      "start": 688.047,
-      "end": 689.8,
+      "start": 692.247,
+      "end": 694.0,
       "en": "so someone else could hear water.",
       "zh": "让另一个人也能从中听见水。"
     },
     {
-      "start": 693.05,
-      "end": 697.939,
+      "start": 694.35,
+      "end": 699.239,
       "en": "Both sounds went into space. For someone who's never seen this instrument,",
       "zh": "两种声音都被送往太空。对一个从没见过古琴的听者来说，"
     },
     {
-      "start": 697.939,
-      "end": 702.743,
+      "start": 699.239,
+      "end": 704.043,
       "en": "which note in seven minutes and thirty-seven seconds might first bring water to mind?",
       "zh": "这七分三十七秒里，哪一声会最先让他想到水？"
     }
@@ -2936,79 +2936,54 @@
     {
       "cue": "quiet",
       "start": 570.4,
-      "end": 576.509,
+      "end": 574.5,
       "voice": "en-US-BrianMultilingualNeural",
       "single_take": "quiet.mp3",
       "words": [
         {
           "word": "On",
           "start": 570.4,
-          "end": 570.496
+          "end": 570.498
         },
         {
           "word": "its",
-          "start": 570.509,
-          "end": 570.682
+          "start": 570.511,
+          "end": 570.71
         },
         {
           "word": "own",
-          "start": 570.695,
-          "end": 570.987
-        },
-        {
-          "word": "很",
-          "start": 571.0,
-          "end": 571.213
-        },
-        {
-          "word": "静",
-          "start": 571.213,
-          "end": 571.624
-        },
-        {
-          "word": "Quiet",
-          "start": 572.023,
-          "end": 572.488
-        },
-        {
-          "word": "After",
-          "start": 572.913,
-          "end": 573.191
-        },
-        {
-          "word": "the",
-          "start": 573.205,
-          "end": 573.298
-        },
-        {
-          "word": "rush",
-          "start": 573.298,
-          "end": 573.855
-        },
-        {
-          "word": "静",
-          "start": 574.187,
-          "end": 574.466
-        },
-        {
-          "word": "下来",
-          "start": 574.466,
-          "end": 574.812
-        },
-        {
-          "word": "了",
-          "start": 574.812,
-          "end": 575.051
-        },
-        {
-          "word": "Growing",
-          "start": 575.475,
-          "end": 575.847
+          "start": 570.724,
+          "end": 571.135
         },
         {
           "word": "quiet",
-          "start": 575.861,
-          "end": 576.418
+          "start": 571.36,
+          "end": 571.97
+        },
+        {
+          "word": "After",
+          "start": 572.381,
+          "end": 572.633
+        },
+        {
+          "word": "the",
+          "start": 572.646,
+          "end": 572.726
+        },
+        {
+          "word": "rush",
+          "start": 572.739,
+          "end": 573.283
+        },
+        {
+          "word": "growing",
+          "start": 573.442,
+          "end": 573.906
+        },
+        {
+          "word": "quiet",
+          "start": 573.919,
+          "end": 574.463
         }
       ]
     },
@@ -3627,244 +3602,244 @@
     },
     {
       "cue": "qin_kept",
-      "start": 684.25,
-      "end": 689.8,
+      "start": 688.45,
+      "end": 694.0,
       "voice": "en-US-BrianMultilingualNeural",
       "single_take": "qin_kept.mp3",
       "words": [
         {
           "word": "The",
-          "start": 684.25,
-          "end": 684.33
+          "start": 688.45,
+          "end": 688.53
         },
         {
           "word": "other",
-          "start": 684.343,
-          "end": 684.635
+          "start": 688.543,
+          "end": 688.835
         },
         {
           "word": "keeps",
-          "start": 684.648,
-          "end": 684.954
+          "start": 688.848,
+          "end": 689.154
         },
         {
           "word": "the",
-          "start": 684.967,
-          "end": 685.06
+          "start": 689.167,
+          "end": 689.26
         },
         {
           "word": "way",
-          "start": 685.073,
-          "end": 685.352
+          "start": 689.273,
+          "end": 689.552
         },
         {
           "word": "one",
-          "start": 685.365,
-          "end": 685.631
+          "start": 689.565,
+          "end": 689.831
         },
         {
           "word": "player",
-          "start": 685.644,
-          "end": 686.056
+          "start": 689.844,
+          "end": 690.256
         },
         {
           "word": "made",
-          "start": 686.069,
-          "end": 686.281
+          "start": 690.269,
+          "end": 690.481
         },
         {
           "word": "seven",
-          "start": 686.295,
-          "end": 686.64
+          "start": 690.495,
+          "end": 690.84
         },
         {
           "word": "strings",
-          "start": 686.653,
-          "end": 687.078
+          "start": 690.853,
+          "end": 691.278
         },
         {
           "word": "rise",
-          "start": 687.091,
-          "end": 687.503
+          "start": 691.291,
+          "end": 691.703
         },
         {
           "word": "and",
-          "start": 687.516,
-          "end": 687.622
+          "start": 691.716,
+          "end": 691.822
         },
         {
           "word": "fall",
-          "start": 687.636,
-          "end": 688.021
+          "start": 691.836,
+          "end": 692.221
         },
         {
           "word": "so",
-          "start": 688.047,
-          "end": 688.233
+          "start": 692.247,
+          "end": 692.433
         },
         {
           "word": "someone",
-          "start": 688.246,
-          "end": 688.552
+          "start": 692.446,
+          "end": 692.752
         },
         {
           "word": "else",
-          "start": 688.565,
-          "end": 688.817
+          "start": 692.765,
+          "end": 693.017
         },
         {
           "word": "could",
-          "start": 688.831,
-          "end": 688.977
+          "start": 693.031,
+          "end": 693.177
         },
         {
           "word": "hear",
-          "start": 688.99,
-          "end": 689.216
+          "start": 693.19,
+          "end": 693.416
         },
         {
           "word": "water",
-          "start": 689.229,
-          "end": 689.707
+          "start": 693.429,
+          "end": 693.907
         }
       ]
     },
     {
       "cue": "last_question",
-      "start": 693.05,
-      "end": 702.743,
+      "start": 694.35,
+      "end": 704.043,
       "voice": "en-US-BrianMultilingualNeural",
       "single_take": "last_question.mp3",
       "words": [
         {
           "word": "Both",
-          "start": 693.05,
-          "end": 693.281
+          "start": 694.35,
+          "end": 694.581
         },
         {
           "word": "sounds",
-          "start": 693.294,
-          "end": 693.759
+          "start": 694.594,
+          "end": 695.059
         },
         {
           "word": "went",
-          "start": 693.772,
-          "end": 694.051
+          "start": 695.072,
+          "end": 695.351
         },
         {
           "word": "into",
-          "start": 694.064,
-          "end": 694.316
+          "start": 695.364,
+          "end": 695.616
         },
         {
           "word": "space",
-          "start": 694.329,
-          "end": 694.98
+          "start": 695.629,
+          "end": 696.28
         },
         {
           "word": "For",
-          "start": 695.404,
-          "end": 695.537
+          "start": 696.704,
+          "end": 696.837
         },
         {
           "word": "someone",
-          "start": 695.55,
-          "end": 695.882
+          "start": 696.85,
+          "end": 697.182
         },
         {
           "word": "who's",
-          "start": 695.895,
-          "end": 696.147
+          "start": 697.195,
+          "end": 697.447
         },
         {
           "word": "never",
-          "start": 696.161,
-          "end": 696.453
+          "start": 697.461,
+          "end": 697.753
         },
         {
           "word": "seen",
-          "start": 696.466,
-          "end": 696.784
+          "start": 697.766,
+          "end": 698.084
         },
         {
           "word": "this",
-          "start": 696.798,
-          "end": 696.984
+          "start": 698.098,
+          "end": 698.284
         },
         {
           "word": "instrument",
-          "start": 696.997,
-          "end": 697.66
+          "start": 698.297,
+          "end": 698.96
         },
         {
           "word": "which",
-          "start": 697.939,
-          "end": 698.231
+          "start": 699.239,
+          "end": 699.531
         },
         {
           "word": "note",
-          "start": 698.244,
-          "end": 698.536
+          "start": 699.544,
+          "end": 699.836
         },
         {
           "word": "in",
-          "start": 698.55,
-          "end": 698.709
+          "start": 699.85,
+          "end": 700.009
         },
         {
           "word": "seven",
-          "start": 698.722,
-          "end": 699.08
+          "start": 700.022,
+          "end": 700.38
         },
         {
           "word": "minutes",
-          "start": 699.094,
-          "end": 699.492
+          "start": 700.394,
+          "end": 700.792
         },
         {
           "word": "and",
-          "start": 699.505,
-          "end": 699.651
+          "start": 700.805,
+          "end": 700.951
         },
         {
           "word": "thirty-seven",
-          "start": 699.664,
-          "end": 700.222
+          "start": 700.964,
+          "end": 701.522
         },
         {
           "word": "seconds",
-          "start": 700.235,
-          "end": 700.753
+          "start": 701.535,
+          "end": 702.053
         },
         {
           "word": "might",
-          "start": 700.766,
-          "end": 701.031
+          "start": 702.066,
+          "end": 702.331
         },
         {
           "word": "first",
-          "start": 701.045,
-          "end": 701.403
+          "start": 702.345,
+          "end": 702.703
         },
         {
           "word": "bring",
-          "start": 701.416,
-          "end": 701.655
+          "start": 702.716,
+          "end": 702.955
         },
         {
           "word": "water",
-          "start": 701.668,
-          "end": 702.0
+          "start": 702.968,
+          "end": 703.3
         },
         {
           "word": "to",
-          "start": 702.013,
-          "end": 702.119
+          "start": 703.313,
+          "end": 703.419
         },
         {
           "word": "mind",
-          "start": 702.133,
-          "end": 702.65
+          "start": 703.433,
+          "end": 703.95
         }
       ]
     }

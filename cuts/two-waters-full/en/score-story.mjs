@@ -52,13 +52,16 @@ function materials(c){
 function grain(c,x,y,w,h,opacity=1){
   c.save();c.globalAlpha*=opacity;c.fillStyle=fibers;c.fillRect(x,y,w,h);c.restore();
 }
-function caption(c,x,y,small,cn,en){
+function caption(c,t,start,end,x,y,small,cn,en){
   // Small bilingual locator sits off the illustration's main action.
+  c.save();
+  c.globalAlpha*=smooth(t,start,start+.42)*(1-smooth(t,end-.46,end));
   const w=Math.max(250,Math.min(424,Math.max(en.length*13,cn.length*31)+57));
   c.fillStyle='rgba(13,31,36,.91)';c.fillRect(x,y,w,112);
   c.fillStyle=rust;c.fillRect(x,y,5,112);
   text(c,small,x+21,y+28,17,'#e0bc82');text(c,cn,x+19,y+63,31,foam,kai);
   text(c,en,x+20,y+92,22,'#c4cbb6',serif);
+  c.restore();
 }
 function seal(c,x,y,s){
   // Ornamental printer's rosette without simulated historic script.
@@ -183,7 +186,7 @@ function woodcut(c,t){
       arm(c,11,-33,1.1,-1.82);
     });
   });
-  caption(c,89,126,'MING  /  明','1425 · 神奇秘谱','Shenqi Mipu');
+  caption(c,t,269.45,279.73,89,126,'MING  /  明','1425 · 神奇秘谱','Shenqi Mipu');
 }
 
 function qin(c,plucks=0,mark=false){
@@ -218,7 +221,7 @@ function macro(c,t){
       c.strokeStyle='rgba(245,198,122,'+(.48*(1-p))+')';c.lineWidth=1.2;c.stroke();
     }c.restore();
   });
-  caption(c,89,118,'GESTURE STUDY  /  示意','减字谱','Qin tablature');
+  caption(c,t,279.73,287.05,89,118,'GESTURE STUDY  /  示意','减字谱','Qin tablature');
 }
 
 function pine(c,x,y,s,lean){
@@ -335,11 +338,9 @@ function pavilion(c,t){
     path(c,'M-430 358 L-403 356 -415 414 -447 419Z M392 332 L416 332 432 389 409 393Z','#5c5e4b');
   });
   if(t<291.4){
-    c.save();c.globalAlpha*=1-smooth(t,290.6,291.4);
-    caption(c,89,119,'SICHUAN  /  四川','川中琴人','Qin players of Sichuan');c.restore();
+    caption(c,t,287.05,291.4,89,119,'SICHUAN  /  四川','川中琴人','Qin players of Sichuan');
   }else{
-    c.save();c.globalAlpha*=smooth(t,291.4,291.75);
-    caption(c,89,119,'LATE QING  /  清末','张孔山','Zhang Kongshan');c.restore();
+    caption(c,t,291.4,296.88,89,119,'LATE QING  /  清末','张孔山','Zhang Kongshan');
   }
 }
 // Paper folds open into seven contour lines. The contours gradually swell into surf.
@@ -392,7 +393,7 @@ function qingBook(c,t){
       }
     }
   });
-  caption(c,89,119,'QING PRINT  /  清刊','1876 · 天闻阁琴谱','Tianwenge Qinpu');
+  caption(c,t,296.88,301.8,89,119,'QING PRINT  /  清刊','1876 · 天闻阁琴谱','Tianwenge Qinpu');
 }
 function riverFromPage(c,t){
   const start=smooth(t,301.65,302.5);

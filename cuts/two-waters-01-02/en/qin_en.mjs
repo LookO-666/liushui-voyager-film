@@ -375,7 +375,7 @@ function speechTime(shared,id,fallback) {
   const cue=shared?.cues?.speech?.find(item=>item.id===id);
   return Number.isFinite(cue?.start)?cue.start:fallback;
 }
-function diagram(c,t,shared) {
+function diagram(c,t,shared,labelLayer=draw=>draw()) {
   const gunStart=speechTime(shared,'gun',140.05),fuStart=speechTime(shared,'fu',148.1);
   const joinStart=speechTime(shared,'overlap',155.05), leftStart=speechTime(shared,'slide',163.75);
   const ix=1375,z=2.59,screenX=1196,screenY=495;
@@ -416,12 +416,14 @@ function diagram(c,t,shared) {
     fu:['拂','Fú','Index finger sweeps inward','食指由外向内扫弦'],
     left:['滑音','Huáyīn','The left hand slides','左手沿弦移动']
   }[target];
-  type(c,technique[0],143,492,target==='left'?105:135,paper,serif);
-  const romanX=157+c.measureText(technique[0]).width;
-  type(c,technique[1],romanX,477,36,amber,uiEn);
-  line(c,150,531,234,531,amber,1.8);
-  type(c,technique[2],150,586,34,'#EAD8B9',uiEn);
-  type(c,technique[3],151,631,28,'#BECAC5',sans);
+  labelLayer(()=>{
+    type(c,technique[0],143,492,target==='left'?105:135,paper,serif);
+    const romanX=157+c.measureText(technique[0]).width;
+    type(c,technique[1],romanX,477,36,amber,uiEn);
+    line(c,150,531,234,531,amber,1.8);
+    type(c,technique[2],150,586,34,'#EAD8B9',uiEn);
+    type(c,technique[3],151,631,28,'#BECAC5',sans);
+  });
   const qtop=oy+z*sy(0,ix), qbottom=oy+z*sy(6,ix);
   type(c,'Outer',1662,qtop-5,26,'#DFE5DA',uiEn);type(c,'外侧',1662,qtop+23,22,'#B8C6C1',sans);
   type(c,'Inner',1662,qbottom+8,26,'#DFE5DA',uiEn);type(c,'内侧',1662,qbottom+36,22,'#B8C6C1',sans);
@@ -460,10 +462,10 @@ function startRuler(c,shared,t){
     type(c,'0:00',x,y+48,22,paper,mono);type(c,'7:37',x+w,y+48,22,paper,mono,'right');
   });
 }
-function sceneHarm(c,t,shared) {
+function sceneHarm(c,t,shared,header=textHeader) {
   const intro=ease(t,55,59.5);
   withAlpha(c,intro,()=>{
-    textHeader(c,'Flowing Streams · Guqin solo','《流水》· 古琴独奏',
+    header(c,'Flowing Streams · Guqin solo','《流水》· 古琴独奏',
       'How far can one note travel?','一声能走多远？');
     mainQin(c,t);
     strip(c,shared,t,{title:['Harmonics','泛音选段'],source:36.5,duration:20,key:'harm',start:70,end:90,absolute:1});
@@ -477,9 +479,9 @@ function sceneRush(c,t,shared) {
   ripple(c,phase,power);
   strip(c,shared,t,{title:['Successive plucks','连续拨弦选段'],source:247,duration:30,key:'rush',start:104,end:134,absolute:1});
 }
-function sceneTechnique(c,t,shared) {
-  diagram(c,t,shared);
-  textHeader(c,'Flowing Streams · Playing technique','《流水》· 演奏技法',
+function sceneTechnique(c,t,shared,header=textHeader,drawInstrument=diagram) {
+  drawInstrument(c,t,shared);
+  header(c,'Flowing Streams · Playing technique','《流水》· 演奏技法',
     'An outward sweep, then a return','一去，一回','zh');
   const u=ease(t,135,140);withAlpha(c,u,()=>{
     line(c,150,769,1770,769,'rgba(161,185,171,.21)',1);
@@ -525,7 +527,7 @@ function drawEnvelopeInterval(c,at,a,b,x,y,w,col,elapsed,opacity=1) {
     }
   });
 }
-function sceneFigures(c,t,shared) {
+function sceneFigures(c,t,shared,header=textHeader) {
   const {a,b,both,coda,at}=figureEvidence(shared);
   const active=m=>t>=m.start&&t<m.end;
   const sourcePos=m=>m.source_start+Math.min(m.end-m.start,Math.max(0,t-m.start));
@@ -545,7 +547,7 @@ function sceneFigures(c,t,shared) {
   const reset=1-ease(t,b.end+.26,both.start-.19);
   const heardA=follow!==null?follow:a.source_start+(sourcePos(a)-a.source_start)*reset;
   const heardB=follow!==null?follow:b.source_start+(sourcePos(b)-b.source_start)*reset;
-  textHeader(c,'Flowing Streams · Close listening','《流水》· 细听',
+  header(c,'Flowing Streams · Close listening','《流水》· 细听',
     afterBoth?'One figure rings into the next':'How do the two figures meet?',
     afterBoth?'前一串未尽，后一串已至':'两串拨弦，怎样相接？');
   const label=(t>=both.start-.5)?'A + B':t>=b.start-.4?'B':'A';
@@ -598,9 +600,13 @@ export async function prepareQin() {
   if(layers.qin)return;
   layers.bg=ground();layers.qin=makeQin();layers.river=riverPlate();layers.flow=flowSeeds();
 }
+function drawQinGround(c) { c.drawImage(layers.bg,0,0); }
+export {drawQinGround, sceneHarm, sceneTechnique, sceneFigures, diagram, textHeader, strip,
+  qinBody, sy, grad, type, circ, line, ease, sat, lerp, withAlpha, arrow, speechTime,
+  paper, amber, aqua, stone, serif, sans, uiEn};
 export function qin(c,t,shared) {
   if(!layers.qin)prepareQin();
-  c.drawImage(layers.bg,0,0);
+  drawQinGround(c);
   const segments=[
     {a:55,b:101.6,fn:sceneHarm},
     {a:100.0,b:135.6,fn:sceneRush},
