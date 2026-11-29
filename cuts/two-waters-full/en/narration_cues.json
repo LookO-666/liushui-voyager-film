@@ -1,14 +1,15 @@
 {
+  "voice": "en-US-BrianMultilingualNeural",
   "voices": {
-    "en-US": "en-US-AndrewNeural",
-    "zh-CN": "zh-CN-YunyangNeural"
+    "en-US": "en-US-BrianMultilingualNeural",
+    "zh-CN": "en-US-BrianMultilingualNeural"
   },
   "time_origin": "absolute film seconds",
   "speech": [
     {
       "id": "story",
       "start": 215.65,
-      "end": 220.724,
+      "end": 221.577,
       "en": "Long before this recording, there was a story about a musician and the person who understood him.",
       "zh": "早在这段录音出现之前，就有一个琴家与知音的故事。",
       "duration_fit_ratio": 0.94
@@ -16,23 +17,23 @@
     {
       "id": "boya",
       "start": 224,
-      "end": 229.822,
-      "en": "An old text tells the story: the Annals of Lü Buwei. Boya is at his qin, thinking of running water.",
+      "end": 230.592,
+      "en": "An old account tells the story, the Annals of Lü Buwei. At his qin, Boya is thinking of running water.",
       "zh": "古书《吕氏春秋》记着这个故事。伯牙抚琴，心里想到了流水。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "ziqi",
       "start": 231,
-      "end": 236.78,
-      "en": "His listener, Zhong Ziqi, says, “Vast and surging, like flowing water.”",
-      "zh": "钟子期听后说：“汤汤乎若流水。”",
+      "end": 239.466,
+      "en": "His listener, Zhong Ziqi, answers, “Vast and surging, like flowing water.”",
+      "zh": "听琴的钟子期答道：“汤汤乎若流水。”",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "recognition",
       "start": 241.05,
-      "end": 245.237,
+      "end": 246.076,
       "en": "He even catches the force of the water. The player knows he has been understood.",
       "zh": "连水势的浩大都听出来了。伯牙知道，对面这个人听懂了。",
       "duration_fit_ratio": 0.94
@@ -40,15 +41,15 @@
     {
       "id": "old_rolls",
       "start": 247.7,
-      "end": 251.318,
-      "en": "Did Boya play the very same sweeping strokes we just heard?",
-      "zh": "刚听过的这几下扫弦，当年伯牙也这样弹吗？",
+      "end": 251.222,
+      "en": "Were those the very same sweeping strokes that Boya played?",
+      "zh": "伯牙当年弹的，就是刚才这几下滚拂吗？",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "what_survives",
       "start": 254.8,
-      "end": 262.316,
+      "end": 263.154,
       "en": "The story preserves what one listener said. To trace what a player's hands did, we need a different kind of evidence: a score.",
       "zh": "古书记下了听琴者说的话。要追查演奏者双手怎样动作，就得看另一类证据：琴谱。",
       "duration_fit_ratio": 0.94
@@ -56,15 +57,15 @@
     {
       "id": "first_score",
       "start": 271.35,
-      "end": 276.358,
+      "end": 277.358,
       "en": "In 1425, Flowing Streams appears in a collection called the Shenqi Mipu.",
-      "zh": "1425 年刊行的《神奇秘谱》里，已经收有《流水》。",
+      "zh": "1425年刊行的《神奇秘谱》，已经收有《流水》。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "hands_score",
       "start": 280.05,
-      "end": 285.236,
+      "end": 285.88,
       "en": "The tablature shows where to place a finger, which string to sound, and how to set it ringing.",
       "zh": "琴谱会告诉演奏者手指落在哪里，拨哪根弦，又怎样让它响起来。",
       "duration_fit_ratio": 0.94
@@ -72,31 +73,31 @@
     {
       "id": "zhang",
       "start": 287.3,
-      "end": 294.532,
-      "en": "More than four centuries later, a musician in Sichuan, Zhang Kongshan, passed down a version with a much longer sixth section.",
-      "zh": "四百多年后，四川琴家张孔山传下了一个版本，其中第六段大幅展开。",
+      "end": 295.736,
+      "en": "Four centuries later, a much longer sixth section emerged in Sichuan. The musician who passed it down was Zhang Kongshan.",
+      "zh": "四百多年后，四川传出一个大幅扩展第六段的版本。传下这一版本的琴家，名叫张孔山。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "later_score",
       "start": 297,
-      "end": 304.813,
-      "en": "His version survives in the Tianwenge Qinpu, published in 1876. Listen to the rush of strings late in that sixth section.",
-      "zh": "这个版本见于 1876 年刊行的《天闻阁琴谱》。再听一次第六段后半的扫弦。",
+      "end": 307.09,
+      "en": "In 1876, his version appeared in a collection called the Tianwenge Qinpu. Listen to the rush of strings late in that sixth section.",
+      "zh": "1876年刊行的《天闻阁琴谱》保存了这个版本。听听第六段后半，那阵急促的琴声。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "guan_record",
       "start": 325.55,
-      "end": 332.728,
+      "end": 332.977,
       "en": "The Chinese Music Archive lists a 1956 performance based on this score. The player was Guan Pinghu.",
-      "zh": "中国民族音乐资料馆列有一份 1956 年的录音，依据这部琴谱。演奏者是管平湖。",
+      "zh": "中国民族音乐资料馆记录了1956年的一版演奏，依据的就是这部琴谱。演奏者是管平湖。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "nasa_row",
       "start": 335.7,
-      "end": 343.818,
+      "end": 344.544,
       "en": "In 1977, the two Voyagers carried his playing into space. Find China in NASA's list of music and read across the row.",
       "zh": "1977 年，两艘旅行者号带着他的琴声飞向太空。在 NASA 音乐目录里找到“中国”，沿着这一行读过去。",
       "duration_fit_ratio": 0.94
@@ -104,15 +105,15 @@
     {
       "id": "catalog_name",
       "start": 346.1,
-      "end": 350.179,
-      "en": "Alongside the title and the length, there's the player's name. Guan Pinghu.",
-      "zh": "曲名和时长旁边，还有琴家的名字。管平湖。",
+      "end": 351.129,
+      "en": "Alongside the title and the length, there is the player’s name: Guan Pinghu.",
+      "zh": "曲名和时长旁边，还列着演奏者的名字：管平湖。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "boat_image",
       "start": 355.6,
-      "end": 359.33,
+      "end": 360.015,
       "en": "One account of this passage puts the listener in a precarious little boat.",
       "zh": "一份琴评把听者放进了一条险象环生的小船里。",
       "duration_fit_ratio": 0.94
@@ -120,15 +121,15 @@
     {
       "id": "boat_words",
       "start": 364.15,
-      "end": 370.282,
+      "end": 371.798,
       "en": "“As if sitting in a boat in peril.” Those five characters put the listener right on the water.",
-      "zh": "“宛然坐危舟。”短短五个字，听者仿佛已置身水上。",
+      "zh": "“宛然坐危舟。”短短五个字，听者已经置身水上。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "boat_listen",
       "start": 374.1,
-      "end": 376.941,
+      "end": 377.563,
       "en": "Keep listening as the sweeps grow dense and then thin out.",
       "zh": "把这段连着听下去，留意扫弦怎样密起来，又怎样疏开。",
       "duration_fit_ratio": 0.94
@@ -136,7 +137,7 @@
     {
       "id": "what_returns",
       "start": 382,
-      "end": 385.723,
+      "end": 386.517,
       "en": "Once that rush has passed, what's the first sound you can pick out again?",
       "zh": "等那阵急流过去，哪种声音最先又能分辨出来？",
       "duration_fit_ratio": 0.94
@@ -144,7 +145,7 @@
     {
       "id": "rings",
       "start": 440.45,
-      "end": 445.82,
+      "end": 446.962,
       "en": "Hear the bright harmonics come through again? There’s room now for one note to ring before the next begins.",
       "zh": "听见重新露出来的清亮泛音了吗？现在，一声响完，还有空隙等下一声。",
       "duration_fit_ratio": 0.94
@@ -152,15 +153,15 @@
     {
       "id": "yijing",
       "start": 448.7,
-      "end": 452.623,
-      "en": "That change gives us a way into a Chinese idea about art: yijing.",
-      "zh": "从这处变化，可以听懂中国艺术里的一个概念：意境。",
+      "end": 452.617,
+      "en": "That change gives us a way into the Chinese idea of yijing.",
+      "zh": "这处变化，让人听见了中国艺术里所说的“意境”。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "jingqing",
       "start": 456.75,
-      "end": 463.686,
+      "end": 464.689,
       "en": "The spacing between the notes gives the water its shape. The danger the writer feels belongs to someone riding those waters.",
       "zh": "琴声的疏密让人听见水势的起落。而琴评里的惊险，属于那个置身其中的人。",
       "duration_fit_ratio": 0.94
@@ -168,7 +169,7 @@
     {
       "id": "where",
       "start": 466.85,
-      "end": 475.703,
+      "end": 477.147,
       "en": "You might feel the swell, or the relief as it passes. The old image leaves a question. Listening to the same stretch of water, where do you find yourself?",
       "zh": "听到同一段，有人感到水势逼近，有人听见它退去时的松弛。那条危舟留下一个问题：同样听水，你觉得自己身在何处？",
       "duration_fit_ratio": 0.94
@@ -176,7 +177,7 @@
     {
       "id": "cut_test",
       "start": 480.6,
-      "end": 485.148,
+      "end": 486.231,
       "en": "Try an experiment with a second recording. Listen to this short phrase on its own.",
       "zh": "我们用另一份录音做个比较。先把这一小句单独听一遍。",
       "duration_fit_ratio": 0.94
@@ -184,7 +185,7 @@
     {
       "id": "one_word",
       "start": 488.4,
-      "end": 491.064,
+      "end": 491.883,
       "en": "Hold on to one word that describes how it feels to you.",
       "zh": "听的时候，在心里留下一个形容词。",
       "duration_fit_ratio": 0.94
@@ -192,7 +193,7 @@
     {
       "id": "play_again",
       "start": 515.6,
-      "end": 520.369,
+      "end": 521.199,
       "en": "Now hear the same phrase again. This time the recording starts twelve seconds earlier.",
       "zh": "再听同一句。这次把录音的起点往前挪十二秒。",
       "duration_fit_ratio": 0.94
@@ -200,15 +201,15 @@
     {
       "id": "same_end",
       "start": 523.5,
-      "end": 525.405,
+      "end": 525.964,
       "en": "Listen all the way to the same last note.",
       "zh": "一直听到上一次的那个末音。",
-      "duration_fit_ratio": 1.0
+      "duration_fit_ratio": 0.94
     },
     {
       "id": "same_samples",
       "start": 562.45,
-      "end": 568.228,
+      "end": 568.644,
       "en": "The last twenty seconds were exactly the same: the same performance, at the same speed and volume.",
       "zh": "最后二十秒，两遍完全相同。同一段演奏，速度、音量都一样。",
       "duration_fit_ratio": 0.94
@@ -216,15 +217,15 @@
     {
       "id": "quiet",
       "start": 570.4,
-      "end": 575.935,
-      "en": "Heard alone: “quiet.” With the rush still in your ears: “growing quiet.”",
-      "zh": "单独听，“很静”。前面的急流还在耳边，同一句又像是“静下来了”。",
+      "end": 576.509,
+      "en": "On its own: “quiet.” After the rush: “growing quiet.”",
+      "zh": "单独听，很静。听过那阵急流，静下来了。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "change",
       "start": 579.8,
-      "end": 586.043,
+      "end": 587.209,
       "en": "“Growing” gives quiet a past. The dense strokes have already passed, but you still carry them into the next sound.",
       "zh": "“下来”说的是一个过程。密集拨弦已经过去，记忆却跟着你进入了下一声。",
       "duration_fit_ratio": 0.94
@@ -232,23 +233,23 @@
     {
       "id": "back_to_guan",
       "start": 590,
-      "end": 597.055,
-      "en": "Return to Guan Pinghu's performance. Late in the piece, a familiar sound gives that memory something to catch on.",
-      "zh": "再回到管平湖的演奏。曲子快结束时，一个熟悉的声音又牵起这段记忆。",
+      "end": 596.957,
+      "en": "Now listen again to Guan Pinghu. Late in his performance, a familiar sound brings that memory back.",
+      "zh": "现在，再听管平湖的演奏。到了曲子后面，熟悉的声音会把先前的记忆带回来。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "short_return",
       "start": 600.55,
-      "end": 606.139,
-      "en": "Near the end of the eighth section the sweeps return: gun and fu. Listen for how long they last this time.",
-      "zh": "第八段末尾，滚拂又出现了。听听这一次持续了多久。",
+      "end": 607.745,
+      "en": "Near the end of the eighth section, the sweeping strokes return: gun and fu. Listen for how long they last this time.",
+      "zh": "第八段末尾，滚、拂又回来了。听听这一次，它们持续多久。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "short_burst",
       "start": 646.55,
-      "end": 651.462,
+      "end": 652.453,
       "en": "Just a brief burst. Earlier, the long sweeps drove the music to its crest.",
       "zh": "只有短短一阵。先前，连片的扫弦把乐曲推向高潮。",
       "duration_fit_ratio": 0.94
@@ -256,23 +257,23 @@
     {
       "id": "afterwash",
       "start": 654.6,
-      "end": 661.219,
-      "en": "Just a handful of strokes brings that whole current back to mind. These are yubo, the ripples left in its wake.",
-      "zh": "到了这里，几下扫弦就让人想起先前那股水势。这几声仿佛是水流过后留下的“余波”。",
+      "end": 662.28,
+      "en": "Just a handful of strokes brings that whole current back to mind. Think of them as yubo, the ripples left in its wake.",
+      "zh": "只需几下扫弦，就足以把先前那股水势带回耳边。可以把它们听作“余波”，急流退去后留下的涟漪。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "back_record",
       "start": 665.05,
-      "end": 667.19,
+      "end": 667.602,
       "en": "Back to the Golden Record. Listen.",
       "zh": "再回到金唱片。听。",
-      "duration_fit_ratio": 1.0
+      "duration_fit_ratio": 0.94
     },
     {
       "id": "surf_kept",
       "start": 677.35,
-      "end": 680.191,
+      "end": 680.839,
       "en": "One track keeps the sound of surf breaking on the shore.",
       "zh": "一项录音保存了海浪在岸边破碎的声音。",
       "duration_fit_ratio": 0.94
@@ -280,7 +281,7 @@
     {
       "id": "qin_kept",
       "start": 684.25,
-      "end": 689.88,
+      "end": 689.8,
       "en": "The other keeps the way one player made seven strings rise and fall, so someone else could hear water.",
       "zh": "另一项保存了一个人怎样拨动七弦、弹出起伏，让另一个人也能从中听见水。",
       "duration_fit_ratio": 0.94
@@ -288,7 +289,7 @@
     {
       "id": "last_question",
       "start": 693.05,
-      "end": 702.18,
+      "end": 702.743,
       "en": "Both sounds went into space. For someone who's never seen this instrument, which note in seven minutes and thirty-seven seconds might first bring water to mind?",
       "zh": "两种声音都被送往太空。对一个从没见过古琴的听者来说，这七分三十七秒里，哪一声会最先让他想到水？",
       "duration_fit_ratio": 0.94
@@ -297,857 +298,3647 @@
   "captions": [
     {
       "start": 215.65,
-      "end": 220.724,
+      "end": 221.577,
       "en": "Long before this recording, there was a story about a musician and the person who understood him.",
       "zh": "早在这段录音出现之前，就有一个琴家与知音的故事。"
     },
     {
       "start": 224,
-      "end": 227.089,
-      "en": "An old text tells the story: the Annals of Lü Buwei.",
+      "end": 227.5,
+      "en": "An old account tells the story, the Annals of Lü Buwei.",
       "zh": "古书《吕氏春秋》记着这个故事。"
     },
     {
-      "start": 227.089,
-      "end": 229.822,
-      "en": "Boya is at his qin, thinking of running water.",
+      "start": 227.5,
+      "end": 230.592,
+      "en": "At his qin, Boya is thinking of running water.",
       "zh": "伯牙抚琴，心里想到了流水。"
     },
     {
       "start": 231,
-      "end": 236.78,
-      "en": "His listener, Zhong Ziqi, says, “Vast and surging, like flowing water.”",
-      "zh": "钟子期听后说：“汤汤乎若流水。”"
+      "end": 239.466,
+      "en": "His listener, Zhong Ziqi, answers, “Vast and surging, like flowing water.”",
+      "zh": "听琴的钟子期答道：“汤汤乎若流水。”"
     },
     {
       "start": 241.05,
-      "end": 245.237,
+      "end": 246.076,
       "en": "He even catches the force of the water. The player knows he has been understood.",
       "zh": "连水势的浩大都听出来了。伯牙知道，对面这个人听懂了。"
     },
     {
       "start": 247.7,
-      "end": 251.318,
-      "en": "Did Boya play the very same sweeping strokes we just heard?",
-      "zh": "刚听过的这几下扫弦，当年伯牙也这样弹吗？"
+      "end": 251.222,
+      "en": "Were those the very same sweeping strokes that Boya played?",
+      "zh": "伯牙当年弹的，就是刚才这几下滚拂吗？"
     },
     {
       "start": 254.8,
-      "end": 257.511,
+      "end": 257.891,
       "en": "The story preserves what one listener said.",
       "zh": "古书记下了听琴者说的话。"
     },
     {
-      "start": 257.511,
-      "end": 262.316,
+      "start": 257.891,
+      "end": 263.154,
       "en": "To trace what a player's hands did, we need a different kind of evidence: a score.",
       "zh": "要追查演奏者双手怎样动作，就得看另一类证据：琴谱。"
     },
     {
       "start": 271.35,
-      "end": 276.358,
+      "end": 277.358,
       "en": "In 1425, Flowing Streams appears in a collection called the Shenqi Mipu.",
-      "zh": "1425 年刊行的《神奇秘谱》里，已经收有《流水》。"
+      "zh": "1425年刊行的《神奇秘谱》，已经收有《流水》。"
     },
     {
       "start": 280.05,
-      "end": 282.64,
+      "end": 282.747,
       "en": "The tablature shows where to place a finger,",
       "zh": "琴谱会告诉演奏者手指落在哪里，"
     },
     {
-      "start": 282.64,
-      "end": 285.236,
+      "start": 282.747,
+      "end": 285.88,
       "en": "which string to sound, and how to set it ringing.",
       "zh": "拨哪根弦，又怎样让它响起来。"
     },
     {
       "start": 287.3,
-      "end": 291.67,
-      "en": "More than four centuries later, a musician in Sichuan, Zhang Kongshan,",
-      "zh": "四百多年后，四川琴家张孔山传下了一个版本，"
+      "end": 292.474,
+      "en": "Four centuries later, a much longer sixth section emerged in Sichuan.",
+      "zh": "四百多年后，四川传出一个大幅扩展第六段的版本。"
     },
     {
-      "start": 291.67,
-      "end": 294.532,
-      "en": "passed down a version with a much longer sixth section.",
-      "zh": "其中第六段大幅展开。"
+      "start": 292.474,
+      "end": 295.736,
+      "en": "The musician who passed it down was Zhang Kongshan.",
+      "zh": "传下这一版本的琴家，名叫张孔山。"
     },
     {
       "start": 297,
-      "end": 301.908,
-      "en": "His version survives in the Tianwenge Qinpu, published in 1876.",
-      "zh": "这个版本见于 1876 年刊行的《天闻阁琴谱》。"
+      "end": 303.519,
+      "en": "In 1876, his version appeared in a collection called the Tianwenge Qinpu.",
+      "zh": "1876年刊行的《天闻阁琴谱》保存了这个版本。"
     },
     {
-      "start": 301.908,
-      "end": 304.813,
+      "start": 303.519,
+      "end": 307.09,
       "en": "Listen to the rush of strings late in that sixth section.",
-      "zh": "再听一次第六段后半的扫弦。"
+      "zh": "听听第六段后半，那阵急促的琴声。"
     },
     {
       "start": 325.55,
-      "end": 329.431,
+      "end": 329.359,
       "en": "The Chinese Music Archive lists a 1956 performance",
-      "zh": "中国民族音乐资料馆列有一份 1956 年的录音，"
+      "zh": "中国民族音乐资料馆记录了1956年的一版演奏，"
     },
     {
-      "start": 329.431,
-      "end": 332.728,
+      "start": 329.359,
+      "end": 332.977,
       "en": "based on this score. The player was Guan Pinghu.",
-      "zh": "依据这部琴谱。演奏者是管平湖。"
+      "zh": "依据的就是这部琴谱。演奏者是管平湖。"
     },
     {
       "start": 335.7,
-      "end": 340.303,
+      "end": 340.656,
       "en": "In 1977, the two Voyagers carried his playing into space.",
       "zh": "1977 年，两艘旅行者号带着他的琴声飞向太空。"
     },
     {
-      "start": 340.303,
-      "end": 343.818,
+      "start": 340.656,
+      "end": 344.544,
       "en": "Find China in NASA's list of music and read across the row.",
       "zh": "在 NASA 音乐目录里找到“中国”，沿着这一行读过去。"
     },
     {
       "start": 346.1,
-      "end": 349.297,
-      "en": "Alongside the title and the length, there's the player's name.",
-      "zh": "曲名和时长旁边，还有琴家的名字。"
+      "end": 350.123,
+      "en": "Alongside the title and the length, there is the player’s name:",
+      "zh": "曲名和时长旁边，还列着演奏者的名字："
     },
     {
-      "start": 349.297,
-      "end": 350.179,
+      "start": 350.123,
+      "end": 351.129,
       "en": "Guan Pinghu.",
       "zh": "管平湖。"
     },
     {
       "start": 355.6,
-      "end": 359.33,
+      "end": 360.015,
       "en": "One account of this passage puts the listener in a precarious little boat.",
       "zh": "一份琴评把听者放进了一条险象环生的小船里。"
     },
     {
       "start": 364.15,
-      "end": 367.269,
+      "end": 368.534,
       "en": "“As if sitting in a boat in peril.”",
       "zh": "“宛然坐危舟。”"
     },
     {
-      "start": 367.269,
-      "end": 370.282,
+      "start": 368.534,
+      "end": 371.798,
       "en": "Those five characters put the listener right on the water.",
-      "zh": "短短五个字，听者仿佛已置身水上。"
+      "zh": "短短五个字，听者已经置身水上。"
     },
     {
       "start": 374.1,
-      "end": 376.941,
+      "end": 377.563,
       "en": "Keep listening as the sweeps grow dense and then thin out.",
       "zh": "把这段连着听下去，留意扫弦怎样密起来，又怎样疏开。"
     },
     {
       "start": 382,
-      "end": 385.723,
+      "end": 386.517,
       "en": "Once that rush has passed, what's the first sound you can pick out again?",
       "zh": "等那阵急流过去，哪种声音最先又能分辨出来？"
     },
     {
       "start": 440.45,
-      "end": 442.509,
+      "end": 443.351,
       "en": "Hear the bright harmonics come through again?",
       "zh": "听见重新露出来的清亮泛音了吗？"
     },
     {
-      "start": 442.509,
-      "end": 445.82,
+      "start": 443.351,
+      "end": 446.962,
       "en": "There’s room now for one note to ring before the next begins.",
       "zh": "现在，一声响完，还有空隙等下一声。"
     },
     {
       "start": 448.7,
-      "end": 452.623,
-      "en": "That change gives us a way into a Chinese idea about art: yijing.",
-      "zh": "从这处变化，可以听懂中国艺术里的一个概念：意境。"
+      "end": 452.617,
+      "en": "That change gives us a way into the Chinese idea of yijing.",
+      "zh": "这处变化，让人听见了中国艺术里所说的“意境”。"
     },
     {
       "start": 456.75,
-      "end": 459.828,
+      "end": 460.475,
       "en": "The spacing between the notes gives the water its shape.",
       "zh": "琴声的疏密让人听见水势的起落。"
     },
     {
-      "start": 459.828,
-      "end": 463.686,
+      "start": 460.475,
+      "end": 464.689,
       "en": "The danger the writer feels belongs to someone riding those waters.",
       "zh": "而琴评里的惊险，属于那个置身其中的人。"
     },
     {
       "start": 466.85,
-      "end": 470.238,
+      "end": 470.718,
       "en": "You might feel the swell, or the relief as it passes.",
       "zh": "听到同一段，有人感到水势逼近，有人听见它退去时的松弛。"
     },
     {
-      "start": 470.238,
-      "end": 475.703,
+      "start": 470.718,
+      "end": 477.147,
       "en": "The old image leaves a question. Listening to the same stretch of water, where do you find yourself?",
       "zh": "那条危舟留下一个问题：同样听水，你觉得自己身在何处？"
     },
     {
       "start": 480.6,
-      "end": 483.07,
+      "end": 483.715,
       "en": "Try an experiment with a second recording.",
       "zh": "我们用另一份录音做个比较。"
     },
     {
-      "start": 483.07,
-      "end": 485.148,
+      "start": 483.715,
+      "end": 486.231,
       "en": "Listen to this short phrase on its own.",
       "zh": "先把这一小句单独听一遍。"
     },
     {
       "start": 488.4,
-      "end": 491.064,
+      "end": 491.883,
       "en": "Hold on to one word that describes how it feels to you.",
       "zh": "听的时候，在心里留下一个形容词。"
     },
     {
       "start": 515.6,
-      "end": 517.356,
+      "end": 517.826,
       "en": "Now hear the same phrase again.",
       "zh": "再听同一句。"
     },
     {
-      "start": 517.356,
-      "end": 520.369,
+      "start": 517.826,
+      "end": 521.199,
       "en": "This time the recording starts twelve seconds earlier.",
       "zh": "这次把录音的起点往前挪十二秒。"
     },
     {
       "start": 523.5,
-      "end": 525.405,
+      "end": 525.964,
       "en": "Listen all the way to the same last note.",
       "zh": "一直听到上一次的那个末音。"
     },
     {
       "start": 562.45,
-      "end": 565.185,
+      "end": 565.73,
       "en": "The last twenty seconds were exactly the same:",
       "zh": "最后二十秒，两遍完全相同。"
     },
     {
-      "start": 565.185,
-      "end": 568.228,
+      "start": 565.73,
+      "end": 568.644,
       "en": "the same performance, at the same speed and volume.",
       "zh": "同一段演奏，速度、音量都一样。"
     },
     {
       "start": 570.4,
-      "end": 572.516,
-      "en": "Heard alone: “quiet.”",
-      "zh": "单独听，“很静”。"
+      "end": 572.913,
+      "en": "On its own: “quiet.”",
+      "zh": "单独听，很静。"
     },
     {
-      "start": 572.516,
-      "end": 575.935,
-      "en": "With the rush still in your ears: “growing quiet.”",
-      "zh": "前面的急流还在耳边，同一句又像是“静下来了”。"
+      "start": 572.913,
+      "end": 576.509,
+      "en": "After the rush: “growing quiet.”",
+      "zh": "听过那阵急流，静下来了。"
     },
     {
       "start": 579.8,
-      "end": 581.661,
+      "end": 582.194,
       "en": "“Growing” gives quiet a past.",
       "zh": "“下来”说的是一个过程。"
     },
     {
-      "start": 581.661,
-      "end": 586.043,
+      "start": 582.194,
+      "end": 587.209,
       "en": "The dense strokes have already passed, but you still carry them into the next sound.",
       "zh": "密集拨弦已经过去，记忆却跟着你进入了下一声。"
     },
     {
       "start": 590,
-      "end": 593.074,
-      "en": "Return to Guan Pinghu's performance.",
-      "zh": "再回到管平湖的演奏。"
+      "end": 592.34,
+      "en": "Now listen again to Guan Pinghu.",
+      "zh": "现在，再听管平湖的演奏。"
     },
     {
-      "start": 593.074,
-      "end": 597.055,
-      "en": "Late in the piece, a familiar sound gives that memory something to catch on.",
-      "zh": "曲子快结束时，一个熟悉的声音又牵起这段记忆。"
+      "start": 592.34,
+      "end": 596.957,
+      "en": "Late in his performance, a familiar sound brings that memory back.",
+      "zh": "到了曲子后面，熟悉的声音会把先前的记忆带回来。"
     },
     {
       "start": 600.55,
-      "end": 604.137,
-      "en": "Near the end of the eighth section the sweeps return: gun and fu.",
-      "zh": "第八段末尾，滚拂又出现了。"
+      "end": 605.196,
+      "en": "Near the end of the eighth section, the sweeping strokes return: gun and fu.",
+      "zh": "第八段末尾，滚、拂又回来了。"
     },
     {
-      "start": 604.137,
-      "end": 606.139,
+      "start": 605.196,
+      "end": 607.745,
       "en": "Listen for how long they last this time.",
-      "zh": "听听这一次持续了多久。"
+      "zh": "听听这一次，它们持续多久。"
     },
     {
       "start": 646.55,
-      "end": 651.462,
+      "end": 652.453,
       "en": "Just a brief burst. Earlier, the long sweeps drove the music to its crest.",
       "zh": "只有短短一阵。先前，连片的扫弦把乐曲推向高潮。"
     },
     {
       "start": 654.6,
-      "end": 658.43,
+      "end": 658.541,
       "en": "Just a handful of strokes brings that whole current back to mind.",
-      "zh": "到了这里，几下扫弦就让人想起先前那股水势。"
+      "zh": "只需几下扫弦，就足以把先前那股水势带回耳边。"
     },
     {
-      "start": 658.43,
-      "end": 661.219,
-      "en": "These are yubo, the ripples left in its wake.",
-      "zh": "这几声仿佛是水流过后留下的“余波”。"
+      "start": 658.541,
+      "end": 662.28,
+      "en": "Think of them as yubo, the ripples left in its wake.",
+      "zh": "可以把它们听作“余波”，急流退去后留下的涟漪。"
     },
     {
       "start": 665.05,
-      "end": 667.19,
+      "end": 667.602,
       "en": "Back to the Golden Record. Listen.",
       "zh": "再回到金唱片。听。"
     },
     {
       "start": 677.35,
-      "end": 680.191,
+      "end": 680.839,
       "en": "One track keeps the sound of surf breaking on the shore.",
       "zh": "一项录音保存了海浪在岸边破碎的声音。"
     },
     {
       "start": 684.25,
-      "end": 688.283,
+      "end": 688.047,
       "en": "The other keeps the way one player made seven strings rise and fall,",
       "zh": "另一项保存了一个人怎样拨动七弦、弹出起伏，"
     },
     {
-      "start": 688.283,
-      "end": 689.88,
+      "start": 688.047,
+      "end": 689.8,
       "en": "so someone else could hear water.",
       "zh": "让另一个人也能从中听见水。"
     },
     {
       "start": 693.05,
-      "end": 697.525,
+      "end": 697.939,
       "en": "Both sounds went into space. For someone who's never seen this instrument,",
       "zh": "两种声音都被送往太空。对一个从没见过古琴的听者来说，"
     },
     {
-      "start": 697.525,
-      "end": 702.18,
+      "start": 697.939,
+      "end": 702.743,
       "en": "which note in seven minutes and thirty-seven seconds might first bring water to mind?",
       "zh": "这七分三十七秒里，哪一声会最先让他想到水？"
     }
   ],
-  "language_runs": [
+  "utterances": [
     {
       "cue": "story",
       "start": 215.65,
-      "end": 220.724,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Long before this recording, there was a story about a musician and the person who understood him."
+      "end": 221.577,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "story.mp3",
+      "words": [
+        {
+          "word": "Long",
+          "start": 215.65,
+          "end": 216.029
+        },
+        {
+          "word": "before",
+          "start": 216.043,
+          "end": 216.441
+        },
+        {
+          "word": "this",
+          "start": 216.454,
+          "end": 216.679
+        },
+        {
+          "word": "recording",
+          "start": 216.693,
+          "end": 217.369
+        },
+        {
+          "word": "there",
+          "start": 217.701,
+          "end": 217.86
+        },
+        {
+          "word": "was",
+          "start": 217.873,
+          "end": 218.019
+        },
+        {
+          "word": "a",
+          "start": 218.032,
+          "end": 218.099
+        },
+        {
+          "word": "story",
+          "start": 218.112,
+          "end": 218.656
+        },
+        {
+          "word": "about",
+          "start": 218.669,
+          "end": 219.001
+        },
+        {
+          "word": "a",
+          "start": 219.014,
+          "end": 219.054
+        },
+        {
+          "word": "musician",
+          "start": 219.067,
+          "end": 219.77
+        },
+        {
+          "word": "and",
+          "start": 219.797,
+          "end": 219.943
+        },
+        {
+          "word": "the",
+          "start": 219.956,
+          "end": 220.049
+        },
+        {
+          "word": "person",
+          "start": 220.062,
+          "end": 220.433
+        },
+        {
+          "word": "who",
+          "start": 220.447,
+          "end": 220.646
+        },
+        {
+          "word": "understood",
+          "start": 220.659,
+          "end": 221.163
+        },
+        {
+          "word": "him",
+          "start": 221.176,
+          "end": 221.481
+        }
+      ]
     },
     {
       "cue": "boya",
-      "start": 224.0,
-      "end": 225.693,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "An old text tells the story."
-    },
-    {
-      "cue": "boya",
-      "start": 225.693,
-      "end": 227.726,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "吕氏春秋。伯牙"
-    },
-    {
-      "cue": "boya",
-      "start": 227.726,
-      "end": 229.822,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "is playing, thinking of running water."
+      "start": 224,
+      "end": 230.592,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "boya.mp3",
+      "words": [
+        {
+          "word": "An",
+          "start": 224.0,
+          "end": 224.09
+        },
+        {
+          "word": "old",
+          "start": 224.103,
+          "end": 224.356
+        },
+        {
+          "word": "account",
+          "start": 224.369,
+          "end": 224.846
+        },
+        {
+          "word": "tells",
+          "start": 224.86,
+          "end": 225.284
+        },
+        {
+          "word": "the",
+          "start": 225.298,
+          "end": 225.39
+        },
+        {
+          "word": "story",
+          "start": 225.404,
+          "end": 226.014
+        },
+        {
+          "word": "吕氏春秋",
+          "start": 226.027,
+          "end": 227.115
+        },
+        {
+          "word": "At",
+          "start": 227.5,
+          "end": 227.633
+        },
+        {
+          "word": "his",
+          "start": 227.646,
+          "end": 227.819
+        },
+        {
+          "word": "qin",
+          "start": 227.832,
+          "end": 228.296
+        },
+        {
+          "word": "伯牙",
+          "start": 228.309,
+          "end": 228.853
+        },
+        {
+          "word": "is",
+          "start": 228.853,
+          "end": 229.092
+        },
+        {
+          "word": "thinking",
+          "start": 229.106,
+          "end": 229.49
+        },
+        {
+          "word": "of",
+          "start": 229.504,
+          "end": 229.676
+        },
+        {
+          "word": "running",
+          "start": 229.689,
+          "end": 229.994
+        },
+        {
+          "word": "water",
+          "start": 230.008,
+          "end": 230.499
+        }
+      ]
     },
     {
       "cue": "ziqi",
-      "start": 231.0,
-      "end": 231.77,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "His listener,"
-    },
-    {
-      "cue": "ziqi",
-      "start": 231.77,
-      "end": 232.545,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "钟子期，"
-    },
-    {
-      "cue": "ziqi",
-      "start": 232.545,
-      "end": 233.187,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "says,"
-    },
-    {
-      "cue": "ziqi",
-      "start": 233.187,
-      "end": 234.641,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "商商乎若流水。"
-    },
-    {
-      "cue": "ziqi",
-      "start": 234.641,
-      "end": 236.78,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Vast and surging, like flowing water."
+      "start": 231,
+      "end": 239.466,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "ziqi.mp3",
+      "words": [
+        {
+          "word": "His",
+          "start": 231.0,
+          "end": 231.202
+        },
+        {
+          "word": "listener",
+          "start": 231.202,
+          "end": 231.773
+        },
+        {
+          "word": "钟子期",
+          "start": 232.038,
+          "end": 232.875
+        },
+        {
+          "word": "answers",
+          "start": 233.273,
+          "end": 234.004
+        },
+        {
+          "word": "商商",
+          "start": 234.349,
+          "end": 234.973
+        },
+        {
+          "word": "乎",
+          "start": 234.973,
+          "end": 235.238
+        },
+        {
+          "word": "若",
+          "start": 235.252,
+          "end": 235.451
+        },
+        {
+          "word": "流水",
+          "start": 235.451,
+          "end": 236.088
+        },
+        {
+          "word": "Vast",
+          "start": 236.885,
+          "end": 237.39
+        },
+        {
+          "word": "and",
+          "start": 237.403,
+          "end": 237.509
+        },
+        {
+          "word": "surging",
+          "start": 237.522,
+          "end": 238.16
+        },
+        {
+          "word": "like",
+          "start": 238.173,
+          "end": 238.412
+        },
+        {
+          "word": "flowing",
+          "start": 238.425,
+          "end": 238.863
+        },
+        {
+          "word": "water",
+          "start": 238.877,
+          "end": 239.368
+        }
+      ]
     },
     {
       "cue": "recognition",
       "start": 241.05,
-      "end": 245.237,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "He even catches the force of the water. The player knows he has been understood."
+      "end": 246.076,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "recognition.mp3",
+      "words": [
+        {
+          "word": "He",
+          "start": 241.05,
+          "end": 241.122
+        },
+        {
+          "word": "even",
+          "start": 241.135,
+          "end": 241.453
+        },
+        {
+          "word": "catches",
+          "start": 241.466,
+          "end": 242.049
+        },
+        {
+          "word": "the",
+          "start": 242.063,
+          "end": 242.182
+        },
+        {
+          "word": "force",
+          "start": 242.195,
+          "end": 242.606
+        },
+        {
+          "word": "of",
+          "start": 242.619,
+          "end": 242.725
+        },
+        {
+          "word": "the",
+          "start": 242.738,
+          "end": 242.844
+        },
+        {
+          "word": "water",
+          "start": 242.858,
+          "end": 243.361
+        },
+        {
+          "word": "The",
+          "start": 243.759,
+          "end": 243.825
+        },
+        {
+          "word": "player",
+          "start": 243.838,
+          "end": 244.21
+        },
+        {
+          "word": "knows",
+          "start": 244.223,
+          "end": 244.634
+        },
+        {
+          "word": "he",
+          "start": 244.647,
+          "end": 244.846
+        },
+        {
+          "word": "has",
+          "start": 244.859,
+          "end": 245.031
+        },
+        {
+          "word": "been",
+          "start": 245.045,
+          "end": 245.217
+        },
+        {
+          "word": "understood",
+          "start": 245.23,
+          "end": 246.039
+        }
+      ]
     },
     {
       "cue": "old_rolls",
       "start": 247.7,
-      "end": 248.116,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Did"
-    },
-    {
-      "cue": "old_rolls",
-      "start": 248.116,
-      "end": 248.694,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "伯牙"
-    },
-    {
-      "cue": "old_rolls",
-      "start": 248.694,
-      "end": 251.318,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "play the very same sweeping strokes we just heard?"
+      "end": 251.222,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "old_rolls.mp3",
+      "words": [
+        {
+          "word": "Were",
+          "start": 247.7,
+          "end": 247.843
+        },
+        {
+          "word": "those",
+          "start": 247.856,
+          "end": 248.174
+        },
+        {
+          "word": "the",
+          "start": 248.187,
+          "end": 248.293
+        },
+        {
+          "word": "very",
+          "start": 248.306,
+          "end": 248.624
+        },
+        {
+          "word": "same",
+          "start": 248.637,
+          "end": 248.968
+        },
+        {
+          "word": "sweeping",
+          "start": 248.982,
+          "end": 249.511
+        },
+        {
+          "word": "strokes",
+          "start": 249.525,
+          "end": 250.028
+        },
+        {
+          "word": "that",
+          "start": 250.041,
+          "end": 250.226
+        },
+        {
+          "word": "伯牙",
+          "start": 250.226,
+          "end": 250.61
+        },
+        {
+          "word": "played",
+          "start": 250.623,
+          "end": 251.14
+        }
+      ]
     },
     {
       "cue": "what_survives",
       "start": 254.8,
-      "end": 262.316,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "The story preserves what one listener said. To trace what a player's hands did, we need a different kind of evidence: a score."
+      "end": 263.154,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "what_survives.mp3",
+      "words": [
+        {
+          "word": "The",
+          "start": 254.8,
+          "end": 254.85
+        },
+        {
+          "word": "story",
+          "start": 254.864,
+          "end": 255.328
+        },
+        {
+          "word": "preserves",
+          "start": 255.342,
+          "end": 256.006
+        },
+        {
+          "word": "what",
+          "start": 256.019,
+          "end": 256.271
+        },
+        {
+          "word": "one",
+          "start": 256.284,
+          "end": 256.576
+        },
+        {
+          "word": "listener",
+          "start": 256.59,
+          "end": 257.001
+        },
+        {
+          "word": "said",
+          "start": 257.015,
+          "end": 257.466
+        },
+        {
+          "word": "To",
+          "start": 257.891,
+          "end": 257.984
+        },
+        {
+          "word": "trace",
+          "start": 257.997,
+          "end": 258.449
+        },
+        {
+          "word": "what",
+          "start": 258.462,
+          "end": 258.621
+        },
+        {
+          "word": "a",
+          "start": 258.634,
+          "end": 258.701
+        },
+        {
+          "word": "player's",
+          "start": 258.714,
+          "end": 259.112
+        },
+        {
+          "word": "hands",
+          "start": 259.126,
+          "end": 259.537
+        },
+        {
+          "word": "did",
+          "start": 259.551,
+          "end": 259.896
+        },
+        {
+          "word": "we",
+          "start": 259.922,
+          "end": 260.068
+        },
+        {
+          "word": "need",
+          "start": 260.082,
+          "end": 260.307
+        },
+        {
+          "word": "a",
+          "start": 260.321,
+          "end": 260.414
+        },
+        {
+          "word": "different",
+          "start": 260.427,
+          "end": 260.799
+        },
+        {
+          "word": "kind",
+          "start": 260.812,
+          "end": 261.024
+        },
+        {
+          "word": "of",
+          "start": 261.038,
+          "end": 261.117
+        },
+        {
+          "word": "evidence",
+          "start": 261.13,
+          "end": 261.821
+        },
+        {
+          "word": "a",
+          "start": 262.352,
+          "end": 262.458
+        },
+        {
+          "word": "score",
+          "start": 262.471,
+          "end": 263.056
+        }
+      ]
     },
     {
       "cue": "first_score",
       "start": 271.35,
-      "end": 275.391,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "In fourteen twenty-five, Flowing Streams appears in a collection called the"
-    },
-    {
-      "cue": "first_score",
-      "start": 275.391,
-      "end": 276.358,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "神奇秘谱。"
+      "end": 277.358,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "first_score.mp3",
+      "words": [
+        {
+          "word": "In",
+          "start": 271.35,
+          "end": 271.456
+        },
+        {
+          "word": "fourteen",
+          "start": 271.469,
+          "end": 272.0
+        },
+        {
+          "word": "twenty-five",
+          "start": 272.013,
+          "end": 272.863
+        },
+        {
+          "word": "Flowing",
+          "start": 273.34,
+          "end": 273.805
+        },
+        {
+          "word": "Streams",
+          "start": 273.818,
+          "end": 274.336
+        },
+        {
+          "word": "appears",
+          "start": 274.349,
+          "end": 274.933
+        },
+        {
+          "word": "in",
+          "start": 274.946,
+          "end": 275.105
+        },
+        {
+          "word": "a",
+          "start": 275.119,
+          "end": 275.185
+        },
+        {
+          "word": "collection",
+          "start": 275.198,
+          "end": 275.769
+        },
+        {
+          "word": "called",
+          "start": 275.782,
+          "end": 276.114
+        },
+        {
+          "word": "神奇",
+          "start": 276.114,
+          "end": 276.671
+        },
+        {
+          "word": "秘谱",
+          "start": 276.684,
+          "end": 277.255
+        }
+      ]
     },
     {
       "cue": "hands_score",
       "start": 280.05,
-      "end": 285.236,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "The tablature shows where to place a finger, which string to sound, and how to set it ringing."
+      "end": 285.88,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "hands_score.mp3",
+      "words": [
+        {
+          "word": "The",
+          "start": 280.05,
+          "end": 280.106
+        },
+        {
+          "word": "tablature",
+          "start": 280.119,
+          "end": 280.663
+        },
+        {
+          "word": "shows",
+          "start": 280.677,
+          "end": 281.101
+        },
+        {
+          "word": "where",
+          "start": 281.115,
+          "end": 281.314
+        },
+        {
+          "word": "to",
+          "start": 281.327,
+          "end": 281.407
+        },
+        {
+          "word": "place",
+          "start": 281.42,
+          "end": 281.725
+        },
+        {
+          "word": "a",
+          "start": 281.738,
+          "end": 281.805
+        },
+        {
+          "word": "finger",
+          "start": 281.818,
+          "end": 282.389
+        },
+        {
+          "word": "which",
+          "start": 282.747,
+          "end": 283.0
+        },
+        {
+          "word": "string",
+          "start": 283.013,
+          "end": 283.331
+        },
+        {
+          "word": "to",
+          "start": 283.345,
+          "end": 283.438
+        },
+        {
+          "word": "sound",
+          "start": 283.451,
+          "end": 284.035
+        },
+        {
+          "word": "and",
+          "start": 284.46,
+          "end": 284.659
+        },
+        {
+          "word": "how",
+          "start": 284.672,
+          "end": 284.831
+        },
+        {
+          "word": "to",
+          "start": 284.845,
+          "end": 284.938
+        },
+        {
+          "word": "set",
+          "start": 284.951,
+          "end": 285.177
+        },
+        {
+          "word": "it",
+          "start": 285.19,
+          "end": 285.336
+        },
+        {
+          "word": "ringing",
+          "start": 285.349,
+          "end": 285.8
+        }
+      ]
     },
     {
       "cue": "zhang",
       "start": 287.3,
-      "end": 290.109,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "More than four centuries later, a musician in"
-    },
-    {
-      "cue": "zhang",
-      "start": 290.109,
-      "end": 291.67,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "四川，张孔山，"
-    },
-    {
-      "cue": "zhang",
-      "start": 291.67,
-      "end": 294.532,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "passed down a version with a much longer sixth section."
+      "end": 295.736,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "zhang.mp3",
+      "words": [
+        {
+          "word": "Four",
+          "start": 287.3,
+          "end": 287.401
+        },
+        {
+          "word": "centuries",
+          "start": 287.414,
+          "end": 287.945
+        },
+        {
+          "word": "later",
+          "start": 287.959,
+          "end": 288.45
+        },
+        {
+          "word": "a",
+          "start": 288.875,
+          "end": 288.968
+        },
+        {
+          "word": "much",
+          "start": 288.981,
+          "end": 289.287
+        },
+        {
+          "word": "longer",
+          "start": 289.3,
+          "end": 289.659
+        },
+        {
+          "word": "sixth",
+          "start": 289.672,
+          "end": 290.07
+        },
+        {
+          "word": "section",
+          "start": 290.084,
+          "end": 290.588
+        },
+        {
+          "word": "emerged",
+          "start": 290.615,
+          "end": 291.199
+        },
+        {
+          "word": "in",
+          "start": 291.213,
+          "end": 291.372
+        },
+        {
+          "word": "四川",
+          "start": 291.372,
+          "end": 292.049
+        },
+        {
+          "word": "The",
+          "start": 292.474,
+          "end": 292.541
+        },
+        {
+          "word": "musician",
+          "start": 292.554,
+          "end": 293.178
+        },
+        {
+          "word": "who",
+          "start": 293.191,
+          "end": 293.364
+        },
+        {
+          "word": "passed",
+          "start": 293.377,
+          "end": 293.802
+        },
+        {
+          "word": "it",
+          "start": 293.816,
+          "end": 293.922
+        },
+        {
+          "word": "down",
+          "start": 293.935,
+          "end": 294.4
+        },
+        {
+          "word": "was",
+          "start": 294.427,
+          "end": 294.666
+        },
+        {
+          "word": "张孔山",
+          "start": 294.666,
+          "end": 295.622
+        }
+      ]
     },
     {
       "cue": "later_score",
-      "start": 297.0,
-      "end": 298.439,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "His version survives in the"
-    },
-    {
-      "cue": "later_score",
-      "start": 298.439,
-      "end": 299.555,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "天闻阁琴谱，"
-    },
-    {
-      "cue": "later_score",
-      "start": 299.555,
-      "end": 304.813,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "published in eighteen seventy-six. Listen to the rush of strings late in that sixth section."
+      "start": 297,
+      "end": 307.09,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "later_score.mp3",
+      "words": [
+        {
+          "word": "In",
+          "start": 297.0,
+          "end": 297.106
+        },
+        {
+          "word": "eighteen",
+          "start": 297.119,
+          "end": 297.518
+        },
+        {
+          "word": "seventy-six",
+          "start": 297.531,
+          "end": 298.527
+        },
+        {
+          "word": "his",
+          "start": 298.686,
+          "end": 299.31
+        },
+        {
+          "word": "version",
+          "start": 299.323,
+          "end": 299.748
+        },
+        {
+          "word": "appeared",
+          "start": 299.762,
+          "end": 300.306
+        },
+        {
+          "word": "in",
+          "start": 300.319,
+          "end": 300.465
+        },
+        {
+          "word": "a",
+          "start": 300.478,
+          "end": 300.545
+        },
+        {
+          "word": "collection",
+          "start": 300.558,
+          "end": 301.142
+        },
+        {
+          "word": "called",
+          "start": 301.156,
+          "end": 301.514
+        },
+        {
+          "word": "天闻阁",
+          "start": 301.514,
+          "end": 302.39
+        },
+        {
+          "word": "琴",
+          "start": 302.404,
+          "end": 302.709
+        },
+        {
+          "word": "谱",
+          "start": 302.709,
+          "end": 303.081
+        },
+        {
+          "word": "Listen",
+          "start": 303.519,
+          "end": 303.97
+        },
+        {
+          "word": "to",
+          "start": 303.984,
+          "end": 304.116
+        },
+        {
+          "word": "the",
+          "start": 304.13,
+          "end": 304.223
+        },
+        {
+          "word": "rush",
+          "start": 304.236,
+          "end": 304.621
+        },
+        {
+          "word": "of",
+          "start": 304.634,
+          "end": 304.727
+        },
+        {
+          "word": "strings",
+          "start": 304.74,
+          "end": 305.271
+        },
+        {
+          "word": "late",
+          "start": 305.285,
+          "end": 305.656
+        },
+        {
+          "word": "in",
+          "start": 305.683,
+          "end": 305.842
+        },
+        {
+          "word": "that",
+          "start": 305.856,
+          "end": 306.081
+        },
+        {
+          "word": "sixth",
+          "start": 306.095,
+          "end": 306.44
+        },
+        {
+          "word": "section",
+          "start": 306.453,
+          "end": 306.997
+        }
+      ]
     },
     {
       "cue": "guan_record",
       "start": 325.55,
-      "end": 331.846,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "The Chinese Music Archive lists a nineteen fifty-six performance based on this score. The player was"
-    },
-    {
-      "cue": "guan_record",
-      "start": 331.846,
-      "end": 332.728,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "管平湖。"
+      "end": 332.977,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "guan_record.mp3",
+      "words": [
+        {
+          "word": "The",
+          "start": 325.55,
+          "end": 325.6
+        },
+        {
+          "word": "Chinese",
+          "start": 325.614,
+          "end": 326.092
+        },
+        {
+          "word": "Music",
+          "start": 326.105,
+          "end": 326.477
+        },
+        {
+          "word": "Archive",
+          "start": 326.49,
+          "end": 327.035
+        },
+        {
+          "word": "lists",
+          "start": 327.048,
+          "end": 327.433
+        },
+        {
+          "word": "a",
+          "start": 327.447,
+          "end": 327.526
+        },
+        {
+          "word": "nineteen",
+          "start": 327.54,
+          "end": 328.058
+        },
+        {
+          "word": "fifty-six",
+          "start": 328.071,
+          "end": 328.668
+        },
+        {
+          "word": "performance",
+          "start": 328.682,
+          "end": 329.346
+        },
+        {
+          "word": "based",
+          "start": 329.359,
+          "end": 329.744
+        },
+        {
+          "word": "on",
+          "start": 329.758,
+          "end": 329.917
+        },
+        {
+          "word": "this",
+          "start": 329.93,
+          "end": 330.063
+        },
+        {
+          "word": "score",
+          "start": 330.076,
+          "end": 330.608
+        },
+        {
+          "word": "The",
+          "start": 331.032,
+          "end": 331.125
+        },
+        {
+          "word": "player",
+          "start": 331.125,
+          "end": 331.67
+        },
+        {
+          "word": "was",
+          "start": 331.683,
+          "end": 331.936
+        },
+        {
+          "word": "管平湖",
+          "start": 331.936,
+          "end": 332.879
+        }
+      ]
     },
     {
       "cue": "nasa_row",
       "start": 335.7,
-      "end": 343.818,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "In 1977, the two Voyagers carried his playing into space. Find China in NASA's list of music and read across the row."
+      "end": 344.544,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "nasa_row.mp3",
+      "words": [
+        {
+          "word": "In 1977",
+          "start": 335.7,
+          "end": 337.137
+        },
+        {
+          "word": "the",
+          "start": 337.429,
+          "end": 337.575
+        },
+        {
+          "word": "two",
+          "start": 337.588,
+          "end": 337.801
+        },
+        {
+          "word": "Voyagers",
+          "start": 337.814,
+          "end": 338.465
+        },
+        {
+          "word": "carried",
+          "start": 338.478,
+          "end": 338.85
+        },
+        {
+          "word": "his",
+          "start": 338.863,
+          "end": 339.036
+        },
+        {
+          "word": "playing",
+          "start": 339.049,
+          "end": 339.381
+        },
+        {
+          "word": "into",
+          "start": 339.394,
+          "end": 339.62
+        },
+        {
+          "word": "space",
+          "start": 339.633,
+          "end": 340.231
+        },
+        {
+          "word": "Find",
+          "start": 340.656,
+          "end": 340.961
+        },
+        {
+          "word": "China",
+          "start": 340.974,
+          "end": 341.479
+        },
+        {
+          "word": "in",
+          "start": 341.492,
+          "end": 341.652
+        },
+        {
+          "word": "NASA's",
+          "start": 341.665,
+          "end": 342.13
+        },
+        {
+          "word": "list",
+          "start": 342.143,
+          "end": 342.448
+        },
+        {
+          "word": "of",
+          "start": 342.462,
+          "end": 342.541
+        },
+        {
+          "word": "music",
+          "start": 342.555,
+          "end": 343.072
+        },
+        {
+          "word": "and",
+          "start": 343.099,
+          "end": 343.285
+        },
+        {
+          "word": "read",
+          "start": 343.298,
+          "end": 343.524
+        },
+        {
+          "word": "across",
+          "start": 343.537,
+          "end": 343.962
+        },
+        {
+          "word": "the",
+          "start": 343.975,
+          "end": 344.055
+        },
+        {
+          "word": "row",
+          "start": 344.068,
+          "end": 344.453
+        }
+      ]
     },
     {
       "cue": "catalog_name",
       "start": 346.1,
-      "end": 349.297,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Alongside the title and the length, there's the player's name."
-    },
-    {
-      "cue": "catalog_name",
-      "start": 349.297,
-      "end": 350.179,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "管平湖。"
+      "end": 351.129,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "catalog_name.mp3",
+      "words": [
+        {
+          "word": "Alongside",
+          "start": 346.1,
+          "end": 346.755
+        },
+        {
+          "word": "the",
+          "start": 346.768,
+          "end": 346.861
+        },
+        {
+          "word": "title",
+          "start": 346.874,
+          "end": 347.405
+        },
+        {
+          "word": "and",
+          "start": 347.418,
+          "end": 347.551
+        },
+        {
+          "word": "the",
+          "start": 347.564,
+          "end": 347.67
+        },
+        {
+          "word": "length",
+          "start": 347.683,
+          "end": 348.214
+        },
+        {
+          "word": "there",
+          "start": 348.718,
+          "end": 348.996
+        },
+        {
+          "word": "is",
+          "start": 349.009,
+          "end": 349.155
+        },
+        {
+          "word": "the",
+          "start": 349.169,
+          "end": 349.275
+        },
+        {
+          "word": "player’s",
+          "start": 349.288,
+          "end": 349.726
+        },
+        {
+          "word": "name",
+          "start": 349.739,
+          "end": 350.11
+        },
+        {
+          "word": "管平湖",
+          "start": 350.123,
+          "end": 351.025
+        }
+      ]
     },
     {
       "cue": "boat_image",
       "start": 355.6,
-      "end": 359.33,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "One account of this passage puts the listener in a precarious little boat."
+      "end": 360.015,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "boat_image.mp3",
+      "words": [
+        {
+          "word": "One",
+          "start": 355.6,
+          "end": 355.836
+        },
+        {
+          "word": "account",
+          "start": 355.849,
+          "end": 356.313
+        },
+        {
+          "word": "of",
+          "start": 356.326,
+          "end": 356.432
+        },
+        {
+          "word": "this",
+          "start": 356.445,
+          "end": 356.644
+        },
+        {
+          "word": "passage",
+          "start": 356.657,
+          "end": 357.293
+        },
+        {
+          "word": "puts",
+          "start": 357.307,
+          "end": 357.572
+        },
+        {
+          "word": "the",
+          "start": 357.585,
+          "end": 357.704
+        },
+        {
+          "word": "listener",
+          "start": 357.717,
+          "end": 358.274
+        },
+        {
+          "word": "in",
+          "start": 358.3,
+          "end": 358.459
+        },
+        {
+          "word": "a",
+          "start": 358.473,
+          "end": 358.539
+        },
+        {
+          "word": "precarious",
+          "start": 358.552,
+          "end": 359.241
+        },
+        {
+          "word": "little",
+          "start": 359.255,
+          "end": 359.506
+        },
+        {
+          "word": "boat",
+          "start": 359.52,
+          "end": 359.957
+        }
+      ]
     },
     {
       "cue": "boat_words",
       "start": 364.15,
-      "end": 365.275,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "宛然坐危舟。"
-    },
-    {
-      "cue": "boat_words",
-      "start": 365.275,
-      "end": 370.282,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "As if sitting in a boat in peril. Those five characters put the listener right on the water."
+      "end": 371.798,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "boat_words.mp3",
+      "words": [
+        {
+          "word": "宛然",
+          "start": 364.15,
+          "end": 364.739
+        },
+        {
+          "word": "坐",
+          "start": 364.792,
+          "end": 365.031
+        },
+        {
+          "word": "危舟",
+          "start": 365.031,
+          "end": 365.628
+        },
+        {
+          "word": "As",
+          "start": 366.053,
+          "end": 366.238
+        },
+        {
+          "word": "if",
+          "start": 366.252,
+          "end": 366.384
+        },
+        {
+          "word": "sitting",
+          "start": 366.398,
+          "end": 366.809
+        },
+        {
+          "word": "in",
+          "start": 366.822,
+          "end": 366.942
+        },
+        {
+          "word": "a",
+          "start": 366.955,
+          "end": 367.048
+        },
+        {
+          "word": "boat",
+          "start": 367.061,
+          "end": 367.393
+        },
+        {
+          "word": "in",
+          "start": 367.406,
+          "end": 367.565
+        },
+        {
+          "word": "peril",
+          "start": 367.578,
+          "end": 368.122
+        },
+        {
+          "word": "Those",
+          "start": 368.534,
+          "end": 368.759
+        },
+        {
+          "word": "five",
+          "start": 368.773,
+          "end": 369.091
+        },
+        {
+          "word": "characters",
+          "start": 369.104,
+          "end": 369.741
+        },
+        {
+          "word": "put",
+          "start": 369.754,
+          "end": 369.98
+        },
+        {
+          "word": "the",
+          "start": 369.993,
+          "end": 370.099
+        },
+        {
+          "word": "listener",
+          "start": 370.113,
+          "end": 370.577
+        },
+        {
+          "word": "right",
+          "start": 370.59,
+          "end": 370.922
+        },
+        {
+          "word": "on",
+          "start": 370.949,
+          "end": 371.095
+        },
+        {
+          "word": "the",
+          "start": 371.108,
+          "end": 371.187
+        },
+        {
+          "word": "water",
+          "start": 371.201,
+          "end": 371.705
+        }
+      ]
     },
     {
       "cue": "boat_listen",
       "start": 374.1,
-      "end": 376.941,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Keep listening as the sweeps grow dense and then thin out."
+      "end": 377.563,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "boat_listen.mp3",
+      "words": [
+        {
+          "word": "Keep",
+          "start": 374.1,
+          "end": 374.352
+        },
+        {
+          "word": "listening",
+          "start": 374.365,
+          "end": 374.909
+        },
+        {
+          "word": "as",
+          "start": 374.922,
+          "end": 375.108
+        },
+        {
+          "word": "the",
+          "start": 375.121,
+          "end": 375.214
+        },
+        {
+          "word": "sweeps",
+          "start": 375.227,
+          "end": 375.691
+        },
+        {
+          "word": "grow",
+          "start": 375.704,
+          "end": 375.983
+        },
+        {
+          "word": "dense",
+          "start": 375.996,
+          "end": 376.5
+        },
+        {
+          "word": "and",
+          "start": 376.526,
+          "end": 376.685
+        },
+        {
+          "word": "then",
+          "start": 376.699,
+          "end": 376.911
+        },
+        {
+          "word": "thin",
+          "start": 376.924,
+          "end": 377.202
+        },
+        {
+          "word": "out",
+          "start": 377.216,
+          "end": 377.563
+        }
+      ]
     },
     {
       "cue": "what_returns",
-      "start": 382.0,
-      "end": 385.723,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Once that rush has passed, what's the first sound you can pick out again?"
+      "start": 382,
+      "end": 386.517,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "what_returns.mp3",
+      "words": [
+        {
+          "word": "Once",
+          "start": 382.0,
+          "end": 382.284
+        },
+        {
+          "word": "that",
+          "start": 382.297,
+          "end": 382.562
+        },
+        {
+          "word": "rush",
+          "start": 382.575,
+          "end": 382.867
+        },
+        {
+          "word": "has",
+          "start": 382.88,
+          "end": 383.092
+        },
+        {
+          "word": "passed",
+          "start": 383.105,
+          "end": 383.715
+        },
+        {
+          "word": "what's",
+          "start": 384.139,
+          "end": 384.417
+        },
+        {
+          "word": "the",
+          "start": 384.431,
+          "end": 384.523
+        },
+        {
+          "word": "first",
+          "start": 384.537,
+          "end": 384.881
+        },
+        {
+          "word": "sound",
+          "start": 384.894,
+          "end": 385.252
+        },
+        {
+          "word": "you",
+          "start": 385.266,
+          "end": 385.358
+        },
+        {
+          "word": "can",
+          "start": 385.372,
+          "end": 385.544
+        },
+        {
+          "word": "pick",
+          "start": 385.557,
+          "end": 385.796
+        },
+        {
+          "word": "out",
+          "start": 385.809,
+          "end": 385.955
+        },
+        {
+          "word": "again",
+          "start": 385.968,
+          "end": 386.405
+        }
+      ]
     },
     {
       "cue": "rings",
       "start": 440.45,
-      "end": 445.82,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Hear the bright harmonics come through again? There’s room now for one note to ring before the next begins."
+      "end": 446.962,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "rings.mp3",
+      "words": [
+        {
+          "word": "Hear",
+          "start": 440.45,
+          "end": 440.723
+        },
+        {
+          "word": "the",
+          "start": 440.737,
+          "end": 440.856
+        },
+        {
+          "word": "bright",
+          "start": 440.869,
+          "end": 441.201
+        },
+        {
+          "word": "harmonics",
+          "start": 441.214,
+          "end": 441.918
+        },
+        {
+          "word": "come",
+          "start": 441.931,
+          "end": 442.183
+        },
+        {
+          "word": "through",
+          "start": 442.196,
+          "end": 442.448
+        },
+        {
+          "word": "again",
+          "start": 442.462,
+          "end": 442.939
+        },
+        {
+          "word": "There’s",
+          "start": 443.351,
+          "end": 443.563
+        },
+        {
+          "word": "room",
+          "start": 443.576,
+          "end": 443.828
+        },
+        {
+          "word": "now",
+          "start": 443.841,
+          "end": 444.16
+        },
+        {
+          "word": "for",
+          "start": 444.173,
+          "end": 444.385
+        },
+        {
+          "word": "one",
+          "start": 444.399,
+          "end": 444.651
+        },
+        {
+          "word": "note",
+          "start": 444.664,
+          "end": 444.943
+        },
+        {
+          "word": "to",
+          "start": 444.956,
+          "end": 445.089
+        },
+        {
+          "word": "ring",
+          "start": 445.102,
+          "end": 445.46
+        },
+        {
+          "word": "before",
+          "start": 445.474,
+          "end": 445.845
+        },
+        {
+          "word": "the",
+          "start": 445.858,
+          "end": 445.938
+        },
+        {
+          "word": "next",
+          "start": 445.951,
+          "end": 446.27
+        },
+        {
+          "word": "begins",
+          "start": 446.283,
+          "end": 446.867
+        }
+      ]
     },
     {
       "cue": "yijing",
       "start": 448.7,
-      "end": 452.123,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "That change gives us a way into a Chinese idea about art."
-    },
-    {
-      "cue": "yijing",
-      "start": 452.123,
-      "end": 452.623,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "意境。"
+      "end": 452.617,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "yijing.mp3",
+      "words": [
+        {
+          "word": "That",
+          "start": 448.7,
+          "end": 448.856
+        },
+        {
+          "word": "change",
+          "start": 448.87,
+          "end": 449.373
+        },
+        {
+          "word": "gives",
+          "start": 449.386,
+          "end": 449.652
+        },
+        {
+          "word": "us",
+          "start": 449.665,
+          "end": 449.824
+        },
+        {
+          "word": "a",
+          "start": 449.837,
+          "end": 449.943
+        },
+        {
+          "word": "way",
+          "start": 449.956,
+          "end": 450.367
+        },
+        {
+          "word": "into",
+          "start": 450.38,
+          "end": 450.698
+        },
+        {
+          "word": "the",
+          "start": 450.712,
+          "end": 450.818
+        },
+        {
+          "word": "Chinese",
+          "start": 450.831,
+          "end": 451.308
+        },
+        {
+          "word": "idea",
+          "start": 451.321,
+          "end": 451.772
+        },
+        {
+          "word": "of",
+          "start": 451.785,
+          "end": 451.931
+        },
+        {
+          "word": "意境",
+          "start": 451.931,
+          "end": 452.514
+        }
+      ]
     },
     {
       "cue": "jingqing",
       "start": 456.75,
-      "end": 463.686,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "The spacing between the notes gives the water its shape. The danger the writer feels belongs to someone riding those waters."
+      "end": 464.689,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "jingqing.mp3",
+      "words": [
+        {
+          "word": "The",
+          "start": 456.75,
+          "end": 456.808
+        },
+        {
+          "word": "spacing",
+          "start": 456.822,
+          "end": 457.486
+        },
+        {
+          "word": "between",
+          "start": 457.499,
+          "end": 457.885
+        },
+        {
+          "word": "the",
+          "start": 457.898,
+          "end": 457.978
+        },
+        {
+          "word": "notes",
+          "start": 457.991,
+          "end": 458.443
+        },
+        {
+          "word": "gives",
+          "start": 458.456,
+          "end": 458.788
+        },
+        {
+          "word": "the",
+          "start": 458.801,
+          "end": 458.908
+        },
+        {
+          "word": "water",
+          "start": 458.921,
+          "end": 459.333
+        },
+        {
+          "word": "its",
+          "start": 459.346,
+          "end": 459.492
+        },
+        {
+          "word": "shape",
+          "start": 459.505,
+          "end": 460.05
+        },
+        {
+          "word": "The",
+          "start": 460.475,
+          "end": 460.581
+        },
+        {
+          "word": "danger",
+          "start": 460.595,
+          "end": 461.126
+        },
+        {
+          "word": "the",
+          "start": 461.139,
+          "end": 461.219
+        },
+        {
+          "word": "writer",
+          "start": 461.232,
+          "end": 461.684
+        },
+        {
+          "word": "feels",
+          "start": 461.697,
+          "end": 462.149
+        },
+        {
+          "word": "belongs",
+          "start": 462.162,
+          "end": 462.734
+        },
+        {
+          "word": "to",
+          "start": 462.747,
+          "end": 462.853
+        },
+        {
+          "word": "someone",
+          "start": 462.867,
+          "end": 463.318
+        },
+        {
+          "word": "riding",
+          "start": 463.331,
+          "end": 463.73
+        },
+        {
+          "word": "those",
+          "start": 463.743,
+          "end": 463.969
+        },
+        {
+          "word": "waters",
+          "start": 463.982,
+          "end": 464.594
+        }
+      ]
     },
     {
       "cue": "where",
       "start": 466.85,
-      "end": 475.703,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "You might feel the swell, or the relief as it passes. The old image leaves a question. Listening to the same stretch of water, where do you find yourself?"
+      "end": 477.147,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "where.mp3",
+      "words": [
+        {
+          "word": "You",
+          "start": 466.85,
+          "end": 466.959
+        },
+        {
+          "word": "might",
+          "start": 466.972,
+          "end": 467.238
+        },
+        {
+          "word": "feel",
+          "start": 467.251,
+          "end": 467.583
+        },
+        {
+          "word": "the",
+          "start": 467.596,
+          "end": 467.689
+        },
+        {
+          "word": "swell",
+          "start": 467.703,
+          "end": 468.327
+        },
+        {
+          "word": "or",
+          "start": 468.513,
+          "end": 468.725
+        },
+        {
+          "word": "the",
+          "start": 468.739,
+          "end": 468.832
+        },
+        {
+          "word": "relief",
+          "start": 468.845,
+          "end": 469.35
+        },
+        {
+          "word": "as",
+          "start": 469.363,
+          "end": 469.536
+        },
+        {
+          "word": "it",
+          "start": 469.549,
+          "end": 469.655
+        },
+        {
+          "word": "passes",
+          "start": 469.669,
+          "end": 470.306
+        },
+        {
+          "word": "The",
+          "start": 470.718,
+          "end": 470.771
+        },
+        {
+          "word": "old",
+          "start": 470.784,
+          "end": 471.103
+        },
+        {
+          "word": "image",
+          "start": 471.116,
+          "end": 471.595
+        },
+        {
+          "word": "leaves",
+          "start": 471.608,
+          "end": 471.953
+        },
+        {
+          "word": "a",
+          "start": 471.966,
+          "end": 472.033
+        },
+        {
+          "word": "question",
+          "start": 472.046,
+          "end": 472.697
+        },
+        {
+          "word": "Listening",
+          "start": 473.122,
+          "end": 473.587
+        },
+        {
+          "word": "to",
+          "start": 473.6,
+          "end": 473.733
+        },
+        {
+          "word": "the",
+          "start": 473.746,
+          "end": 473.853
+        },
+        {
+          "word": "same",
+          "start": 473.866,
+          "end": 474.211
+        },
+        {
+          "word": "stretch",
+          "start": 474.224,
+          "end": 474.649
+        },
+        {
+          "word": "of",
+          "start": 474.663,
+          "end": 474.769
+        },
+        {
+          "word": "water",
+          "start": 474.782,
+          "end": 475.314
+        },
+        {
+          "word": "where",
+          "start": 475.632,
+          "end": 475.925
+        },
+        {
+          "word": "do",
+          "start": 475.938,
+          "end": 476.004
+        },
+        {
+          "word": "you",
+          "start": 476.018,
+          "end": 476.137
+        },
+        {
+          "word": "find",
+          "start": 476.15,
+          "end": 476.456
+        },
+        {
+          "word": "yourself",
+          "start": 476.469,
+          "end": 477.12
+        }
+      ]
     },
     {
       "cue": "cut_test",
       "start": 480.6,
-      "end": 485.148,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Try an experiment with a second recording. Listen to this short phrase on its own."
+      "end": 486.231,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "cut_test.mp3",
+      "words": [
+        {
+          "word": "Try",
+          "start": 480.6,
+          "end": 480.971
+        },
+        {
+          "word": "an",
+          "start": 480.984,
+          "end": 481.09
+        },
+        {
+          "word": "experiment",
+          "start": 481.104,
+          "end": 481.873
+        },
+        {
+          "word": "with",
+          "start": 481.886,
+          "end": 482.098
+        },
+        {
+          "word": "a",
+          "start": 482.111,
+          "end": 482.164
+        },
+        {
+          "word": "second",
+          "start": 482.178,
+          "end": 482.642
+        },
+        {
+          "word": "recording",
+          "start": 482.655,
+          "end": 483.291
+        },
+        {
+          "word": "Listen",
+          "start": 483.715,
+          "end": 484.139
+        },
+        {
+          "word": "to",
+          "start": 484.153,
+          "end": 484.312
+        },
+        {
+          "word": "this",
+          "start": 484.325,
+          "end": 484.471
+        },
+        {
+          "word": "short",
+          "start": 484.484,
+          "end": 484.855
+        },
+        {
+          "word": "phrase",
+          "start": 484.869,
+          "end": 485.319
+        },
+        {
+          "word": "on",
+          "start": 485.333,
+          "end": 485.505
+        },
+        {
+          "word": "its",
+          "start": 485.518,
+          "end": 485.704
+        },
+        {
+          "word": "own",
+          "start": 485.717,
+          "end": 486.128
+        }
+      ]
     },
     {
       "cue": "one_word",
       "start": 488.4,
-      "end": 491.064,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Hold on to one word that describes how it feels to you."
+      "end": 491.883,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "one_word.mp3",
+      "words": [
+        {
+          "word": "Hold",
+          "start": 488.4,
+          "end": 488.691
+        },
+        {
+          "word": "on",
+          "start": 488.704,
+          "end": 488.943
+        },
+        {
+          "word": "to",
+          "start": 488.956,
+          "end": 489.101
+        },
+        {
+          "word": "one",
+          "start": 489.115,
+          "end": 489.392
+        },
+        {
+          "word": "word",
+          "start": 489.406,
+          "end": 489.829
+        },
+        {
+          "word": "that",
+          "start": 489.842,
+          "end": 490.001
+        },
+        {
+          "word": "describes",
+          "start": 490.014,
+          "end": 490.597
+        },
+        {
+          "word": "how",
+          "start": 490.61,
+          "end": 490.822
+        },
+        {
+          "word": "it",
+          "start": 490.835,
+          "end": 490.927
+        },
+        {
+          "word": "feels",
+          "start": 490.941,
+          "end": 491.338
+        },
+        {
+          "word": "to",
+          "start": 491.351,
+          "end": 491.47
+        },
+        {
+          "word": "you",
+          "start": 491.483,
+          "end": 491.774
+        }
+      ]
     },
     {
       "cue": "play_again",
       "start": 515.6,
-      "end": 520.369,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Now hear the same phrase again. This time the recording starts twelve seconds earlier."
+      "end": 521.199,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "play_again.mp3",
+      "words": [
+        {
+          "word": "Now",
+          "start": 515.6,
+          "end": 515.783
+        },
+        {
+          "word": "hear",
+          "start": 515.796,
+          "end": 516.088
+        },
+        {
+          "word": "the",
+          "start": 516.101,
+          "end": 516.194
+        },
+        {
+          "word": "same",
+          "start": 516.208,
+          "end": 516.539
+        },
+        {
+          "word": "phrase",
+          "start": 516.553,
+          "end": 516.937
+        },
+        {
+          "word": "again",
+          "start": 516.951,
+          "end": 517.415
+        },
+        {
+          "word": "This",
+          "start": 517.826,
+          "end": 518.025
+        },
+        {
+          "word": "time",
+          "start": 518.038,
+          "end": 518.489
+        },
+        {
+          "word": "the",
+          "start": 518.503,
+          "end": 518.622
+        },
+        {
+          "word": "recording",
+          "start": 518.635,
+          "end": 519.179
+        },
+        {
+          "word": "starts",
+          "start": 519.193,
+          "end": 519.644
+        },
+        {
+          "word": "twelve",
+          "start": 519.657,
+          "end": 520.002
+        },
+        {
+          "word": "seconds",
+          "start": 520.015,
+          "end": 520.479
+        },
+        {
+          "word": "earlier",
+          "start": 520.493,
+          "end": 521.103
+        }
+      ]
     },
     {
       "cue": "same_end",
       "start": 523.5,
-      "end": 525.405,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Listen all the way to the same last note."
+      "end": 525.964,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "same_end.mp3",
+      "words": [
+        {
+          "word": "Listen",
+          "start": 523.5,
+          "end": 523.846
+        },
+        {
+          "word": "all",
+          "start": 523.859,
+          "end": 524.083
+        },
+        {
+          "word": "the",
+          "start": 524.096,
+          "end": 524.189
+        },
+        {
+          "word": "way",
+          "start": 524.202,
+          "end": 524.439
+        },
+        {
+          "word": "to",
+          "start": 524.453,
+          "end": 524.598
+        },
+        {
+          "word": "the",
+          "start": 524.611,
+          "end": 524.703
+        },
+        {
+          "word": "same",
+          "start": 524.716,
+          "end": 525.099
+        },
+        {
+          "word": "last",
+          "start": 525.112,
+          "end": 525.468
+        },
+        {
+          "word": "note",
+          "start": 525.482,
+          "end": 525.891
+        }
+      ]
     },
     {
       "cue": "same_samples",
       "start": 562.45,
-      "end": 568.228,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "The last twenty seconds were exactly the same: the same performance, at the same speed and volume."
+      "end": 568.644,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "same_samples.mp3",
+      "words": [
+        {
+          "word": "The",
+          "start": 562.45,
+          "end": 562.532
+        },
+        {
+          "word": "last",
+          "start": 562.546,
+          "end": 562.891
+        },
+        {
+          "word": "twenty",
+          "start": 562.904,
+          "end": 563.156
+        },
+        {
+          "word": "seconds",
+          "start": 563.169,
+          "end": 563.66
+        },
+        {
+          "word": "were",
+          "start": 563.673,
+          "end": 563.833
+        },
+        {
+          "word": "exactly",
+          "start": 563.846,
+          "end": 564.416
+        },
+        {
+          "word": "the",
+          "start": 564.43,
+          "end": 564.523
+        },
+        {
+          "word": "same",
+          "start": 564.536,
+          "end": 565.093
+        },
+        {
+          "word": "the",
+          "start": 565.73,
+          "end": 565.863
+        },
+        {
+          "word": "same",
+          "start": 565.876,
+          "end": 566.181
+        },
+        {
+          "word": "performance",
+          "start": 566.194,
+          "end": 566.858
+        },
+        {
+          "word": "at",
+          "start": 566.884,
+          "end": 567.017
+        },
+        {
+          "word": "the",
+          "start": 567.03,
+          "end": 567.11
+        },
+        {
+          "word": "same",
+          "start": 567.123,
+          "end": 567.428
+        },
+        {
+          "word": "speed",
+          "start": 567.442,
+          "end": 567.853
+        },
+        {
+          "word": "and",
+          "start": 567.866,
+          "end": 567.959
+        },
+        {
+          "word": "volume",
+          "start": 567.972,
+          "end": 568.543
+        }
+      ]
     },
     {
       "cue": "quiet",
       "start": 570.4,
-      "end": 571.147,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Heard alone:"
-    },
-    {
-      "cue": "quiet",
-      "start": 571.147,
-      "end": 571.719,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "很静。"
-    },
-    {
-      "cue": "quiet",
-      "start": 571.719,
-      "end": 574.245,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Quiet. With the rush still in your ears:"
-    },
-    {
-      "cue": "quiet",
-      "start": 574.245,
-      "end": 575.055,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "静下来了。"
-    },
-    {
-      "cue": "quiet",
-      "start": 575.055,
-      "end": 575.935,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Growing quiet."
+      "end": 576.509,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "quiet.mp3",
+      "words": [
+        {
+          "word": "On",
+          "start": 570.4,
+          "end": 570.496
+        },
+        {
+          "word": "its",
+          "start": 570.509,
+          "end": 570.682
+        },
+        {
+          "word": "own",
+          "start": 570.695,
+          "end": 570.987
+        },
+        {
+          "word": "很",
+          "start": 571.0,
+          "end": 571.213
+        },
+        {
+          "word": "静",
+          "start": 571.213,
+          "end": 571.624
+        },
+        {
+          "word": "Quiet",
+          "start": 572.023,
+          "end": 572.488
+        },
+        {
+          "word": "After",
+          "start": 572.913,
+          "end": 573.191
+        },
+        {
+          "word": "the",
+          "start": 573.205,
+          "end": 573.298
+        },
+        {
+          "word": "rush",
+          "start": 573.298,
+          "end": 573.855
+        },
+        {
+          "word": "静",
+          "start": 574.187,
+          "end": 574.466
+        },
+        {
+          "word": "下来",
+          "start": 574.466,
+          "end": 574.812
+        },
+        {
+          "word": "了",
+          "start": 574.812,
+          "end": 575.051
+        },
+        {
+          "word": "Growing",
+          "start": 575.475,
+          "end": 575.847
+        },
+        {
+          "word": "quiet",
+          "start": 575.861,
+          "end": 576.418
+        }
+      ]
     },
     {
       "cue": "change",
       "start": 579.8,
-      "end": 586.043,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "“Growing” gives quiet a past. The dense strokes have already passed, but you still carry them into the next sound."
+      "end": 587.209,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "change.mp3",
+      "words": [
+        {
+          "word": "Growing",
+          "start": 579.845,
+          "end": 580.27
+        },
+        {
+          "word": "gives",
+          "start": 580.349,
+          "end": 580.641
+        },
+        {
+          "word": "quiet",
+          "start": 580.654,
+          "end": 581.079
+        },
+        {
+          "word": "a",
+          "start": 581.092,
+          "end": 581.159
+        },
+        {
+          "word": "past",
+          "start": 581.172,
+          "end": 581.769
+        },
+        {
+          "word": "The",
+          "start": 582.194,
+          "end": 582.3
+        },
+        {
+          "word": "dense",
+          "start": 582.313,
+          "end": 582.578
+        },
+        {
+          "word": "strokes",
+          "start": 582.592,
+          "end": 583.043
+        },
+        {
+          "word": "have",
+          "start": 583.056,
+          "end": 583.215
+        },
+        {
+          "word": "already",
+          "start": 583.229,
+          "end": 583.587
+        },
+        {
+          "word": "passed",
+          "start": 583.6,
+          "end": 584.224
+        },
+        {
+          "word": "but",
+          "start": 584.635,
+          "end": 584.861
+        },
+        {
+          "word": "you",
+          "start": 584.874,
+          "end": 584.967
+        },
+        {
+          "word": "still",
+          "start": 584.98,
+          "end": 585.312
+        },
+        {
+          "word": "carry",
+          "start": 585.325,
+          "end": 585.683
+        },
+        {
+          "word": "them",
+          "start": 585.697,
+          "end": 585.922
+        },
+        {
+          "word": "into",
+          "start": 585.935,
+          "end": 586.214
+        },
+        {
+          "word": "the",
+          "start": 586.227,
+          "end": 586.32
+        },
+        {
+          "word": "next",
+          "start": 586.333,
+          "end": 586.625
+        },
+        {
+          "word": "sound",
+          "start": 586.639,
+          "end": 587.116
+        }
+      ]
     },
     {
       "cue": "back_to_guan",
-      "start": 590.0,
-      "end": 590.881,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Return to"
-    },
-    {
-      "cue": "back_to_guan",
-      "start": 590.881,
-      "end": 591.757,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "管平湖"
-    },
-    {
-      "cue": "back_to_guan",
-      "start": 591.757,
-      "end": 597.055,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "and his performance. Late in the piece, a familiar sound gives that memory something to catch on."
+      "start": 590,
+      "end": 596.957,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "back_to_guan.mp3",
+      "words": [
+        {
+          "word": "Now",
+          "start": 590.0,
+          "end": 590.191
+        },
+        {
+          "word": "listen",
+          "start": 590.204,
+          "end": 590.509
+        },
+        {
+          "word": "again",
+          "start": 590.523,
+          "end": 590.894
+        },
+        {
+          "word": "to",
+          "start": 590.907,
+          "end": 591.053
+        },
+        {
+          "word": "管平湖",
+          "start": 591.053,
+          "end": 591.956
+        },
+        {
+          "word": "Late",
+          "start": 592.34,
+          "end": 592.659
+        },
+        {
+          "word": "in",
+          "start": 592.672,
+          "end": 592.791
+        },
+        {
+          "word": "his",
+          "start": 592.805,
+          "end": 592.977
+        },
+        {
+          "word": "performance",
+          "start": 592.99,
+          "end": 593.84
+        },
+        {
+          "word": "a",
+          "start": 594.198,
+          "end": 594.317
+        },
+        {
+          "word": "familiar",
+          "start": 594.331,
+          "end": 594.848
+        },
+        {
+          "word": "sound",
+          "start": 594.861,
+          "end": 595.312
+        },
+        {
+          "word": "brings",
+          "start": 595.326,
+          "end": 595.724
+        },
+        {
+          "word": "that",
+          "start": 595.737,
+          "end": 595.936
+        },
+        {
+          "word": "memory",
+          "start": 595.949,
+          "end": 596.347
+        },
+        {
+          "word": "back",
+          "start": 596.36,
+          "end": 596.851
+        }
+      ]
     },
     {
       "cue": "short_return",
       "start": 600.55,
-      "end": 602.973,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Near the end of the eighth section the sweeps return."
-    },
-    {
-      "cue": "short_return",
-      "start": 602.973,
-      "end": 604.137,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "滚、拂。"
-    },
-    {
-      "cue": "short_return",
-      "start": 604.137,
-      "end": 606.139,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Listen for how long they last this time."
+      "end": 607.745,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "short_return.mp3",
+      "words": [
+        {
+          "word": "Near",
+          "start": 600.55,
+          "end": 600.829
+        },
+        {
+          "word": "the",
+          "start": 600.842,
+          "end": 600.908
+        },
+        {
+          "word": "end",
+          "start": 600.922,
+          "end": 601.254
+        },
+        {
+          "word": "of",
+          "start": 601.267,
+          "end": 601.36
+        },
+        {
+          "word": "the",
+          "start": 601.373,
+          "end": 601.453
+        },
+        {
+          "word": "eighth",
+          "start": 601.466,
+          "end": 601.771
+        },
+        {
+          "word": "section",
+          "start": 601.784,
+          "end": 602.369
+        },
+        {
+          "word": "the",
+          "start": 602.515,
+          "end": 602.634
+        },
+        {
+          "word": "sweeping",
+          "start": 602.647,
+          "end": 603.112
+        },
+        {
+          "word": "strokes",
+          "start": 603.125,
+          "end": 603.59
+        },
+        {
+          "word": "return",
+          "start": 603.603,
+          "end": 604.094
+        },
+        {
+          "word": "滚拂",
+          "start": 604.107,
+          "end": 604.771
+        },
+        {
+          "word": "Listen",
+          "start": 605.196,
+          "end": 605.594
+        },
+        {
+          "word": "for",
+          "start": 605.607,
+          "end": 605.82
+        },
+        {
+          "word": "how",
+          "start": 605.833,
+          "end": 606.059
+        },
+        {
+          "word": "long",
+          "start": 606.072,
+          "end": 606.417
+        },
+        {
+          "word": "they",
+          "start": 606.43,
+          "end": 606.563
+        },
+        {
+          "word": "last",
+          "start": 606.576,
+          "end": 606.975
+        },
+        {
+          "word": "this",
+          "start": 606.988,
+          "end": 607.174
+        },
+        {
+          "word": "time",
+          "start": 607.187,
+          "end": 607.638
+        }
+      ]
     },
     {
       "cue": "short_burst",
       "start": 646.55,
-      "end": 651.462,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Just a brief burst. Earlier, the long sweeps drove the music to its crest."
+      "end": 652.453,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "short_burst.mp3",
+      "words": [
+        {
+          "word": "Just",
+          "start": 646.55,
+          "end": 646.767
+        },
+        {
+          "word": "a",
+          "start": 646.781,
+          "end": 646.86
+        },
+        {
+          "word": "brief",
+          "start": 646.874,
+          "end": 647.245
+        },
+        {
+          "word": "burst",
+          "start": 647.258,
+          "end": 647.828
+        },
+        {
+          "word": "Earlier",
+          "start": 648.253,
+          "end": 648.849
+        },
+        {
+          "word": "the",
+          "start": 649.419,
+          "end": 649.552
+        },
+        {
+          "word": "long",
+          "start": 649.565,
+          "end": 649.923
+        },
+        {
+          "word": "sweeps",
+          "start": 649.937,
+          "end": 650.467
+        },
+        {
+          "word": "drove",
+          "start": 650.48,
+          "end": 650.891
+        },
+        {
+          "word": "the",
+          "start": 650.905,
+          "end": 650.984
+        },
+        {
+          "word": "music",
+          "start": 650.997,
+          "end": 651.462
+        },
+        {
+          "word": "to",
+          "start": 651.475,
+          "end": 651.621
+        },
+        {
+          "word": "its",
+          "start": 651.634,
+          "end": 651.793
+        },
+        {
+          "word": "crest",
+          "start": 651.806,
+          "end": 652.35
+        }
+      ]
     },
     {
       "cue": "afterwash",
       "start": 654.6,
-      "end": 659.163,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Just a handful of strokes brings that whole current back to mind. These are"
-    },
-    {
-      "cue": "afterwash",
-      "start": 659.163,
-      "end": 659.694,
-      "language": "zh-CN",
-      "voice": "zh-CN-YunyangNeural",
-      "text": "余波，"
-    },
-    {
-      "cue": "afterwash",
-      "start": 659.694,
-      "end": 661.219,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "the ripples left in its wake."
+      "end": 662.28,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "afterwash.mp3",
+      "words": [
+        {
+          "word": "Just",
+          "start": 654.6,
+          "end": 654.783
+        },
+        {
+          "word": "a",
+          "start": 654.797,
+          "end": 654.85
+        },
+        {
+          "word": "handful",
+          "start": 654.863,
+          "end": 655.381
+        },
+        {
+          "word": "of",
+          "start": 655.394,
+          "end": 655.474
+        },
+        {
+          "word": "strokes",
+          "start": 655.487,
+          "end": 656.031
+        },
+        {
+          "word": "brings",
+          "start": 656.045,
+          "end": 656.456
+        },
+        {
+          "word": "that",
+          "start": 656.47,
+          "end": 656.616
+        },
+        {
+          "word": "whole",
+          "start": 656.629,
+          "end": 656.894
+        },
+        {
+          "word": "current",
+          "start": 656.908,
+          "end": 657.24
+        },
+        {
+          "word": "back",
+          "start": 657.253,
+          "end": 657.465
+        },
+        {
+          "word": "to",
+          "start": 657.479,
+          "end": 657.585
+        },
+        {
+          "word": "mind",
+          "start": 657.598,
+          "end": 658.116
+        },
+        {
+          "word": "Think",
+          "start": 658.541,
+          "end": 658.806
+        },
+        {
+          "word": "of",
+          "start": 658.82,
+          "end": 658.926
+        },
+        {
+          "word": "them",
+          "start": 658.939,
+          "end": 659.178
+        },
+        {
+          "word": "as",
+          "start": 659.205,
+          "end": 659.444
+        },
+        {
+          "word": "余波",
+          "start": 659.444,
+          "end": 660.134
+        },
+        {
+          "word": "the",
+          "start": 660.373,
+          "end": 660.519
+        },
+        {
+          "word": "ripples",
+          "start": 660.533,
+          "end": 661.011
+        },
+        {
+          "word": "left",
+          "start": 661.024,
+          "end": 661.382
+        },
+        {
+          "word": "in",
+          "start": 661.396,
+          "end": 661.515
+        },
+        {
+          "word": "its",
+          "start": 661.528,
+          "end": 661.714
+        },
+        {
+          "word": "wake",
+          "start": 661.728,
+          "end": 662.219
+        }
+      ]
     },
     {
       "cue": "back_record",
       "start": 665.05,
-      "end": 667.19,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Back to the Golden Record. Listen."
+      "end": 667.602,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "back_record.mp3",
+      "words": [
+        {
+          "word": "Back",
+          "start": 665.05,
+          "end": 665.288
+        },
+        {
+          "word": "to",
+          "start": 665.301,
+          "end": 665.446
+        },
+        {
+          "word": "the",
+          "start": 665.46,
+          "end": 665.578
+        },
+        {
+          "word": "Golden",
+          "start": 665.592,
+          "end": 666.014
+        },
+        {
+          "word": "Record",
+          "start": 666.028,
+          "end": 666.596
+        },
+        {
+          "word": "Listen",
+          "start": 666.992,
+          "end": 667.494
+        }
+      ]
     },
     {
       "cue": "surf_kept",
       "start": 677.35,
-      "end": 680.191,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "One track keeps the sound of surf breaking on the shore."
+      "end": 680.839,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "surf_kept.mp3",
+      "words": [
+        {
+          "word": "One",
+          "start": 677.35,
+          "end": 677.61
+        },
+        {
+          "word": "track",
+          "start": 677.623,
+          "end": 678.1
+        },
+        {
+          "word": "keeps",
+          "start": 678.127,
+          "end": 678.458
+        },
+        {
+          "word": "the",
+          "start": 678.471,
+          "end": 678.564
+        },
+        {
+          "word": "sound",
+          "start": 678.577,
+          "end": 678.935
+        },
+        {
+          "word": "of",
+          "start": 678.949,
+          "end": 679.028
+        },
+        {
+          "word": "surf",
+          "start": 679.041,
+          "end": 679.492
+        },
+        {
+          "word": "breaking",
+          "start": 679.505,
+          "end": 679.956
+        },
+        {
+          "word": "on",
+          "start": 679.969,
+          "end": 680.115
+        },
+        {
+          "word": "the",
+          "start": 680.128,
+          "end": 680.195
+        },
+        {
+          "word": "shore",
+          "start": 680.208,
+          "end": 680.738
+        }
+      ]
     },
     {
       "cue": "qin_kept",
       "start": 684.25,
-      "end": 689.88,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "The other keeps the way one player made seven strings rise and fall, so someone else could hear water."
+      "end": 689.8,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "qin_kept.mp3",
+      "words": [
+        {
+          "word": "The",
+          "start": 684.25,
+          "end": 684.33
+        },
+        {
+          "word": "other",
+          "start": 684.343,
+          "end": 684.635
+        },
+        {
+          "word": "keeps",
+          "start": 684.648,
+          "end": 684.954
+        },
+        {
+          "word": "the",
+          "start": 684.967,
+          "end": 685.06
+        },
+        {
+          "word": "way",
+          "start": 685.073,
+          "end": 685.352
+        },
+        {
+          "word": "one",
+          "start": 685.365,
+          "end": 685.631
+        },
+        {
+          "word": "player",
+          "start": 685.644,
+          "end": 686.056
+        },
+        {
+          "word": "made",
+          "start": 686.069,
+          "end": 686.281
+        },
+        {
+          "word": "seven",
+          "start": 686.295,
+          "end": 686.64
+        },
+        {
+          "word": "strings",
+          "start": 686.653,
+          "end": 687.078
+        },
+        {
+          "word": "rise",
+          "start": 687.091,
+          "end": 687.503
+        },
+        {
+          "word": "and",
+          "start": 687.516,
+          "end": 687.622
+        },
+        {
+          "word": "fall",
+          "start": 687.636,
+          "end": 688.021
+        },
+        {
+          "word": "so",
+          "start": 688.047,
+          "end": 688.233
+        },
+        {
+          "word": "someone",
+          "start": 688.246,
+          "end": 688.552
+        },
+        {
+          "word": "else",
+          "start": 688.565,
+          "end": 688.817
+        },
+        {
+          "word": "could",
+          "start": 688.831,
+          "end": 688.977
+        },
+        {
+          "word": "hear",
+          "start": 688.99,
+          "end": 689.216
+        },
+        {
+          "word": "water",
+          "start": 689.229,
+          "end": 689.707
+        }
+      ]
     },
     {
       "cue": "last_question",
       "start": 693.05,
-      "end": 702.18,
-      "language": "en-US",
-      "voice": "en-US-AndrewNeural",
-      "text": "Both sounds went into space. For someone who's never seen this instrument, which note in seven minutes and thirty-seven seconds might first bring water to mind?"
+      "end": 702.743,
+      "voice": "en-US-BrianMultilingualNeural",
+      "single_take": "last_question.mp3",
+      "words": [
+        {
+          "word": "Both",
+          "start": 693.05,
+          "end": 693.281
+        },
+        {
+          "word": "sounds",
+          "start": 693.294,
+          "end": 693.759
+        },
+        {
+          "word": "went",
+          "start": 693.772,
+          "end": 694.051
+        },
+        {
+          "word": "into",
+          "start": 694.064,
+          "end": 694.316
+        },
+        {
+          "word": "space",
+          "start": 694.329,
+          "end": 694.98
+        },
+        {
+          "word": "For",
+          "start": 695.404,
+          "end": 695.537
+        },
+        {
+          "word": "someone",
+          "start": 695.55,
+          "end": 695.882
+        },
+        {
+          "word": "who's",
+          "start": 695.895,
+          "end": 696.147
+        },
+        {
+          "word": "never",
+          "start": 696.161,
+          "end": 696.453
+        },
+        {
+          "word": "seen",
+          "start": 696.466,
+          "end": 696.784
+        },
+        {
+          "word": "this",
+          "start": 696.798,
+          "end": 696.984
+        },
+        {
+          "word": "instrument",
+          "start": 696.997,
+          "end": 697.66
+        },
+        {
+          "word": "which",
+          "start": 697.939,
+          "end": 698.231
+        },
+        {
+          "word": "note",
+          "start": 698.244,
+          "end": 698.536
+        },
+        {
+          "word": "in",
+          "start": 698.55,
+          "end": 698.709
+        },
+        {
+          "word": "seven",
+          "start": 698.722,
+          "end": 699.08
+        },
+        {
+          "word": "minutes",
+          "start": 699.094,
+          "end": 699.492
+        },
+        {
+          "word": "and",
+          "start": 699.505,
+          "end": 699.651
+        },
+        {
+          "word": "thirty-seven",
+          "start": 699.664,
+          "end": 700.222
+        },
+        {
+          "word": "seconds",
+          "start": 700.235,
+          "end": 700.753
+        },
+        {
+          "word": "might",
+          "start": 700.766,
+          "end": 701.031
+        },
+        {
+          "word": "first",
+          "start": 701.045,
+          "end": 701.403
+        },
+        {
+          "word": "bring",
+          "start": 701.416,
+          "end": 701.655
+        },
+        {
+          "word": "water",
+          "start": 701.668,
+          "end": 702.0
+        },
+        {
+          "word": "to",
+          "start": 702.013,
+          "end": 702.119
+        },
+        {
+          "word": "mind",
+          "start": 702.133,
+          "end": 702.65
+        }
+      ]
     }
   ]
 }

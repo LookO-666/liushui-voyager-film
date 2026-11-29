@@ -6,13 +6,14 @@
     1080
   ],
   "audioHz": 48000,
-  "voiceTakes": 63,
+  "voiceTakes": 59,
+  "narrator": "en-US-BrianMultilingualNeural",
   "classroomMaster": {
     "file": "Two_Waters_Full_1080p60.mp4",
-    "bytes": 182834752,
-    "sha256": "d7f41b3e7e892a42531cfd21b36b01b7cd51405ca3cd3aef9d691b7ff7e77036"
+    "bytes": 183524239,
+    "sha256": "7cb3932a775743a9c0617f4fe401ae3c985e06043c4dbf021811250581804b48"
   },
-  "approvedOpeningReview": {
+  "approvedStandaloneOpening": {
     "seconds": 215,
     "path": "../../two-waters-01-02/en/review.mp4",
     "sha256": "a3a8a24023f9c45d7ca656eb5dab2e26150eb2984e495e1a69e68a70915952d1"
@@ -21,32 +22,38 @@
     {
       "name": "review.mp4",
       "seconds": 720,
-      "bytes": 10397686,
-      "sha256": "71a451e4c433da8cdb19fc02fcdb42442f48a3649fd558962327a395e5cfc028"
+      "bytes": 11138396,
+      "sha256": "1c38f56fa52373ad8da5851c6979490bf1329d21945c65f817ded9fb6ef39445"
+    },
+    {
+      "name": "01-02-listening.mp4",
+      "seconds": 215,
+      "bytes": 9702986,
+      "sha256": "61b8c312bc5da038b5883da1ebce633415dc57733b1f0e0d0369a120c2710c84"
     },
     {
       "name": "03-score.mp4",
       "seconds": 140,
-      "bytes": 9618121,
-      "sha256": "1ab56f517d61eae9ce75b6186ab8e3223c0ac10fc2880758d87e4a3e4df982cd"
+      "bytes": 9779677,
+      "sha256": "0e757e3fba96a18153dc28064fd7991acec65cf5dacec3798d512e9a43c53998"
     },
     {
       "name": "04-boat.mp4",
       "seconds": 125,
-      "bytes": 9891377,
-      "sha256": "577b7443996eb22e14bb2123ed5d9acc7c271da1d2343a08ae1b9ed04292d840"
+      "bytes": 9968034,
+      "sha256": "50f6863c4949954e45b6c7c59add8b1724c410cbcca74c433956b14e4b6b3f73"
     },
     {
       "name": "05-edit.mp4",
       "seconds": 120,
-      "bytes": 10317106,
-      "sha256": "180437813aedeb9ac98b5ae5a5400bcd985c46bef02f06b9d463c1d37e8e621d"
+      "bytes": 10334815,
+      "sha256": "9d0f6b7587817cdf9eb1af8d657dfa2de9b14a23d9c82bdf39e68ea083d2e3d6"
     },
     {
       "name": "06-return.mp4",
       "seconds": 120,
-      "bytes": 10152855,
-      "sha256": "f1c06be7e71913e64ea7ad906ab40d52521b927f4c6f0ab632e671f02b635f0d"
+      "bytes": 10206901,
+      "sha256": "73161f8e148c39f3a8a89efaa988aac19d9958029a285d8c52e1e955ec45545c"
     }
   ]
 }

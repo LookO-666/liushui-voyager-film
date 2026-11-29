@@ -1,9 +1,4 @@
-"""Synthesize and align the bilingual narrator, or rebuild it from cached voice takes.
-
-Use edge-tts 7.3+, numpy, scipy, and FFmpeg. All public cue times refer to the
-full 12-minute film. The dialogue WAV starts at film time 3:35.
-"""
-from __future__ import annotations
+"""Render each entire mixed-language utterance in a single pass using one neural actor."""
 import argparse
 import asyncio
 import difflib
@@ -11,169 +6,128 @@ import hashlib
 import html
 import importlib.util
 import json
+from pathlib import Path
+import re
 import shutil
 import sys
-import tempfile
 import unicodedata
-from pathlib import Path
-import numpy as np
-from scipy.io import wavfile
 
-HERE = Path(__file__).resolve().parent
-START, END, RATE = 215, 720, 48000
-LISTEN = [(265,271),(309,325),(390,440),(495,515),(530,562),(611,646),(670,677),(705,720)]
+HERE=Path(__file__).resolve().parent
+RATE=48000
+WINDOWS=((265,271),(309,325),(390,440),(495,515),(530,562),(611,646),(670,677),(705,720))
 
-def groups(cue, voices):
-    runs=[]
-    for group,part in enumerate(cue['parts']):
-        for chunk in part['read']:
-            lang=chunk['lang']
-            if not runs or runs[-1]['lang']!=lang:
-                runs.append(dict(lang=lang,voice=voices[lang],chunks=[]))
-            runs[-1]['chunks'].append((group,chunk.get('spoken',chunk['text'])))
-    for i,run in enumerate(runs):
-        separator=' ' if run['lang']=='en-US' else ''
-        run['input']=separator.join(t for _,t in run['chunks'])
-        run['key']=cue['id']+'-'+str(i+1)+'-'+run['lang']
-        run['rate']='-1%' if run['lang']=='zh-CN' else '+0%'
-    return runs
+def text_for(cue):
+    return ' '.join(p['spoken'] for p in cue['parts'])
 
-def identity(run):
-    return hashlib.sha256((run['input']+'|'+run['voice']+'|'+run['rate']).encode()).hexdigest()
+def fingerprint(text,voice):
+    return hashlib.sha256((voice+'\0'+text).encode('utf8')).hexdigest()
 
-def ready(out,run):
-    base=out/run['key']
-    marks=base.with_suffix('.json')
-    return ((base.with_suffix('.mp3').is_file() or base.with_suffix('.flac').is_file()) and marks.is_file()
-            and json.loads(marks.read_text(encoding='utf8')).get('fingerprint')==identity(run))
-
-async def synthesize(plan,out):
-    import edge_tts
-    out.mkdir(parents=True,exist_ok=True)
-    throttle=asyncio.Semaphore(3)
-    async def one(run):
-        if ready(out,run):
-            return
-        path=out/run['key']
-        async with throttle:
-            for k in range(7):
-                try:
-                    talk=edge_tts.Communicate(run['input'],run['voice'],rate=run['rate'],
-                        pitch='+0Hz',boundary='WordBoundary',connect_timeout=15,receive_timeout=40)
-                    data=bytearray(); marks=[]
-                    async for m in talk.stream():
-                        if m['type']=='audio':data.extend(m['data'])
-                        elif m['type']=='WordBoundary':marks.append(dict(word=html.unescape(m['text']),t=m['offset']/1e7,d=m['duration']/1e7))
-                    if len(data)<450 or not marks:raise ValueError('No voice or word timing supplied')
-                    tmp=path.with_suffix('.partial');tmp.write_bytes(data);tmp.replace(path.with_suffix('.mp3'))
-                    path.with_suffix('.json').write_text(json.dumps(dict(fingerprint=identity(run),voice=run['voice'],input=run['input'],words=marks),ensure_ascii=False),encoding='utf8')
-                    print('Voice',run['key'],len(data),flush=True)
-                    return
-                except Exception as exc:
-                    if k==6:raise
-                    print('retry',run['key'],type(exc).__name__,str(exc)[:100],flush=True)
-                    await asyncio.sleep(1+k)
-    results=await asyncio.gather(*(one(run) for cue in plan['speech'] for run in groups(cue,plan['voices'])),return_exceptions=True)
-    for result in results:
-        if isinstance(result,Exception):
-            raise result
-
-def normalize(s):
+def normalized(s):
     return ''.join(c for c in unicodedata.normalize('NFKC',s.casefold()) if c.isalnum())
 
-def timing_inside_run(run, words):
-    # Match boundaries in the actual engine output; dates can be spoken as words.
-    heard=''.join(normalize(m['word']) for m in words)
-    spans=[]
-    for m in words:
-        spans.extend([m['t']]*len(normalize(m['word'])))
-    texts=[(g,normalize(text)) for g,text in run['chunks']]
-    intended=''.join(text for _,text in texts)
-    matches=difflib.SequenceMatcher(None,intended,heard,autojunk=False).get_matching_blocks()
-    ans=[];pos=0
-    for j,(g,text) in enumerate(texts):
-        if j==0: ans.append((g,0.0))
-        else:
-            block=next((b for b in matches if b.a+b.size>pos),None)
-            if block is None or not spans:raise ValueError('Cannot time a clause in '+run['key'])
-            idx=block.b+max(0,pos-block.a)
-            ans.append((g,spans[min(idx,len(spans)-1)]))
-        pos+=len(text)
-    return ans
+def complete(cue,voice,cache):
+    p=cache/cue['id']
+    if not (p.with_suffix('.json').is_file() and p.with_suffix('.mp3').is_file()):
+        return False
+    m=json.loads(p.with_suffix('.json').read_text('utf8'))
+    return m['fingerprint']==fingerprint(text_for(cue),voice)
 
-def mkparent(path):path.parent.mkdir(parents=True,exist_ok=True);return path
+async def synthesize(plan,cache,limit,selection):
+    import aiohttp
+    import edge_tts
+    sem=asyncio.Semaphore(limit)
+    voice=plan['voice'];cache.mkdir(parents=True,exist_ok=True)
+    async def record(cue):
+        if complete(cue,voice,cache):return
+        text=text_for(cue);mp3=cache/(cue['id']+'.mp3')
+        for n in range(4):
+            try:
+                async with sem:
+                    stream=edge_tts.Communicate(text,voice,rate='+0%',pitch='+0Hz',boundary='WordBoundary',
+                        connect_timeout=10,receive_timeout=22,connector=aiohttp.TCPConnector(resolver=aiohttp.ThreadedResolver()))
+                    audio=bytearray();words=[]
+                    async for piece in stream.stream():
+                        if piece['type']=='audio':audio.extend(piece['data'])
+                        if piece['type']=='WordBoundary':
+                            words.append(dict(word=html.unescape(piece['text']),t=piece['offset']/1e7,d=piece['duration']/1e7))
+                if len(audio)<1500 or not words:raise ValueError('Empty utterance')
+                expected=''.join(re.findall(r'[\u3400-\u9fff]',text))
+                spoken=''.join(re.findall(r'[\u3400-\u9fff]',''.join(w['word'] for w in words)))
+                if expected!=spoken:raise ValueError(f'Chinese word timing mismatch {expected!r} {spoken!r}')
+                mp3.with_suffix('.tmp').write_bytes(audio);mp3.with_suffix('.tmp').replace(mp3)
+                mp3.with_suffix('.json').write_text(json.dumps(dict(voice=voice,input=text,
+                    fingerprint=fingerprint(text,voice),words=words),ensure_ascii=False),encoding='utf8')
+                print('take',cue['id'],len(audio),flush=True);return
+            except Exception as exc:
+                print('retry',cue['id'],n,type(exc).__name__,str(exc)[:120],flush=True)
+                if n==3:raise
+                await asyncio.sleep(1+n)
+    out=await asyncio.gather(*(record(c) for c in plan['speech'] if not selection or c['id'] in selection),return_exceptions=True)
+    errors=[str(e) for e in out if isinstance(e,BaseException)]
+    if errors:raise RuntimeError(errors)
 
-def mix(plan,cache,lib,ff,out_file,cues_file):
-    master=np.zeros((RATE*(END-START),2),dtype=np.float32)
-    captions=[]; speech=[]; language_cues=[]
-    with tempfile.TemporaryDirectory(prefix='flowing-narration-') as tmp:
-        for cue in plan['speech']:
-            segments=[]; total=0; boundaries={}; langs=[]
-            for run in groups(cue,plan['voices']):
-                if not ready(cache,run):raise ValueError('Missing voice take '+run['key'])
-                path=cache/run['key']
-                meta=json.loads(path.with_suffix('.json').read_text(encoding='utf8'))
-                source=path.with_suffix('.mp3') if path.with_suffix('.mp3').is_file() else path.with_suffix('.flac')
-                raw=lib.get_pcm(ff,source)
-                levels=lib.envelope(raw,240)
-                audible=np.flatnonzero(levels>max(.0006,float(levels.max())*.009))
-                base=max(0,int(audible[0])*240-round(.045*RATE))/RATE
-                seg=lib.trim_stem(raw)
-                # Match adjacent voices in active RMS at the small handoffs, including
-                # short Chinese names, before the cue-level loudness normalization.
-                loud=lib.envelope(seg,480)
-                voiced=loud[loud>max(loud.max()*.08,.0002)]
-                gain=min(.78/max(float(np.max(np.abs(seg))),.001),.11/float(np.sqrt(np.mean(voiced**2))))
-                seg*=gain
-                for group,when in timing_inside_run(run,meta['words']):
-                    boundaries.setdefault(group,total/RATE+max(0.,when-base))
-                langs.append((run,total/RATE,(total+len(seg))/RATE))
-                segments.append(seg);total+=len(seg)
-            joined=np.concatenate(segments)
-            p=Path(tmp)/'cue.wav'
-            wavfile.write(p,RATE,np.round(joined*32767).astype('<i2'))
-            fitted,ratio=lib.prepare_voice(ff,p,cue['end']-cue['start'])
-            if ratio>1.13:
-                raise ValueError(f"{cue['id']} too fast for its slot ({ratio:.3f}x)")
-            # Raw joins already have the standard retained 45 ms lead and 85 ms tail.
-            actual_scale=len(fitted)/len(joined)
-            end=cue['start']+len(fitted)/RATE
-            def film(t):return round(min(end,cue['start']+actual_scale*t),3)
-            lib.write_clip(master,cue['start']-START,fitted,.005,.018)
-            cut=[cue['start']]+[film(boundaries[i]) for i in range(1,len(cue['parts']))]+[round(end,3)]
-            for i,part in enumerate(cue['parts']):
-                captions.append(dict(start=cut[i],end=cut[i+1],en=part['en'],zh=part['zh']))
-            speech.append(dict(id=cue['id'],start=cue['start'],end=round(end,3),en=cue['en'],zh=cue['zh'],duration_fit_ratio=round(float(ratio),4)))
-            language_cues.extend(dict(cue=cue['id'],start=film(a),end=film(b),language=run['lang'],voice=run['voice'],text=run['input']) for run,a,b in langs)
-            print(cue['id'],round(end-cue['start'],3),round(float(ratio),3),flush=True)
-    for a,b in LISTEN:
-        assert not np.any(master[(a-START)*RATE:(b-START)*RATE])
-        assert not any(c['start']<b and c['end']>a for c in captions)
-    assert all(215<=r['start']<r['end']<=720 for r in captions)
-    assert all(a['end']<=b['start'] for a,b in zip(captions,captions[1:]))
-    wavfile.write(mkparent(out_file),RATE,np.round(master*32767).astype('<i2'))
-    result=dict(voices=plan['voices'],time_origin='absolute film seconds',speech=speech,captions=captions,language_runs=language_cues)
-    mkparent(cues_file).write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
+def make_mix(plan,cache,base,ff,output,cues_path):
+    import numpy as np
+    from scipy.io import wavfile
+    spec=importlib.util.spec_from_file_location('audio_build',base/'audio_build.py')
+    lib=importlib.util.module_from_spec(spec);spec.loader.exec_module(lib)
+    capt=[];spoken=[]; utterances=[]
+    track=np.zeros((505*RATE,2),np.float32)
+    for cue in plan['speech']:
+        if not complete(cue,plan['voice'],cache):raise RuntimeError('No matching take for '+cue['id'])
+        f=cache/(cue['id']+'.mp3')
+        marks=json.loads(f.with_suffix('.json').read_text('utf8'))['words']
+        raw=lib.get_pcm(ff,f)
+        env=lib.envelope(raw,240)
+        ids=np.flatnonzero(env>max(.0006,float(env.max())*.009))
+        lead=max(0,ids[0]*240-round(.045*RATE))/RATE
+        original=lib.trim_stem(raw)
+        prepared,speed=lib.prepare_voice(ff,f,cue['end']-cue['start'])
+        if speed>1.15: raise ValueError(f"Rewrite tight line {cue['id']} (speed {speed:.3f})")
+        lib.write_clip(track,cue['start']-215,prepared,.005,.018)
+        duration=len(prepared)/RATE
+        finish=round(cue['start']+duration,3)
+        scale=len(prepared)/len(original)
+        def time_at(raw_seconds):return round(min(finish,cue['start']+max(0,raw_seconds-lead)*scale),3)
+        expected=[normalized(x['spoken']) for x in cue['parts']]
+        known=''.join(normalized(w['word']) for w in marks)
+        schedule=[w['t'] for w in marks for _ in normalized(w['word'])]
+        aim=''.join(expected)
+        matches=difflib.SequenceMatcher(None,aim,known,autojunk=False).get_matching_blocks()
+        bounds=[cue['start']];cursor=0
+        for part in expected[:-1]:
+            cursor+=len(part)
+            match=next((b for b in matches if b.size and b.a+b.size>cursor),None)
+            if not match:raise ValueError('Unaligned subtitle '+cue['id'])
+            pos=match.b+max(0,cursor-match.a)
+            bounds.append(time_at(schedule[pos]))
+        bounds.append(finish)
+        for a,b,p in zip(bounds,bounds[1:],cue['parts']):
+            if a>=b:raise ValueError('Subtitle duration '+cue['id'])
+            capt.append(dict(start=a,end=b,en=p['en'],zh=p['zh']))
+        spoken.append(dict(id=cue['id'],start=cue['start'],end=finish,en=cue['en'],zh=cue['zh'],duration_fit_ratio=round(float(speed),4)))
+        utterances.append(dict(cue=cue['id'],start=cue['start'],end=finish,voice=plan['voice'],single_take=f.name,
+            words=[dict(word=w['word'],start=time_at(w['t']),end=time_at(w['t']+w['d'])) for w in marks]))
+    for a,b in WINDOWS:assert not np.any(track[(a-215)*RATE:(b-215)*RATE])
+    output.parent.mkdir(parents=True,exist_ok=True);cues_path.parent.mkdir(parents=True,exist_ok=True)
+    wavfile.write(output,RATE,np.round(track*32767).astype('<i2'))
+    result=dict(voice=plan['voice'],voices={'en-US':plan['voice'],'zh-CN':plan['voice']},
+                time_origin='absolute film seconds',speech=spoken,captions=capt,utterances=utterances)
+    cues_path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--plan',type=Path,default=HERE/'narration_plan.json')
-    p.add_argument('--cache',type=Path,required=True)
-    p.add_argument('--base',type=Path,required=True,help='Original cut directory containing audio_build.py')
-    p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--cues',type=Path,default=HERE/'narration_cues.json')
-    p.add_argument('--ffmpeg',default=shutil.which('ffmpeg'))
-    p.add_argument('--cached',action='store_true')
-    p.add_argument('--only-synthesize',action='store_true')
-    a=p.parse_args()
-    plan=json.loads(a.plan.read_text(encoding='utf8'))
-    if not a.cached:
-        if sys.platform=='win32':
-            asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
-        asyncio.run(synthesize(plan,a.cache))
-    if a.only_synthesize:return
-    spec=importlib.util.spec_from_file_location('film_audio',a.base/'audio_build.py')
-    lib=importlib.util.module_from_spec(spec);spec.loader.exec_module(lib)
-    mix(plan,a.cache,lib,a.ffmpeg,a.out,a.cues)
-
+    p.add_argument('--cache',type=Path,required=True);p.add_argument('--voice',help='Audition override')
+    p.add_argument('--base',type=Path);p.add_argument('--ffmpeg',default=shutil.which('ffmpeg'))
+    p.add_argument('--out',type=Path);p.add_argument('--cues',type=Path,default=HERE/'narration_cues.json')
+    p.add_argument('--only-synthesize',action='store_true');p.add_argument('--cached',action='store_true')
+    p.add_argument('--jobs',type=int,default=3);p.add_argument('--ids',nargs='*')
+    o=p.parse_args();plan=json.loads(o.plan.read_text('utf8'))
+    if o.voice:plan['voice']=o.voice
+    if not o.cached:
+        if sys.platform=='win32':asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+        asyncio.run(synthesize(plan,o.cache,o.jobs,o.ids))
+    if not o.only_synthesize:
+        make_mix(plan,o.cache,o.base,o.ffmpeg,o.out,o.cues)
 if __name__=='__main__':main()

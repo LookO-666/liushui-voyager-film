@@ -1,6 +1,6 @@
 # 寄给外星人的七分三十七秒
 
-**全片第一版现已完成，12:00。** [完整审片](cuts/two-waters-full/en/review.mp4) · [高清分节、双语字幕与制作文件](cuts/two-waters-full/en/README.md)。
+**全片 · 单一声线的中英旁白 · 12:00。** [完整审片](cuts/two-waters-full/en/review.mp4) · [高清分节、双语字幕与制作文件](cuts/two-waters-full/en/README.md)。
 
 UCUG 2500 *Music of China* · 三人协作 · 约十二分钟的预录知识短片
 

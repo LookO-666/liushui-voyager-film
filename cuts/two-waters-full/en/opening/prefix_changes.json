@@ -1,0 +1,39 @@
+{
+  "voice": "en-US-BrianMultilingualNeural",
+  "speech": [
+    {
+      "id": "qin_reveal",
+      "tts": "Then a 古琴, a seven-string zither.",
+      "parts": [{"en":"Then a guqin, a seven-string zither.","zh":"接着是古琴，一种七弦乐器。"}]
+    },
+    {
+      "id": "collection",
+      "tts": "Alongside the surf you hear 管平湖 playing Flowing Streams.",
+      "parts": [{"en":"Alongside the surf you hear Guan Pinghu playing Flowing Streams.","zh":"和海浪一同收录的，还有管平湖演奏的《流水》。"}]
+    },
+    {
+      "id": "gun",
+      "tts": "The outward stroke is 滚. The ring finger sweeps across several strings.",
+      "parts": [
+        {"en":"The outward stroke is gǔn.","zh":"向外的一扫，叫作“滚”。"},
+        {"en":"The ring finger sweeps across several strings.","zh":"无名指依次扫过几根弦。"}
+      ]
+    },
+    {
+      "id": "fu",
+      "tts": "The return stroke is 拂. The index finger sweeps back across the strings.",
+      "parts": [
+        {"en":"The return stroke is fú.","zh":"扫回来的动作叫作“拂”。"},
+        {"en":"The index finger sweeps back across the strings.","zh":"食指沿反方向扫回来。"}
+      ]
+    },
+    {
+      "id": "flow",
+      "tts": "On the 古琴, one sweep overtakes the last. That's how the rapids take shape.",
+      "parts": [
+        {"en":"On the guqin, one sweep overtakes the last.","zh":"古琴上一串拨弦追上了前一串。"},
+        {"en":"That’s how the rapids take shape.","zh":"急流就这样成形了。"}
+      ]
+    }
+  ]
+}

@@ -24,11 +24,13 @@ def srt_time(seconds):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--prefix',type=Path,required=True,help='Approved 3:35 English release with burned-in captions')
+    p.add_argument('--prefix',type=Path,required=True,help='3:35 opening with the matching voice-timed captions')
     p.add_argument('--prefix-audio',type=Path,required=True,help='Exact 48 kHz PCM used for this opening')
     p.add_argument('--picture',type=Path,required=True,help='505-second new picture master')
+    p.add_argument('--captioned-tail',type=Path,help='Reuse the 505-second picture already rendered with these captions')
     p.add_argument('--audio',type=Path,required=True,help='505-second new dialogue and music mix')
     p.add_argument('--cues',type=Path,default=HERE/'narration_cues.json')
+    p.add_argument('--prefix-cues',type=Path,help='Caption timeline for the opening used in this edition')
     p.add_argument('--base',type=Path,default=BASE)
     p.add_argument('--caption-module',type=Path,help='Optional path to shared finish_english.py')
     p.add_argument('--en-font',default='Segoe UI Semibold')
@@ -48,7 +50,7 @@ def main():
     relative=[{**c,'start':c['start']-215,'end':c['end']-215} for c in cues]
     (d/'captions.ass').write_text(cap.make_ass(relative,opts,505,False),encoding='utf-8-sig')
     if opts.srt:
-        opening=json.loads((opts.base/'en/cues_en.json').read_text(encoding='utf-8'))['captions']
+        opening=json.loads((opts.prefix_cues or opts.base/'en/cues_en.json').read_text(encoding='utf-8'))['captions']
         all_cues=opening+cues
         subtitle='\n\n'.join(f"{n}\n{srt_time(c['start'])} --> {srt_time(c['end'])}\n{c['en']}\n{c['zh']}"
                              for n,c in enumerate(all_cues,1))
@@ -65,10 +67,15 @@ def main():
         subprocess.run([ff,'-y','-nostdin','-hide_banner','-loglevel','error',*map(str,args)],cwd=d,check=True)
     # Elementary video is stream-copied for every frame in the approved first two chapters.
     ffmpeg('-i',opts.prefix.resolve(),'-map','0:v:0','-map_chapters','-1','-an','-c:v','copy','-video_track_timescale','15360','head-video.mp4')
-    ffmpeg('-i',opts.picture.resolve(),'-map','0:v:0','-an','-vf','ass=captions.ass','-c:v','libx264',
-           '-threads','9','-preset','fast','-crf','16','-profile:v','high','-level:v','4.2','-pix_fmt','yuv420p',
-           '-video_track_timescale','15360','-t','505','tail-video.mp4')
-    (d/'visuals.ffconcat').write_text("ffconcat version 1.0\nfile head-video.mp4\nduration 215\nfile tail-video.mp4\nduration 505\n",encoding='ascii')
+    tail=d/'tail-video.mp4'
+    if opts.captioned_tail:
+        tail=opts.captioned_tail.resolve(strict=True)
+    else:
+        ffmpeg('-i',opts.picture.resolve(),'-map','0:v:0','-an','-vf','ass=captions.ass','-c:v','libx264',
+               '-threads','9','-preset','fast','-crf','16','-profile:v','high','-level:v','4.2','-pix_fmt','yuv420p',
+               '-video_track_timescale','15360','-t','505',tail)
+    tail_path=tail.as_posix().replace("'","'\\''")
+    (d/'visuals.ffconcat').write_text(f"ffconcat version 1.0\nfile head-video.mp4\nduration 215\nfile '{tail_path}'\nduration 505\n",encoding='utf-8')
     opts.out.parent.mkdir(parents=True,exist_ok=True)
     # Concatenate PCM before encoding. This prevents AAC packet padding at the join.
     ffmpeg('-f','concat','-safe','0','-i','visuals.ffconcat','-i',opts.prefix_audio.resolve(),'-i',opts.audio.resolve(),
@@ -76,7 +83,7 @@ def main():
            '[1:a]atrim=end_sample=10320000,asetpts=PTS-STARTPTS[a];[2:a]atrim=end_sample=24240000,asetpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=0:a=1[mix]',
            '-map','0:v:0','-map','[mix]','-map_metadata','3','-map_chapters','3','-c:v','copy',
            '-c:a','aac','-b:a','256k','-ar','48000','-ac','2','-metadata:s:a','language=eng',
-           '-metadata:s:a:0','title=English narration with Mandarin readings','-t','720','-movflags','+faststart',opts.out.resolve())
+           '-metadata:s:a:0','title=English and Mandarin | Single narrator','-t','720','-movflags','+faststart',opts.out.resolve())
 
 if __name__=='__main__':
     main()
