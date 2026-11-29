@@ -1,4 +1,4 @@
-"""Emit the current, scene-scoped production brief as UTF-8 JSON."""
+"""Emit an archived scene brief as UTF-8 JSON. For current film revisions, see cuts/two-waters-full/en/README.md."""
 import argparse
 import json
 from pathlib import Path
@@ -17,6 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scene", choices=ids)
     scene_id = parser.parse_args().scene
+    print(__doc__, file=sys.stderr)
     def manifest(key):
         return read(f"scenes/{key}/scene.json")
     i = ids.index(scene_id)

@@ -1,5 +1,7 @@
 {
   "schema_version": 1,
+  "scope": "archived_seven_segment_plan",
+  "current_cut": "cuts/two-waters-full/en/README.md",
   "title": "寄给外星人的七分三十七秒",
   "duration_s": 720,
   "roles": [

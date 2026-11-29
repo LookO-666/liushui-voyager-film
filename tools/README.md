@@ -1,4 +1,8 @@
-# 制作命令
+# 七段制作方案的归档命令
+
+《金唱片上的两种水》已经由项目发起人独立完成。组员微调六节成片时，请先读[协作流程](../docs/team-workflow.md)，再按[成片工程说明](../cuts/two-waters-full/en/README.md)定位相关文件。
+
+以下工具保留了早期七段提案的 720p24 规格、A/B/C 拟议分工和当时的状态。`status` 和 `brief.py` 输出的是历史清单。`verify film` 与 `assemble` 使用旧路径 `local/renders/film.mp4`。当前 1080p60 版本的文件和校验值见[成片交付清单](../cuts/two-waters-full/en/delivery.json)。
 
 在仓库根目录运行。Python 3.9 及以上即可检查项目清单。检查已导出的视频和合片需要系统命令 `ffmpeg`、`ffprobe`，其中 FFmpeg 需含 libx264 与 AAC 编码器。也可用 `FILM_FFMPEG`、`FILM_FFPROBE` 分别指定可执行文件的完整路径。
 
@@ -10,7 +14,7 @@
 | `python tools/project.py assemble` | 七段均获复核人批准且本机具备所有分段 MP4 后，按清单顺序合成 `local/renders/film.mp4`。写入临时文件并通过校验后才替换上次导出。 |
 | `python tools/smoke_media.py` | 在临时目录生成两段测试片并合成三秒视频，检查不合时长的文件会被拒绝。供调试和 CI 使用。 |
 
-## 交接给下一位剪辑
+## 早期方案的交接字段
 
 每段只有一个清单 `scenes/<id>/scene.json`。按照 `project/project.json` 的编号和顺序填报。
 

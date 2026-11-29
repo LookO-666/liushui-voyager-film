@@ -1,4 +1,4 @@
-"""Metadata checks, media preflight and assembly for the group film. Python 3.9+."""
+"""Check or rebuild the archived seven-segment plan. For current film revisions, see cuts/two-waters-full/en/README.md."""
 import argparse
 from fractions import Fraction
 import json
@@ -184,6 +184,7 @@ def main():
     subs.add_parser("assemble", help="preflight approved renders and create the film")
     args = parser.parse_args()
     project, scenes, pilot = load_project()
+    print(__doc__, file=sys.stderr)
     if args.command == "check":
         print(f"OK: {len(scenes)} segments, {project['duration_s']} seconds, pilot excluded")
     elif args.command == "status":
