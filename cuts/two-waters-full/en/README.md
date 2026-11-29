@@ -22,7 +22,7 @@ UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名
 
 | 要修改的内容 | 对应文件 |
 | --- | --- |
-| 历史叙述、题名及引文 | [伯牙与钟子期](boya-story.mjs) · [两部琴谱](score-story.mjs) · [管平湖与金唱片](record-story.mjs) · [实录与目录](history.mjs) · [出处](history_sources.md) |
+| 历史叙述、题名及引文 | [伯牙与钟子期](boya-story.mjs) · [两部琴谱](score-story.mjs) · [管平湖与金唱片](record-story.mjs) · [张孔山与管平湖镜头的按弦、拨弦手势](performance-hands.mjs) · [实录与目录](history.mjs) · [出处](history_sources.md) |
 | 景与情、剪点对照 | [听辨画面](listening.mjs) · [“危舟”的两次船中视角](boat-story.mjs) · [录音与原曲时点](music_plan.json) |
 | 滚拂回返、金唱片与片尾 | [回返与片尾](closing.mjs) · [“余波”回闪](ripple-story.mjs) |
 | 前两节的声音、指法和标题 | [台词与琴尾淡出](opening/prefix_changes.json) · [实际字幕时点](opening/cues.json) · [声音重建](opening/build_prefix.py) · [急流、双手与听辨提问的画面](opening/listening-picture.mjs) |

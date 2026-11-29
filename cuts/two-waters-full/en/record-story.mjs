@@ -1,3 +1,4 @@
+import {pluckHand,pressHand} from './performance-hands.mjs';
 // Two editorial views: a cited performance in 1956 and a separate catalogue in 1977.
 // The qin player and spacecraft are drawn illustrations. Times are absolute film seconds.
 const W = 1920, H = 1080, TAU = 2 * Math.PI;
@@ -106,6 +107,10 @@ function head(c,t){
   draw(c,'M1115 278 Q1138 298 1162 302',null,'#9e8066',2.5);
   c.restore();
 }
+// Each onset selects a string for both the fingertip and its visible vibration.
+const beats=[326.30,327.16,328.02,329.07,330.12,331.12,332.15,333.35];
+const notes=[3,1,5,4,2,0,4,2];
+const stringY=(x,n)=>mix(649+n*8.7,548+n*9.3,(x-222)/1390);
 function instrument(c,t){
   draw(c,'M112 716 Q416 674 730 645 L1680 568 1784 592 1807 651 306 827 124 825Z','#263d3b',ink,5);
   draw(c,'M112 716 L305 741 1784 592 1800 611 310 775 119 748Z','#937f5f',ink,4);
@@ -114,8 +119,6 @@ function instrument(c,t){
   draw(c,'M168 660 Q194 633 244 630 L417 612 Q451 611 481 599 L508 589 Q547 578 610 579 L1459 524 Q1512 521 1551 537 L1648 530 Q1696 526 1717 549 L1736 592 Q1735 610 1690 616 L778 711 Q710 715 670 700 Q628 689 592 694 L276 729 Q208 736 167 711Z','#80624a',ink,3);
   draw(c,'M247 635 Q525 609 656 597 L1525 537 M240 716 Q411 702 583 680 M915 682 Q1329 649 1705 599',null,'#a0835b',2.1);
   draw(c,'M1599 539 Q1606 538 1611 541 L1631 608 Q1622 614 1617 610Z','#4b4034','#b59d75',1.8);
-  const beats=[326.30,327.16,328.02,329.07,330.12,331.12,332.15,333.35];
-  const notes=[3,1,5,4,2,0,4,2];
   for(let j=0;j<7;j++){
     const y0=649+j*8.7,y1=548+j*9.3;
     let amp=0;for(let i=0;i<beats.length;i++){
@@ -130,47 +133,34 @@ function instrument(c,t){
   const hui=[.08,.18,.28,.34,.39,.44,.50,.57,.62,.67,.72,.82,.92];
   for(const u of hui)oval(c,241+1352*u,637-96*u,3.6,2.6,'#dfca9f');
 }
-function hand(c,x,y,scale,flip,lift,pluck){
-  c.save();c.translate(x,y-lift);c.scale(scale*flip,scale);c.rotate(-.06-.12*pluck);
-  draw(c,'M-22 -13 Q-8 -20 10 -13 L29 -2 Q41 4 48 12 L71 36 Q74 42 70 45 Q67 47 62 42 L43 28 58 50 Q60 55 56 57 Q52 60 48 54 L29 34 38 54 Q39 59 35 61 Q31 62 27 55 L16 39 18 51 Q17 57 12 57 Q8 56 6 50 L-4 28 Q-10 18 -23 12Z','#d8b28c',ink,2.5);
-  draw(c,'M7 5 Q24 6 35 19 M38 28 L45 34',null,'#a38164',1.9);
-  c.restore();
-}
-function pluckingHand(c,t,hit){
-  const close=ease(333.36,334.15,t);
-  c.save();c.translate(1352,554-hit*3);c.scale(1.06,1.06);c.rotate(-.06-.05*hit);
-  // The index draws back under its knuckle. The next three fingers gather at staggered lengths.
-  c.beginPath();c.moveTo(-22,-13);c.quadraticCurveTo(-6,-19,11,-13);
-  c.bezierCurveTo(24,-7,34,-9,42,-2);
-  c.bezierCurveTo(54,7,64-close*14,20-close*5,70-close*24,31-close*4);
-  c.quadraticCurveTo(75-close*26,40-close*5,68-close*28,42-close*8);
-  c.quadraticCurveTo(65-close*26,43-close*8,60-close*24,35-close*8);
-  c.lineTo(42-close*7,21-close*4);
-  c.quadraticCurveTo(51-close*3,36-close*5,57-close*15,47-close*10);
-  c.quadraticCurveTo(61-close*19,57-close*9,52-close*23,55-close*9);
-  c.lineTo(28-close*5,33-close*7);c.lineTo(38-close*11,52-close*10);
-  c.quadraticCurveTo(41-close*14,60-close*11,32-close*17,58-close*12);
-  c.lineTo(15-close*3,36-close*6);c.lineTo(19-close*7,50-close*8);
-  c.quadraticCurveTo(18-close*8,58-close*8,12-close*10,55-close*8);
-  c.bezierCurveTo(6,49-close*5,2,32,-6,25);c.quadraticCurveTo(-12,15,-23,12);c.closePath();
-  c.fillStyle='#d8b28c';c.fill();c.lineWidth=2.5;c.strokeStyle=ink;c.stroke();
-  draw(c,'M8 6 Q24 6 36 18 M-8 -5 Q4 -6 13 -3',null,'#a38164',1.65);
-  c.restore();
-}
 function arms(c,t){
-  const lift=ease(333.38,334.5,t)*23;
-  const hit=(Math.cos((t-326.3)*6.6)*.5+.5)*(1-ease(333.35,333.60,t));
-  const sway=3*Math.sin((t-325.55)*1.2);
-  // Sleeve roots overlap the painted shoulders and wrist joints remain inside the cuffs.
-  c.save();c.translate(0,sway*.3);
+  let note=notes[0],curl=0,seated=0;
+  for(let i=0;i<beats.length;i++){
+    const at=beats[i];
+    if(i)note+=(notes[i]-notes[i-1])*ease(beats[i-1]+.22,at-.20,t);
+    curl+=ease(at,at+.13,t)*(1-ease(at+.20,at+.54,t));
+    seated+=ease(at-.33,at-.065,t)*(1-ease(at,at+.21,t));
+  }
+  const end=ease(333.45,334.48,t);
+  const hold=1-ease(333.30,334.45,t),glide=(9*Math.sin((t-325.55)*1.24)+5*Math.sin((t-325.55)*2.36))*hold;
+  const leftX=830+glide,leftY=stringY(leftX-42*1.08,note)-48*1.08;
+  const rightX=1352-5*end,angle=-.10+.06*end;
+  const tipX=rightX+1.07*(62*Math.cos(angle)-48*Math.sin(angle));
+  const rightY=stringY(tipX,note)-1.07*(62*Math.sin(angle)+48*Math.cos(angle))-5*(1-seated)-30*end;
+  // Let the sleeves turn from the shoulders as the wrists move across the instrument.
+  // Their drawn cuffs and the roots of the hands meet at the same moving points.
+  c.save();c.translate(leftX,leftY);c.scale(-1.08,1.08);pressHand(c);c.restore();
+  c.save();const leftDX=(leftX-830)/(830-975),leftDY=(leftY-582)/(830-975);
+  c.transform(1+leftDX,leftDY,0,1,-975*leftDX,-975*leftDY);
   draw(c,'M972 376 Q944 377 928 402 L886 474 Q866 511 834 544 L808 566 840 596 Q864 591 881 576 L968 498 Q1009 461 1023 410 Q1015 383 994 375Z','#52766a',ink,4);
   draw(c,'M839 545 L863 563 877 579 844 607 815 584 801 570Z','#b9b399',ink,3);
-  hand(c,828,582,1.10,-1,-sway*.5,.23);
   c.restore();
-  c.save();c.translate(1211,403);c.rotate(-lift*.0020);c.translate(-1211,-403);
+  c.save();c.translate(rightX,rightY);c.scale(1.07,1.07);c.rotate(angle);
+  pluckHand(c,curl+.45*end);c.restore();
+  c.save();const rightDX=(rightX-1352)/(1352-1190),rightDY=(rightY-554)/(1352-1190);
+  c.transform(1+rightDX,rightDY,0,1,-1190*rightDX,-1190*rightDY);
   draw(c,'M1188 367 Q1207 365 1220 382 Q1231 402 1241 425 L1291 496 Q1311 516 1345 534 L1330 579 Q1295 580 1269 564 L1206 524 1145 447 Q1134 425 1145 395 Q1155 375 1188 367Z','#628477',ink,4.6);
   draw(c,'M1308 516 Q1329 526 1348 531 L1366 538 1346 581 1320 579 1304 570Z','#c0b79b',ink,3.2);
-  pluckingHand(c,t,hit);
   draw(c,'M1172 402 Q1181 431 1194 448 M1253 496 Q1279 521 1301 528',null,'#789081',3);
   c.restore();
 }

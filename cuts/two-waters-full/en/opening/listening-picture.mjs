@@ -130,24 +130,72 @@ function rushStudy(c,t,shared){
     duration:30,key:'rush',start:104,end:134,absolute:1});
 }
 
-// A fingertip is the origin in both drawings. The hands remain over the same
-// string plane, so the audience can follow the right-hand attack into the left-hand slide.
-const leftHand=new Path2D('M 0 0 C 6 3 8 10 4 18 L -9 44 Q -16 56 -26 62 L -50 79 Q -59 87 -67 104 L -80 124 L -117 103 Q -103 78 -98 61 Q -96 48 -85 39 L -69 25 Q -60 18 -51 22 L -35 33 Q -30 34 -25 23 L -14 3 Q -8 -4 0 0 Z');
-const rightHand=new Path2D('M 0 0 Q 6 -4 12 2 Q 19 8 23 18 L 36 46 Q 40 52 44 48 L 35 22 Q 32 14 38 12 Q 44 10 48 18 L 64 48 Q 68 54 72 50 L 65 30 Q 62 23 67 21 Q 72 19 77 25 L 92 51 Q 97 60 104 66 L 122 82 L 97 111 L 73 96 Q 65 91 52 90 Q 30 87 21 77 L 2 58 Q -6 49 -3 43 Q 1 38 9 44 L 22 53 Q 26 56 26 51 L -1 13 Q -6 5 0 0 Z');
-function hand(c,x,y,path,col,side){
-  c.save();c.translate(x,y);c.rotate(side==='left'?-.10:-.12);
-  c.fillStyle=side==='left'?'rgba(35,65,62,.92)':'rgba(80,61,46,.92)';
-  c.fill(path);c.lineWidth=2.4;c.strokeStyle=col;c.stroke(path);
-  c.beginPath();
-  if(side==='left'){
-    c.moveTo(-9,9);c.quadraticCurveTo(-3,7,2,12);
-    c.moveTo(-64,37);c.quadraticCurveTo(-52,43,-45,48);
-    c.moveTo(-77,48);c.quadraticCurveTo(-69,53,-65,57);
-  }else{
-    c.moveTo(3,8);c.quadraticCurveTo(9,4,14,10);
-    c.moveTo(35,73);c.quadraticCurveTo(42,78,52,78);
-  }
-  c.lineWidth=1.25;c.stroke();c.restore();
+// The four fingers turn out of the same metacarpal arch. The contact switches
+// from the ring finger to the index while the wrist turns above the last string.
+const handTones={
+  left:{edge:'#9fc6b6',skin:'#60887b',light:'#85a99a',fold:'#42695f',sleeve:'#354f51',nail:'#b5c9b5'},
+  right:{edge:'#d4bb8c',skin:'#a58a66',light:'#c5ab86',fold:'#80674e',sleeve:'#545554',nail:'#ddc8a3'}
+};
+const palm=new Path2D('M -30 2 Q -29 -6 -21 -7 Q -13 -12 -4 -11 Q 7 -13 15 -8 Q 24 -7 29 2 C 34 15 31 28 27 41 Q 24 54 24 69 L -13 77 Q -13 61 -20 50 C -27 39 -34 28 -34 17 Q -35 9 -30 2 Z');
+const thumb=new Path2D('M -11 54 C -22 54 -27 44 -31 36 Q -34 29 -43 24 L -53 17 Q -62 10 -60 5 C -58 0 -52 2 -46 6 L -33 12 Q -27 15 -23 18 Q -18 22 -12 22 L -6 32 Z');
+const sleeve=new Path2D('M -19 63 Q 2 68 26 57 Q 30 88 54 127 L 87 180 L 5 212 Q -11 164 -17 126 Q -23 95 -19 63 Z');
+const cuff=new Path2D('M -19 63 Q 2 68 26 57 L 29 69 Q 4 81 -18 75 Z');
+const bases=[-22,-6,10,24], roots=[3,-2,0,7], widths=[7.2,7.6,7.2,5.8];
+const lengths=[54,59,53,41];
+function fingersPose(indexMix,pressure,left){
+  return bases.map((root,i)=>{
+    const reach=(i===2?1-indexMix:i===0?indexMix:0);
+    // The unused digits fold at the last joint. A little space still separates
+    // the middle and little fingers, even in the foreshortened return pose.
+    const extend=.45+reach*.55+(i===1?.13:0);
+    const spread=[-12,-5,1,6][i],len=lengths[i]*extend,y=roots[i];
+    const bend=pressure*reach*(left?2.3:4.7);
+    return {x:root,y,pipX:root+spread*.65+(1-extend)*4,pipY:y-len*.48,
+      dipX:root+spread+(1-extend)*4,dipY:y-len*.82+bend*.28,
+      tipX:root+spread+bend*.5-(1-extend)*1.5,
+      tipY:y-len+bend, w:widths[i]};
+  });
+}
+function finger(c,f,p){
+  const {x,y,pipX:a,pipY:b,dipX:d,dipY:e,tipX:u,tipY:v,w}=f;
+  c.beginPath();c.moveTo(x-w,y+7);
+  c.bezierCurveTo(x-w-1,y-4,a-w,b+6,a-w,b);
+  c.quadraticCurveTo(d-w*.88,e+3,d-w*.72,e);
+  c.bezierCurveTo(d-w*.68,e-1,u-w*.81,v+.7,u-w*.39,v-1.8);
+  c.bezierCurveTo(u-w*.02,v-4.4,u+w*.64,v-2.9,u+w*.69,v+2);
+  c.quadraticCurveTo(d+w*.86,e+2,a+w*.92,b+2);
+  c.quadraticCurveTo(x+w,y-2,x+w,y+7);
+  c.fillStyle=p.skin;c.fill();c.lineWidth=1.5;c.strokeStyle=p.edge;c.stroke();
+  c.beginPath();c.moveTo(a-w*.64,b+1);c.quadraticCurveTo(a,b-1,a+w*.47,b);
+  c.lineWidth=1.1;c.strokeStyle=p.fold;c.stroke();
+  c.beginPath();c.moveTo(u-w*.41,v+3);c.quadraticCurveTo(u-w*.33,v-1,u,v-1);
+  c.quadraticCurveTo(u+w*.34,v-1,u+w*.38,v+3);c.quadraticCurveTo(u,v+5,u-w*.41,v+3);
+  c.fillStyle=p.nail;c.fill();
+}
+function contactHand(c,x,y,side,indexMix,pressure,turn){
+  const left=side==='left',p=handTones[side];
+  const pose=fingersPose(indexMix,pressure,left);
+  const tipX=lerp(pose[2].tipX,pose[0].tipX,indexMix);
+  const tipY=lerp(pose[2].tipY,pose[0].tipY,indexMix)-3;
+  c.save();c.translate(x,y);c.rotate((left?.47:-.52)+turn);
+  c.scale(left?-1.05:1.12,left?1.05:1.12);c.translate(-tipX,-tipY);
+  c.lineJoin='round';c.lineCap='round';
+  c.fillStyle=grad(c,0,66,0,183,[[0,p.sleeve],[.58,p.sleeve],[1,'rgba(45,56,55,0)']]);
+  c.fill(sleeve);
+  c.fillStyle=p.skin;c.fill(palm);c.strokeStyle=p.edge;c.lineWidth=1.8;c.stroke(palm);
+  // Overpaint the base seam where the four fingers leave the back of the hand.
+  for(const f of pose)finger(c,f,p);
+  c.fillStyle=p.skin;c.beginPath();c.moveTo(-29,9);
+  c.bezierCurveTo(-23,5,-10,4,0,2);c.quadraticCurveTo(14,2,26,11);
+  c.lineTo(28,24);c.lineTo(-29,25);c.closePath();c.fill();
+  c.fillStyle=p.skin;c.strokeStyle=p.edge;c.lineWidth=1.65;c.fill(thumb);c.stroke(thumb);
+  c.fillStyle=p.skin;c.beginPath();c.ellipse(-15,35,11,18,-.30,0,tau);c.fill();
+  c.fillStyle=p.nail;c.beginPath();c.ellipse(-55.5,7.1,3.9,2.4,.60,0,tau);c.fill();
+  c.strokeStyle=p.light;c.lineWidth=1.45;
+  c.beginPath();c.moveTo(-23,11);c.quadraticCurveTo(-16,21,-11,42);
+  c.moveTo(9,11);c.quadraticCurveTo(13,23,12,34);c.stroke();
+  c.fillStyle=p.sleeve;c.fill(cuff);c.lineWidth=1.3;c.strokeStyle=p.edge;c.stroke(cuff);
+  c.restore();
 }
 function linkedHands(c,t,shared) {
   const start=speechTime(shared,'slide',163.75);
@@ -163,8 +211,10 @@ function linkedHands(c,t,shared) {
   const seconds=Math.max(0,t-start+.12),period=1.62,step=.172;
   const which=Math.floor(seconds/period),local=seconds-which*period;
   const direction=which%2===0?-1:1,from=direction<0?6:0;
+  const rollWrist=ease(local,6*step+.08,period-.014);
+  const indexMix=direction<0?rollWrist:1-rollWrist;
   const pass=sat(local/(6*step)),position=from+direction*6*pass;
-  const contactX=j=>1375+(j-3)*5+(direction<0?-4:7);
+  const contactX=j=>1375+(j-3)*5+lerp(-4,7,indexMix);
   const sweepX=j=>ox+scale*contactX(j),sweepY=j=>oy+scale*sy(j,contactX(j));
   const events=[];
   for(let n=0;n<=6;n++){
@@ -188,7 +238,9 @@ function linkedHands(c,t,shared) {
   const leftX=lerp(755,1014,direction<0?movement:1-movement);
   const leftY=oy+scale*sy(3,(leftX-ox)/scale);
   const px=sweepX(position),py=sweepY(position);
-  const phaseLift=ease(local,6*step+.18,period)*7;
+  const lift=Math.sin(Math.PI*rollWrist);
+  const near=Math.round(local/step);
+  const touch=near<=6?Math.exp(-((local-near*step)**2)/.00085):0;
   const pickup=Math.exp(-Math.max(0,local-3*step)*5)*(local>=3*step?1:0);
   line(c,leftX,leftY,px,leftY,'rgba(171,216,191,'+(.23+.67*pickup)+')',2.7);
   arrow(c,direction<0?751:1016,leftY-32,direction<0?1013:755,leftY-32,aqua,2);
@@ -199,9 +251,14 @@ function linkedHands(c,t,shared) {
       c.beginPath();c.arc(xx,yy,11+Math.max(0,event.age)*46,0,tau);
       c.strokeStyle=amber;c.lineWidth=2;c.stroke();});
   }
-  hand(c,leftX,leftY,leftHand,aqua,'left');
-  hand(c,px+phaseLift,py+phaseLift,rightHand,amber,'right');
-  circ(c,leftX,leftY,4.5,'#bbebd9');circ(c,px,py,3.9,'#ffe0a0');
+  c.save();c.beginPath();c.rect(411,250,1508,491);c.clip();
+  const leftTilt=.045*direction*Math.sin(Math.PI*movement);
+  contactHand(c,leftX,leftY,'left',0,.35+.48*Math.sin(Math.PI*movement),leftTilt);
+  const contactY=py+scale*4.2*direction*touch;
+  contactHand(c,px+lift*5,contactY-lift*11,'right',indexMix,touch,.11*(indexMix-.5)-.06*lift);
+  c.restore();
+  circ(c,leftX,leftY,3.1,'#b5dfce');
+  withAlpha(c,touch,()=>circ(c,px,contactY,3,'#ffdfa5'));
 }
 
 function heading(c,t,start,open,close,end,labels){

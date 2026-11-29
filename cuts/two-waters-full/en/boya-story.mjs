@@ -187,40 +187,145 @@ function sleeve(c,listener) {
   curve(c,[-63,64,-74,93,-70,108,-78,135],light,2);
   curve(c,[-73,73,-79,95,-77,114,-85,127],mid,1.3);
 }
-function movingArm(c,x,y,ax,ay,body,shade,trim,handTurn=0){
+function movingArm(c,x,y,ax,ay,body,shade,trim){
   c.save();c.translate(x,y);const len=Math.hypot(ax,ay);c.rotate(Math.atan2(ay,ax));
   c.beginPath();c.moveTo(0,-17);c.bezierCurveTo(30,-27,len*.62,-20,len-14,-19);c.lineTo(len+1,-20);
   c.lineTo(len+6,2);c.lineTo(len-12,28);c.quadraticCurveTo(len-40,37,len*.45,35);c.bezierCurveTo(6,27,-12,9,0,-17);c.closePath();c.fillStyle=body;c.fill();c.lineWidth=2;c.strokeStyle=ink;c.stroke();
   c.beginPath();c.moveTo(3,13);c.quadraticCurveTo(len*.5,27,len-2,2);c.lineTo(len-12,28);c.quadraticCurveTo(len*.45,49,5,21);c.closePath();c.fillStyle=shade;c.fill();
   line(c,[len-14,-19,len-7,4,len-20,24],trim,4);
-  c.translate(len,0);c.rotate(-Math.atan2(ay,ax)+handTurn);
-  shape(c,'M-8 -9 Q5 -10 14 -4 L27 5 L39 8 Q43 10 39 12 L24 10 L34 15 Q38 17 34 19 L18 14 L27 21 Q28 24 25 24 L9 15 L16 24 Q16 27 13 26 L2 17 L-6 11 L-12 7Z','#d7aa79',ink,1.5);
-  curve(c,[2,2,8,2,13,7,18,10],'#9c704f',1);c.restore();
+  c.restore();
 }
-function qin(c,t,strength){
+const flesh='#d7ac83', lightSkin='#e2bb91', skinInk='#4b4438';
+// A held wrist and an independently moving end joint give the plucking finger
+// a short preparation, a catch and a recoil. The first release is the sound cut.
+function strokeAt(t){
+  const beats=[2.68,6.58,13.78,16.37,29.17,34.45];
+  let age=2;
+  for(const at of beats){if(t>=at-.72&&t<at+1.45){age=t-at;break}}
+  const lean=smooth(-.70,-.12,age)*(1-smooth(.09,.78,age));
+  const pull=smooth(-.16,0,age)*(1-smooth(0,.075,age));
+  const curl=smooth(0,.145,age)*(1-smooth(.22,.86,age));
+  const ring=age>=0?Math.sin(age*53)*Math.exp(-age*4.8):0;
+  return {lean,pull,curl,ring,age};
+}
+const stringY=(x,j)=>192-(x+157)*22.5/442+j*(2.45+.35*(x+157)/442);
+// Draw from the metacarpal toward the tip. The changing widths give the
+// knuckle volume while the last joint flattens into the pad at a contact.
+function finger(c,points,widths,fill,nail=false){
+  const lp=[],rp=[];
+  for(let i=0;i<4;i++){
+    const a=points[Math.max(0,i-1)],b=points[Math.min(3,i+1)];
+    const dx=b[0]-a[0],dy=b[1]-a[1],den=Math.hypot(dx,dy)||1;
+    const nx=-dy*widths[i]/den,ny=dx*widths[i]/den;
+    lp.push([points[i][0]+nx,points[i][1]+ny]);rp.push([points[i][0]-nx,points[i][1]-ny]);
+  }
+  const [p0,p1,p2,p3]=lp,[q0,q1,q2,q3]=rp,tip=points[3];
+  const mid=(a,b)=>[(a[0]+b[0])*.5,(a[1]+b[1])*.5];
+  const vx=tip[0]-points[2][0],vy=tip[1]-points[2][1],reach=widths[3]*.85/(Math.hypot(vx,vy)||1);
+  c.beginPath();c.moveTo(...p0);c.quadraticCurveTo(...p1,...mid(p1,p2));
+  c.quadraticCurveTo(...p2,...p3);
+  c.bezierCurveTo(p3[0]+vx*reach,p3[1]+vy*reach,q3[0]+vx*reach,q3[1]+vy*reach,...q3);
+  c.quadraticCurveTo(...q2,...mid(q2,q1));c.quadraticCurveTo(...q1,...q0);
+  c.fillStyle=fill;c.fill();c.lineWidth=.86;c.strokeStyle=skinInk;c.stroke();
+  if(nail){
+    const [dx,dy]=[tip[0]-points[2][0],tip[1]-points[2][1]];
+    c.save();c.translate(tip[0]-.31*dx,tip[1]-.31*dy);c.rotate(Math.atan2(dy,dx));
+    shape(c,'M-3 -1.6 Q-.5 -2.5 2.2 -1.3 Q3.3 -.5 2.3 .75 Q.5 1.65 -2.7 1.22Z','#e7c6a4');
+    c.restore();
+  }
+}
+function pluckHand(c,wx,wy,scale,target,stroke){
+  c.save();c.translate(wx,wy);c.scale(scale,scale);
+  const {lean,pull,curl}=stroke;
+  const targetY=(target-wy)/scale,knuckle=1.45*lean-.72*curl;
+  // The folded fingers sit behind the index. Each has its own flexion and reach.
+  finger(c,[[23,1],[33,-1.3],[39.6,3.4],[40.8,8.5]],[4,3.25,2.65,2.0],'#c59a76');
+  finger(c,[[20,1],[31,1.5],[36.4,10.4+knuckle],[34.0,15.5+knuckle]],[4.4,3.8,3.1,2.45],'#cfa17b');
+  finger(c,[[16,1.4],[27.9,5.1],[31.2,15.5+knuckle],[27.4,21.2+knuckle]],[4.9,4.1,3.5,2.65],flesh,true);
+  const contactX=20.2-3.1*curl;
+  const tipY=targetY-1.05-4.4*(1-lean)+pull*1.7-curl*9.1;
+  finger(c,[[11,5.2],[21.3+1.8*lean,9.5+knuckle],[25.2-curl*1.2,22.3+knuckle-curl*2.5],[contactX,tipY]],
+    [5.2,4.35,3.6,2.75],lightSkin,true);
+  // Dorsal plane widens from the cuff into the knuckle arc. The web of the
+  // thumb turns back into the index; the thumb itself stays clear of the attack.
+  shape(c,'M-10 -7 C-5 -9 0 -9 5 -8 C12 -5.5 18 -7 24 -4.5 Q29 -3 31 1.4 C26.4 1.2 23.3 3.4 20 6.3 C17.8 8.2 17.2 10.4 18.5 15.8 C15.4 12.5 11 9.7 7.5 10.5 C4 11 .8 14 .4 17.9 Q.3 21.4 -3.4 24.7 Q-6.8 28 -8.6 26 Q-10.1 24.3 -7.2 20.1 Q-5.3 16.1 -6.7 12 Q-6.5 8 -9.2 6 Q-12 4 -13.4 2.1Z',flesh);
+  curve(c,[-10,-8,-4,-6,-.5,-9,4,-8,10,-7,19,-8,25,-4,27,-3,27.9,-1,28,1],skinInk,1.1);
+  curve(c,[-13.4,2.1,-12,4,-6.5,7.5,-6.7,12,-6.3,16.7,-5.7,17.2,-7.2,20.1,-11,25.7,-9,28.9,-5.8,27.1,-2.9,25.3,.9,20.5,.4,17.9,1,14.5,4.4,11,7.5,10.5],skinInk,.95);
+  shape(c,'M-7.8 24 Q-7 21.9 -5.1 21 Q-3.8 20.9 -4.2 22.4 Q-4.9 24.4 -6.5 25.4 Q-8.7 26.2 -7.8 24Z','#e6c3a1');
+  curve(c,[-3,2,2,.7,6,.9,9,2.3],'#cc9c74',.65);
+  curve(c,[22.2,13.2+knuckle,23.0,12.8+knuckle,24.1,12.8+knuckle,24.8,13.0+knuckle],'#bb916c',.53);
+  c.restore();
+}
+function stoppedHand(c,wx,wy,scale,target,t){
+  c.save();c.translate(wx,wy);c.scale(scale,scale);
+  const targetY=(target-wy)/scale,relax=Math.sin(t*1.15)*.65;
+  finger(c,[[-16,9],[-24.0,12],[-30.5,16.1],[-32.2,18.1]],[3.75,3,2.5,1.95],'#bd906f');
+  finger(c,[[-14,13],[-23.4,15.6],[-32.7,22.1],[-35.1,25.0]],[4.35,3.6,3.05,2.30],'#cfa17c');
+  finger(c,[[-12,15],[-22.7,20.3],[-31.2,28.2],[-32.6,32.3+relax]],[4.80,3.95,3.1,2.55],flesh,true);
+  finger(c,[[-7,16],[-17.6,23.6],[-23.1,31.8],[-22.2,36.1+relax]],[4.75,4,3.25,2.45],lightSkin,true);
+  shape(c,'M-8 -10 Q-1 -11 5 -7 Q11 -3 10 6 Q10 12 8 16 C5.4 21.6 2.6 22.1 -1.3 23 C-4.4 23.7 -7.3 23.2 -10.5 21 C-14 20.4 -17.3 18 -18.4 17.5 Q-21.3 16.4 -23.5 13.4 Q-24.1 10 -19 6 Q-12.4 2 -10 -3Z',flesh);
+  curve(c,[-8,-10,-12,0,-15,2,-19,6,-22,8,-23.4,10,-23.3,13],skinInk,1.04);
+  // One broad thumb pad bears the pressure; the other fingertips keep their
+  // curved shape above the strings instead of flattening into a fan.
+  const tx=-7.3;
+  c.beginPath();c.moveTo(4.2,-7.2);c.bezierCurveTo(10,-3.9,11.5,.6,10.7,6.3);
+  c.bezierCurveTo(10,13.3,8.8,19.4,5.9,24.5);
+  c.bezierCurveTo(3.6,28.4,.5,targetY-8.9,tx+4.8,targetY-3.8);
+  c.bezierCurveTo(tx+3,targetY-.9,tx+1.6,targetY+.22,tx-.8,targetY);
+  c.bezierCurveTo(tx-4.4,targetY-.25,tx-4.7,targetY-2.0,tx-3.1,targetY-5.5);
+  c.bezierCurveTo(tx-.7,targetY-11.4,-1.0,27.2,-.9,23.6);
+  c.bezierCurveTo(-1.1,20.8,-2.2,20.0,-4.7,20.4);
+  c.fillStyle=flesh;c.fill();c.strokeStyle=skinInk;c.lineWidth=1.05;c.stroke();
+  c.save();c.translate(tx-.4,targetY-3.0);c.rotate(.58);
+  shape(c,'M-3 -3.5 Q-.6 -4.2 1.9 -3.0 Q2.7 -1.0 1.65 1.1 Q-.3 1.9 -2.6 1.0 Q-3.3 -.7 -3 -3.5Z','#e7c4a0');c.restore();
+  curve(c,[.4,11,-1.2,13,-3,13.9,-4.3,15],'#b58c69',.64);
+  curve(c,[-14.6,23.0,-15.5,22.0,-16.2,21.6,-17.2,21.5],'#bd9472',.55);
+  curve(c,[-4.0,targetY-10.4,-3.7,targetY-10.8,-2.8,targetY-11,-2.2,targetY-10.8],'#bd9472',.49);
+  curve(c,[-3,2,-6,5,-10,8,-13,9],'#e7be92',.82);
+  c.restore();
+}
+function restingHand(c,x,y,angle,turned=false){
+  c.save();c.translate(x,y);c.rotate(angle);
+  if(turned){
+    // His nearer palm turns in against the fold at the knee, fingers partly foreshortened.
+    shape(c,'M-11 -5 Q-4 -7 4 -7 Q12 -7 17 -4 Q22 -3 26 1 Q28 4 26.5 5 Q25 6 22.4 4.7 L18.2 2.1 Q22.6 5.5 24.7 8.5 Q26 11 24 12 Q22.7 12.6 20.1 10.1 L15.5 6.5 Q19 11.1 20.6 14 Q21.8 16.3 20.0 17.0 Q18.2 17.7 16.2 15.5 L11.8 10.9 Q13.5 13.7 13.3 16.2 Q13.1 18.2 11.4 18.5 Q9.3 18.6 8.3 16.1 Q6.6 13.5 3.9 11.3 Q.3 9 -2 8.9 Q-7 9 -11 6.5Z','#d8ad83',skinInk,1.05);
+    curve(c,[-4.4,4.8,-1.2,3.8,3.1,5.2,6.2,7.9,9,10.2,12,10.3,14.4,8.5],'#9f795d',.67);
+  }else{
+    shape(c,'M-9 -6 Q-3 -8 5 -6 Q14 -4 20 -3 Q26 -2 29 2 Q30 5 28 6 Q26 7 23 5 L16 3 Q23 9 26 9 Q29 10 28 12 Q26 14 23 13 L13 9 Q16 12 21 14 Q24 16 21 18 Q18 19 13 16 L7 13 Q9 16 13 18 Q14 20 11 21 Q8 21 4 18 L-2 13 Q-6 12 -8 9 L-13 5Z','#caa07a',skinInk,1.1);
+    curve(c,[-4,8,.6,11,7,15,12,12],'#9d775d',.62);
+  }
+  c.restore();
+}
+function qin(c,t,strength,pluckX=238){
   // Seven separate strings, thirteen hui and a raised bridge on the right.
   shape(c,'M-205 209 Q-183 195 -164 193 L-58 190 L-43 185 L59 184 L75 180 L284 174 Q301 174 308 179 L311 193 Q306 206 295 209 L83 221 L67 218 L-45 225 L-62 221 L-189 227 L-202 225Z','#674a3a','#172a2b',3);
   shape(c,'M-204 209 Q-186 193 -162 189 L-62 186 L-44 182 L59 178 L79 174 L288 167 Q303 169 308 179 Q303 189 296 192 L80 204 L67 200 L-46 208 L-61 204 L-196 217Z','#8c6549',ink,2);
   shape(c,'M-181 199 L-61 189 L-43 185 L80 178 L285 170 L294 174 L74 187 L60 189 L-121 203Z','#aa8060');
+  const stroke=strokeAt(t);
   for(let k=0;k<7;k++){
-    const a=Math.sin(t*36+k*1.7)*strength*(k===Math.floor(t*2)%7?2.1:.35);
-    curve(c,[-157,192+k*2.45,-59,187+k*2.48+a,159,174+k*2.72-a,285,169.5+k*2.8],k<3?'#e0ba7f':'#d5b998',k<3?1.3:.9);
+    const contact=stringY(pluckX,k),d=k===3?1.7*stroke.pull:0;
+    const a=k===3?stroke.ring*strength*1.8:0;
+    curve(c,[-157,stringY(-157,k),-59,stringY(-59,k)+a,pluckX-65,stringY(pluckX-65,k)-a,pluckX,contact+d,
+      pluckX+13,stringY(pluckX+13,k)+a*.45,270,stringY(270,k),285,stringY(285,k)],k<3?'#e0ba7f':'#d5b998',k<3?1.3:.9);
   }
   line(c,[285,168,291,189],'#3d3c32',3.3);
   for(let i=0;i<13;i++){const x=-136+i*31.4;oval(c,x,190.2-(x+136)*.064,1.7,1.25,'#f3d6a5');}
 }
 function boya(c,t,pluck=1,smile=0){
-  const breath=Math.sin(t*1.32)*1.6,pulse=(.5+.5*Math.sin(t*3.7))**5;
+  const breath=Math.sin(t*1.32)*1.6,stroke=strokeAt(t);
   shape(c,'M-168 268 Q-95 255 -53 241 L92 247 Q158 261 168 277 Q142 296 51 304 L-124 309 L-175 289Z','#343f39',ink,2.5);
   sleeve(c,false);
   c.save();c.translate(-24,3+breath);c.rotate(.04+Math.sin(t*.9)*.015-smooth(24,34,t)*.05);face(c,false,Math.max(0,Math.sin(t*1.2))**39,smile);c.restore();
-  movingArm(c,13,70,125,99+breath,'#a45a43','#7e493b','#ceaa75',-.12);
   // Dark low table beneath the instrument.
   shape(c,'M-204 225 L297 199 L299 211 L-199 240Z','#39403a',ink,2);
   shape(c,'M-180 238 L-170 237 L-177 294 L-188 294Z M255 214 L267 212 L281 271 L271 273Z','#35423d');
-  qin(c,t,pluck);
-  const tap=pluck*pulse;
-  movingArm(c,-59,77,119+4*tap,95+breath+5*tap,'#ae674d','#89503f','#cba277',-.05+.07*tap);
+  const rightX=149,rightY=164+stroke.lean*.7-stroke.curl,pluckingX=rightX+20.2*.64;
+  const leftX=64+2.2*Math.sin(t*.7),leftY=165+breath*.40;
+  qin(c,t,pluck,pluckingX);
+  movingArm(c,13,70,rightX-13,rightY-70,'#a45a43','#7e493b','#ceaa75');
+  pluckHand(c,rightX,rightY,.64,stringY(pluckingX,3),stroke);
+  movingArm(c,-59,77,leftX+59,leftY-77,'#ae674d','#89503f','#cba277');
+  stoppedHand(c,leftX,leftY,.67,stringY(leftX-7.3*.67,3),t);
 }
 function ziqi(c,t,mood=0){
   const breath=Math.sin(t*1.12+.5)*1.6;
@@ -228,8 +333,10 @@ function ziqi(c,t,mood=0){
   sleeve(c,true);
   c.save();c.translate(-17,3+breath);c.rotate(-.04+.14*mood+Math.sin(t*.63)*.015);
   face(c,true,Math.max(0,Math.sin(t*1.35+2))**43,mood);c.restore();
-  movingArm(c,-59,77,96+8*mood,115-7*mood+breath,'#617c6c','#405f55','#a9ad86',.33);
-  movingArm(c,20,80,55,109+breath,'#6e8979','#4f6c61','#aaa981',.50);
+  movingArm(c,-59,77,96+8*mood,115-7*mood+breath,'#617c6c','#405f55','#a9ad86');
+  restingHand(c,37+8*mood,192-7*mood+breath,.33);
+  movingArm(c,20,80,55,109+breath,'#6e8979','#4f6c61','#aaa981');
+  restingHand(c,75,189+breath,1.33,true);
 }
 function pose(c,x,y,scale,flip,draw){c.save();c.translate(x,y);c.scale(scale*flip,scale);draw();c.restore();}
 function label(c,x,y,cn,en,align,opacity){
@@ -284,33 +391,41 @@ function stringMacro(c,t,strong,reverse=false){
   shape(c,'M33 -40 Q76 -42 96 -7 Q120 34 149 57 Q178 80 207 113 L226 137 L206 161 Q176 154 143 133 Q107 107 72 65 L28 32Z','#aa6750',ink,2.2);
   shape(c,'M48 14 Q96 72 132 95 Q165 118 206 134 L221 133 L205 160 Q183 157 145 133 Q106 108 64 59Z','#804d3e');
   curve(c,[83,27,116,65,149,77,171,100],'#c18a67',2);
-  shape(c,'M200 128 L222 130 L230 140 L215 160 L199 157 L210 144Z','#ccb187',ink,1.5);
-  qin(c,t,strong);
-  const tap=Math.max(0,Math.sin(t*2.75))**4;
-  c.save();c.translate(218,147+tap*3.0);c.rotate(-.05+tap*.065);
-  // Right hand: bent middle and ring fingers; the index draws the upper string.
-  shape(c,'M-8 -11 Q2 -13 10 -6 L22 1 Q30 3 36 11 L45 25 Q47 30 42 30 Q38 29 35 23 L29 16 L27 19 L31 27 Q34 32 30 34 Q26 35 23 29 L18 22 L17 23 L21 33 Q22 37 18 37 Q15 37 13 31 L8 23 L5 24 L7 31 Q7 35 3 34 L-2 24 L-7 17 L-13 8Z','#d9ae80',ink,1.35);
-  curve(c,[4,3,10,2,19,8,24,11],'#9d7151',1.1);c.restore();
+  const stroke=strokeAt(t);
+  const rightX=218+stroke.lean*.95,rightY=147+stroke.lean*.8-stroke.curl*1.5;
+  const pluckingX=rightX+20.2,contactY=stringY(pluckingX,3);
+  qin(c,t,strong,pluckingX);
+  // Sound crosses into the landscape from the struck string. The first length
+  // runs along the soundboard before a few loose ink strokes lift past the bridge.
+  const mag=reverse?1-smooth(33,37.7,t):smooth(13.78,17.4,t);
+  c.save();
+  for(let k=0;k<3;k++){
+    const pts=[];
+    for(let i=0;i<=40;i++){
+      const u=i/40,x=pluckingX+156*u,loose=smooth(.19,.66,u);
+      const y=contactY-156*u*.053-loose*(8+13*k+9*Math.sin(u*6+t*1.55+k*.78));
+      pts.push(x,y);
+    }
+    line(c,pts,k===0?'rgba(224,215,153,'+(mag*.55)+')':'rgba(147,196,175,'+(mag*.5)+')',.45+k*.16);
+  }
+  c.restore();
+  pluckHand(c,rightX,rightY,1,contactY,stroke);
+  // The cuff overlaps the proximal wrist, so the skin grows out of the cloth.
+  shape(c,'M200 128 L222 130 L225 136 Q212 140 211 151 L207 158 L199 157 L210 144Z','#ccb187',ink,1.35);
   shape(c,'M-155 -30 Q-86 -18 -56 29 Q-34 71 28 91 L82 111 L75 133 L54 155 Q21 147 -26 125 Q-75 104 -110 67 L-162 28Z','#b37354',ink,2.1);
   shape(c,'M-120 30 Q-68 85 -22 101 Q21 121 72 128 L58 152 Q19 148 -24 127 Q-75 106 -114 65Z','#8b523f');
   curve(c,[-112,9,-97,40,-73,60,-40,76],'#cf9a70',2.2);
-  shape(c,'M60 104 L84 110 L82 125 L63 154 L49 153 L65 128Z','#d2b58c',ink,1.4);
-  c.save();c.translate(74,134+Math.sin(t*1.2)*1.2);
-  // Left hand: a low, turned-in wrist, with the index extended towards the nut.
-  shape(c,'M-3 -13 Q6 -9 10 -2 Q15 7 11 15 L4 28 L-1 40 Q-2 44 -6 43 Q-10 42 -9 38 L-7 27 L-15 45 Q-17 49 -21 47 Q-23 46 -21 41 L-16 25 L-25 43 Q-27 47 -32 45 Q-34 43 -31 39 L-23 22 L-41 42 Q-45 46 -49 42 Q-51 39 -46 34 L-29 12 Q-19 2 -11 -6Z','#d1a67a',ink,1.45);
-  curve(c,[-8,0,-13,6,-18,10,-22,14],'#946d50',1.1);c.restore();
-  c.restore();
-  const mag=reverse?(1-smooth(33,37.7,t)):smooth(12.1,18.2,t);
-  c.save();
-  for(let k=0;k<7;k++){
-    const points=[]; const base=521+(k-3)*12;
-    for(let i=0;i<=52;i++){
-      const x=i*26+510,arc=Math.sin(PI*i/52);
-      const amp=mag*arc*(10+Math.max(0,i-16)*1.8);
-      points.push(x,base-(x-510)*.119+Math.sin(i*.155+t*2.8+k*.40)*amp);
-    }
-    line(c,points,k%3===0?'rgba(225,218,159,'+(mag*.72)+')':'rgba(157,210,182,'+(mag*.62)+')',1.4+k*.22);
-  }
+  const slide=smooth(13.85,15.3,t)-smooth(16.50,17.6,t)
+              +smooth(33.70,35.20,t)-smooth(35.85,37.05,t);
+  const leftX=74+6.5*slide,leftY=145+slide*1.2+Math.sin(t*1.2)*.5;
+  // Forearm skin under the open cuff follows the small glide along the strings.
+  c.beginPath();c.moveTo(61,120);c.lineTo(75,120);
+  c.bezierCurveTo(78,125,leftX+6,leftY-8,leftX+7,leftY-2);
+  c.lineTo(leftX-10,leftY+5);c.quadraticCurveTo(58,144,56,136);
+  c.fillStyle=flesh;c.fill();
+  curve(c,[75,120,78,125,leftX+6,leftY-8,leftX+7,leftY-2],skinInk,1.1);
+  shape(c,'M60 108 L84 114 L82 128 Q72 133 67 146 L62 153 L50 153 L65 128Z','#d2b58c',ink,1.35);
+  stoppedHand(c,leftX,leftY,1,stringY(leftX-7.3,3),t);
   c.restore();
 }
 // A mountain current seen from above. Every drawn streamline is tied to the
