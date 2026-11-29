@@ -1,3 +1,4 @@
+import {boatStory} from './boat-story.mjs';
 // Chapters 4 and 5. Coordinates and times refer to the 1080p full-film master.
 // All signal traces are built once from the decoded recordings. Both comparison
 // passes read one envelope on a fixed source clock at exactly 45 screen pixels/s.
@@ -300,5 +301,6 @@ export function listening(c,t,shared){
   initialize(shared);c.save();c.drawImage(scene.bg,0,0);const clip=shared.peaks.clips;
   if(t<480){atAlpha(c,smooth(t,355,356.1)*(1-smooth(t,478.8,480)),()=>fourth(c,t,clip.transition))}
   else{atAlpha(c,smooth(t,480,481.1)*(1-smooth(t,598.8,600)),()=>fifth(c,t,clip.comparison))}
+  if((t >= 355 && t < 378) || (t >= 456 && t < 470)) boatStory(c,t);
   c.restore();
 }

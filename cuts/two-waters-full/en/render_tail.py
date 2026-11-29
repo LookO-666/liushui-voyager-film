@@ -37,7 +37,8 @@ def main():
     disc=args.work/'disc_helpers.mjs'
     disc.write_text((args.base/'en/opening_en.mjs').read_text(encoding='utf-8')
                     + '\nexport {createMetal, createLabel};\n',encoding='utf-8')
-    args.scene_files={'/'+n:HERE/n for n in ('history.mjs','boya-story.mjs','score-story.mjs','listening.mjs','closing.mjs')}
+    args.scene_files={'/'+n:HERE/n for n in ('history.mjs','boya-story.mjs','score-story.mjs','record-story.mjs',
+                                             'listening.mjs','boat-story.mjs','closing.mjs','ripple-story.mjs')}
     args.scene_files.update({'/stage.mjs':HERE/'stage_full.mjs','/opening_en.mjs':disc})
     args.ffmpeg=engine.existing_binary('FFMPEG',['ffmpeg'],[r'C:\Program Files (x86)\RainClassroomX\resources\app.asar.unpacked\dist\electron\ffmpeg.exe'])
     args.chrome=engine.existing_binary('CHROME',['google-chrome','chromium','msedge'],[
