@@ -1,6 +1,6 @@
 # 金唱片上的两种水
 
-UCUG 2500 *Music of China* 课堂短片，全长 12:00，六节，英语旁白配中英双语字幕。项目负责人已独立完成整片制作。其他组员现在可以审片、核实细节，并和自己的 AI 助手一起提交局部修改。
+UCUG 2500 *Music of China* 课堂短片，全长 12:00，六节，英语旁白配中英双语字幕。look 已独立完成整片制作。其他组员现在可以审片、核实细节，并和自己的 AI 助手一起提交局部修改。
 
 **[播放完整审片](cuts/two-waters-full/en/review.mp4)** · [1080p60 分节与播放清单](cuts/two-waters-full/en/README.md) · [双语字幕](cuts/two-waters-full/en/captions.srt) · [母版及分节校验值](cuts/two-waters-full/en/delivery.json)
 
@@ -8,7 +8,7 @@ UCUG 2500 *Music of China* 课堂短片，全长 12:00，六节，英语旁白�
 
 1. 从当前 `main` 的审片版开始，用全片时码标出问题。例如，听到某个人名时字幕是否太早消失，或某个动作是否遮住了英文术语。组员可以只交审片意见。
 2. 要动文件时，先查看[现有 Issues](https://github.com/LookO-666/liushui-voyager-film/issues) 和[开放的 PR](https://github.com/LookO-666/liushui-voyager-film/pulls)，从最新 `origin/main` 为这一项修改开分支。把时码、目标和允许调整的范围交给 agent。
-3. 提交 PR 时写清改动前后、实际检查结果，并附相关截图或短片。由项目负责人复核合并，组员在自己的分支继续补改。[团队 Git 工作流](docs/team-workflow.md) · [Agent 开工说明](AGENTS.md)
+3. 提交 PR 时写清改动前后、实际检查结果，并附相关截图或短片。由 look 复核合并，组员在自己的分支继续补改。[团队 Git 工作流](docs/team-workflow.md) · [Agent 开工说明](AGENTS.md)
 
 | 想找什么 | 入口 |
 | --- | --- |
