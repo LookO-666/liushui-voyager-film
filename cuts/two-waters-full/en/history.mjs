@@ -1,7 +1,8 @@
-// Section 3. A quotation, two printed titles, a performance, and a catalogue credit.
-// Times are absolute film seconds. The paper leaves are contemporary transcriptions.
+import {boyaStory} from './boya-story.mjs';
+import {scoreStory} from './score-story.mjs';
+
 const W=1920,H=1080, TAU=Math.PI*2;
-const ink='#101b22', paper='#efe8d8', gold='#dfb579', jade='#96c9bb', mist='#a9bcb9';
+const paper='#efe8d8', gold='#dfb579', mist='#a9bcb9';
 const display='Georgia, "Times New Roman", serif', song='"SimSun","Songti SC",serif';
 const literary='"STKaiti","KaiTi","SimSun",serif', ui='"Segoe UI","Microsoft YaHei",sans-serif';
 const mono='"Consolas","SFMono-Regular",monospace';
@@ -26,22 +27,6 @@ function ground(){
   for(let j=0;j<31000;j++){const p=r();c.fillStyle=p>.52?'rgba(177,180,152,'+(r()*.06)+')':'rgba(2,8,12,'+(r()*.13)+')';c.fillRect(r()*W,r()*H,.4+r()*1.5,.3+r()*1.45)}
   return o;
 }
-function paperSurface(w,h){
-  const o=el(w,h),c=o.getContext('2d'),r=random(71636);
-  c.fillStyle=grad(c,0,0,w,h,[[0,'#d5cbb1'],[.35,'#e4d8bd'],[.72,'#d7cbb1'],[1,'#c6bda4']]);c.fillRect(0,0,w,h);
-  for(let n=0;n<55;n++){const x=r()*w,y=r()*h,rad=8+r()*125,g=c.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,'rgba(104,87,52,'+(r()*.036)+')');g.addColorStop(1,'rgba(104,87,52,0)');c.fillStyle=g;c.fillRect(x-rad,y-rad,2*rad,2*rad)}
-  for(let n=0;n<24000;n++){const x=r()*w,y=r()*h;
-    const a=r();c.strokeStyle=a>.55?'rgba(85,81,63,'+(.02+r()*.055)+')':'rgba(251,243,209,'+(.04+r()*.2)+')';
-    c.lineWidth=.35+r()*.64;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+2+r()*6,y+r()*1.9,x+3+r()*13,y+2.7*r()-1.3);c.stroke();}
-  return o;
-}
-function paperLeaf(c,ox,oy,w,h,angle,contents){
-  c.save();c.translate(ox,oy);c.rotate(angle);
-  for(let k=4;k>=1;k--){c.fillStyle='rgba(0,5,8,'+(.04+.06*(5-k))+')';c.fillRect(3*k,4*k,w,h)}
-  c.drawImage(art.paper,0,0,w,h);
-  c.strokeStyle='rgba(245,231,199,.72)';c.lineWidth=1.25;c.strokeRect(.7,.7,w-1.4,h-1.4);
-  contents();c.restore();
-}
 function heading(c,a,b){
   rule(c,150,104,190,104,gold,1.65);
   type(c,a,207,111,24,mist,ui);
@@ -51,139 +36,6 @@ function heading(c,a,b){
 }
 function notes(c,top,bottom,x,y,scale=1){
   type(c,top,x,y,Math.round(27*scale),mist,ui);type(c,bottom,x,y+Math.round(35*scale),Math.round(25*scale),'#94a7a5',ui)
-}
-const cols=['伯牙鼓琴鍾子期聽之','方鼓琴而志在太山','鍾子期曰善哉乎鼓琴','巍巍乎若太山','少選之間而志在流水','鍾子期又曰善哉乎鼓琴','湯湯乎若流水'];
-function quotationLeaf(c,t){
-  const xs=lerp(1114,1055,ease(t,215,228)),y=lerp(163,154,ease(t,217,241));
-  paperLeaf(c,xs,y,662,575,lerp(.019,-.012,ease(t,216,246)),()=>{
-    type(c,'呂氏春秋',39,65,38,'#333d38',song);
-    type(c,'本味',613,64,28,'#585d50',song,'right');
-    rule(c,35,85,623,85,'rgba(54,65,53,.52)');
-    for(let col=0;col<cols.length;col++){
-      const x=590-col*81, startY=144;
-      const selected=col===6,highlight=selected?ease(t,231,235.5):0;
-      if(selected){
-        layer(c,highlight,()=>{
-          c.fillStyle='rgba(170,100,58,.11)';c.fillRect(x-22,startY-32,46,83);
-          rule(c,x-29,startY-31,x-29,startY+52,'#99683d',2.4)
-        });
-      }
-      for(let k=0;k<cols[col].length;k++)
-        type(c,cols[col][k],x,startY+37.5*k,31,selected&&k<2&&highlight>.45?'#854a2d':'#394039',song,'center');
-    }
-    rule(c,35,510,623,510,'rgba(54,65,53,.48)');
-    type(c,'Typeset excerpt',38,548,22,'#454b41',ui);type(c,'引文排印',620,548,22,'#454b41',ui,'right');
-  });
-}
-function legend(c,t){
-  const leaving=ease(t,246.6,247.45);
-  layer(c,(1-leaving)*ease(t,215,216.7),()=>{
-    heading(c,'A listener in an early text','古书里的听者');
-    const intro=1-ease(t,229.8,230.63);
-    layer(c,intro,()=>{
-      type(c,'Who heard the water?',150,254,70,paper,display);
-      type(c,'谁听出了流水？',152,313,44,'#c8c5b5',song);
-      const cursor=ease(t,217,226);
-      rule(c,155,527,155+623*cursor,527,'rgba(146,192,181,.82)',2);
-      for(const [x,name,roman,sub,a] of [[154,'伯牙','Boya','Qin player  /  弹琴者',ease(t,216,218.7)],[590,'钟子期','Zhong Ziqi','Listener  /  听琴人',ease(t,220.5,224)]]){
-        layer(c,a,()=>{c.fillStyle=jade;c.beginPath();c.arc(x+5,527,5,0,TAU);c.fill();
-          type(c,name,x,482,60,paper,song);type(c,roman,x,577,38,gold,display);type(c,sub,x,621,26,mist,ui)});
-      }
-    });
-    const quote=ease(t,230.68,231.65);
-    layer(c,quote,()=>{
-      type(c,'钟子期听到的水',151,235,36,'#bacec1',song);
-      type(c,'What Zhong Ziqi heard',152,281,34,mist,display);
-      const a=ease(t,231,235.4);
-      type(c,'汤汤',148,492,150,gold,literary);
-      type(c,'乎若流水',465,481,89,paper,literary);
-      rule(c,152,518,152+294*a,518,gold,2);
-      type(c,'“Vast and surging, like flowing water.”',152,600,43,paper,display);
-      type(c,'《吕氏春秋·本味》',152,690,29,mist,ui);
-      type(c,'Annals of Lü Buwei · Benwei',152,729,27,mist,ui);
-    });
-    quotationLeaf(c,t);
-  });
-}
-function calligraphyHandoff(c,t){
-  const a=window(t,247.46,248.45,270.42,271.20);if(!a)return;
-  layer(c,a,()=>{
-    heading(c,'From a story to a score','从故事到琴谱');
-    const lift=ease(t,253.0,265);
-    const x=lerp(1287,1300,lift),y=lerp(493,481,lift);
-    for(let j=0;j<9;j++){const off=j*13,exp=ease(t,247+j*.25,255+j*.15);
-      const start=948+j*8,stop=1698-j*9;
-      rule(c,start,y+77+off,lerp(start,stop,exp),y+77+off-j*1.2,'rgba(132,166,154,'+(.18*(1-j/10))+')',.8)}
-    type(c,'流水',x,y,lerp(166,218,lift),paper,literary,'center');
-    type(c,'Flowing Streams',x,y+149,49,gold,display,'center');
-    const stage=1-ease(t,259.1,259.95);
-    layer(c,stage,()=>{type(c,'What did Boya play?',150,327,68,paper,display);
-      type(c,'伯牙当时怎样弹？',151,391,45,'#c7c5b5',song);
-      notes(c,'A listener’s words','一位听者的回应',152,580)});
-    layer(c,ease(t,260.0,260.9),()=>{type(c,'The title in a score',150,327,67,paper,display);
-      type(c,'谱中留下的曲名',151,390,46,'#c7c5b5',song);
-      notes(c,'Qin tablature','古琴减字谱',152,580)});
-  });
-}
-function leafSpine(c,x,y,w,h,depth){
-  for(let j=depth;j>0;j--){c.fillStyle=(j%3===0)?'#a59c85':j%2?'#c6bca1':'#dfd4b7';c.fillRect(x+j*2.2,y+j*1.3,w,h)}
-}
-function scoreLeaf(c,t,isQing){
-  const arrival=ease(t,isQing?294:269.3,isQing?299:274);
-  const dx=lerp(67,0,arrival),angle=lerp(.018,-.008,arrival);
-  const x=1008+dx, y=174+10*Math.sin((t-269)*.027);
-  c.save();c.translate(x,y);c.rotate(angle);leafSpine(c,2,4,667,563,6);c.restore();
-  paperLeaf(c,x,y,667,563,angle,()=>{
-    type(c,'Score title',36,53,23,'#4d5a50',ui);
-    type(c,'题名排印',630,53,22,'#4d5a50',ui,'right');rule(c,37,72,628,72,'rgba(73,77,57,.6)');
-    const book=isQing?'天聞閣琴譜':'神奇秘譜';
-    c.fillStyle='#354c46';c.fillRect(551,89,63,344);
-    Array.from(book).forEach((ch,i)=>type(c,ch,582,138+i*58,39,'#efe3c9',song,'center'));
-    type(c,'流',319,244,127,'#2e3731',literary,'center');type(c,'水',319,383,127,'#2e3731',literary,'center');
-    // Modern editorial caption on the leaf, deliberately separate from its historical title.
-    rule(c,37,463,628,463,'rgba(73,77,57,.55)');
-    type(c,isQing?'Tianwenge Qinpu':'Shenqi Mipu',37,515,33,'#35433a',display);
-    type(c,isQing?'1876':'1425',624,515,27,'#4d5a50',mono,'right');
-  })
-}
-function scores(c,t){
-  const opacity=window(t,271.21,272.3,307.3,308.45);if(!opacity)return;
-  layer(c,opacity,()=>{
-    heading(c,'In the qin handbooks','琴谱里的《流水》');
-    const q=ease(t,287.05,287.95);
-    layer(c,1-ease(t,286.10,287.0),()=>{
-      const n=ease(t,271,274.8);type(c,'1425',145,369,146,gold,display);
-      type(c,'明 ·《神奇秘谱》',151,457,56,paper,song);type(c,'Shenqi Mipu',154,528,54,paper,display);
-      rule(c,155,587,155+618*n,587,'rgba(216,184,134,.53)',1.4);
-      const reading=ease(t,279.6,281.25);
-      layer(c,1-reading,()=>notes(c,'The piece is already named here.','《流水》的曲名已见于此。',154,654));
-      layer(c,reading,()=>{
-        // These are the three types of information described by the narrator.
-        const labels=[['Position','指位'],['String','弦序'],['Stroke','拨法']];
-        for(let n=0;n<3;n++)layer(c,ease(t,279.7+n*1.2,281+n*1.2),()=>{
-          const px=154+n*206;type(c,labels[n][0],px,651,33,paper,display);type(c,labels[n][1],px,694,30,mist,song);
-          if(n<2)rule(c,px+168,624,px+168,702,'rgba(188,184,152,.38)');
-        })
-      });
-    });
-    layer(c,q,()=>{
-      // Zhang appears before the dated book. The book's 1876 date enters with its VO cue.
-      const half=ease(t,296.7,297.75);
-      layer(c,1-ease(t,295.78,296.63),()=>{
-        type(c,'张孔山',145,397,104,paper,literary);type(c,'Zhang Kongshan',153,482,61,gold,display);
-        notes(c,'Sichuan qin tradition','川派古琴传承',154,626);
-      });
-      layer(c,half,()=>{
-        type(c,'1876',145,369,146,gold,display);type(c,'清 ·《天闻阁琴谱》',151,456,54,paper,song);
-        type(c,'Tianwenge Qinpu',154,527,52,paper,display);rule(c,155,587,782,587,'rgba(216,184,134,.53)',1.4);
-        notes(c,'Section six · the extended sweeps','第六段 · 展开的滚拂',154,654)
-      });
-    });
-    // Turn the catalogue leaf around its spine. Different titles never occupy the same ink.
-    const flip=ease(t,295.72,297.55);
-    c.save();c.translate(1007,0);c.scale(Math.max(.012,Math.abs(Math.cos(flip*Math.PI))),1);
-    c.translate(-1007,0);scoreLeaf(c,t,flip>.5);c.restore();
-  });
 }
 function wavePath(data,x,y,w,h){
   const p=new Path2D();if(!data?.length)return p;
@@ -250,10 +102,12 @@ function credit(c,t){
   });
 }
 function lerpColor(a,b,v){const c=k=>Math.round(lerp(parseInt(a.slice(k,k+2),16),parseInt(b.slice(k,k+2),16),v));return 'rgb('+[1,3,5].map(c).join(',')+')'}
-export async function prepareHistory(){if(!art.bg){art.bg=ground();art.paper=paperSurface(670,580)}}
+export async function prepareHistory(){if(!art.bg)art.bg=ground()}
 export function history(c,t,shared){
+  if(t<260){boyaStory(c,t);return}
+  if(t<308){scoreStory(c,t);return}
   if(!art.bg)prepareHistory();c.save();c.drawImage(art.bg,0,0);
-  legend(c,t);calligraphyHandoff(c,t);scores(c,t);listening(c,t,shared);credit(c,t);
+  listening(c,t,shared);credit(c,t);
   // Clear the archive row before the listener's new vantage point appears.
   layer(c,ease(t,353.1,355),()=>{c.fillStyle='#0b171e';c.fillRect(0,0,W,H)});
   c.restore();

@@ -8,82 +8,82 @@
   "speech": [
     {
       "id": "story",
-      "start": 215.65,
-      "end": 221.577,
-      "en": "Long before this recording, there was a story about a musician and the person who understood him.",
-      "zh": "早在这段录音出现之前，就有一个琴家与知音的故事。",
+      "start": 215.5,
+      "end": 221.876,
+      "en": "Picture the scene. Boya plucks a string. Across from him, Zhong Ziqi listens.",
+      "zh": "想象一下。伯牙拨响一根琴弦。对面坐着钟子期，正侧耳听。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "boya",
-      "start": 224,
-      "end": 230.592,
-      "en": "An old account tells the story, the Annals of Lü Buwei. At his qin, Boya is thinking of running water.",
-      "zh": "古书《吕氏春秋》记着这个故事。伯牙抚琴，心里想到了流水。",
+      "start": 225.8,
+      "end": 231.197,
+      "en": "As the tune turns, Boya pictures a river. Can the man across from him hear it?",
+      "zh": "曲调一转，伯牙心里想到了流水。对面的人，能听出来吗？",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "ziqi",
-      "start": 231,
-      "end": 239.466,
-      "en": "His listener, Zhong Ziqi, answers, “Vast and surging, like flowing water.”",
-      "zh": "听琴的钟子期答道：“汤汤乎若流水。”",
+      "start": 233.25,
+      "end": 238.936,
+      "en": "Then comes the answer: “Vast and surging, like flowing water.” A great rush of water.",
+      "zh": "钟子期开口了：“汤汤乎若流水。”好一股浩荡的水势。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "recognition",
-      "start": 241.05,
-      "end": 246.076,
-      "en": "He even catches the force of the water. The player knows he has been understood.",
-      "zh": "连水势的浩大都听出来了。伯牙知道，对面这个人听懂了。",
+      "start": 242.0,
+      "end": 246.929,
+      "en": "For a moment, two men share one river. A few notes carried it between them.",
+      "zh": "这一刻，两人心里有了同一条河。几声琴音，让两个人心意相通。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "old_rolls",
-      "start": 247.7,
-      "end": 251.222,
-      "en": "Were those the very same sweeping strokes that Boya played?",
-      "zh": "伯牙当年弹的，就是刚才这几下滚拂吗？",
+      "start": 248.0,
+      "end": 252.33,
+      "en": "But look back at those hands. Which finger set that river moving?",
+      "zh": "再看那双手。是哪根手指，让这条河流动起来？",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "what_survives",
-      "start": 254.8,
-      "end": 263.154,
-      "en": "The story preserves what one listener said. To trace what a player's hands did, we need a different kind of evidence: a score.",
-      "zh": "古书记下了听琴者说的话。要追查演奏者双手怎样动作，就得看另一类证据：琴谱。",
+      "start": 254.15,
+      "end": 262.714,
+      "en": "The Annals of Lü Buwei keeps the listener’s words. The sound itself is gone. To follow a player’s fingers, follow the ink.",
+      "zh": "《吕氏春秋》留下了听者的话。那一刻的琴声已经消散。想追到琴人的手指，就顺着纸上的墨迹走。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "first_score",
-      "start": 271.35,
-      "end": 277.358,
-      "en": "In 1425, Flowing Streams appears in a collection called the Shenqi Mipu.",
-      "zh": "1425年刊行的《神奇秘谱》，已经收有《流水》。",
+      "start": 271.1,
+      "end": 277.65,
+      "en": "1425. Open the pages of Shenqi Mipu. There it is: Flowing Streams.",
+      "zh": "一四二五年。翻开《神奇秘谱》。《流水》两个字，已经在这里了。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "hands_score",
-      "start": 280.05,
-      "end": 285.88,
-      "en": "The tablature shows where to place a finger, which string to sound, and how to set it ringing.",
-      "zh": "琴谱会告诉演奏者手指落在哪里，拨哪根弦，又怎样让它响起来。",
+      "start": 279.95,
+      "end": 285.64,
+      "en": "A finger lands here. This string answers. The signs tell the hands how to move.",
+      "zh": "手指落在这里，这根弦应声而响。这些谱字，指给琴人的手下一步怎么走。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "zhang",
-      "start": 287.3,
-      "end": 295.736,
-      "en": "Four centuries later, a much longer sixth section emerged in Sichuan. The musician who passed it down was Zhang Kongshan.",
-      "zh": "四百多年后，四川传出一个大幅扩展第六段的版本。传下这一版本的琴家，名叫张孔山。",
+      "start": 287.15,
+      "end": 294.717,
+      "en": "Four centuries later, the trail leads to Sichuan. Zhang Kongshan passes down a much longer sixth section.",
+      "zh": "顺着线索走过四百年，到了四川。张孔山传下的版本里，第六段的急流长得多了。",
       "duration_fit_ratio": 0.94
     },
     {
       "id": "later_score",
-      "start": 297,
-      "end": 307.09,
-      "en": "In 1876, his version appeared in a collection called the Tianwenge Qinpu. Listen to the rush of strings late in that sixth section.",
-      "zh": "1876年刊行的《天闻阁琴谱》保存了这个版本。听听第六段后半，那阵急促的琴声。",
+      "start": 297.0,
+      "end": 305.659,
+      "en": "1876. Tianwenge Qinpu puts those sweeping strokes on paper. What does all that ink sound like? Listen.",
+      "zh": "一八七六年。《天闻阁琴谱》把这连串滚拂留在纸上。这么多墨迹，听起来是什么声音？听。",
       "duration_fit_ratio": 0.94
     },
     {
@@ -297,94 +297,112 @@
   ],
   "captions": [
     {
-      "start": 215.65,
-      "end": 221.577,
-      "en": "Long before this recording, there was a story about a musician and the person who understood him.",
-      "zh": "早在这段录音出现之前，就有一个琴家与知音的故事。"
+      "start": 215.5,
+      "end": 218.675,
+      "en": "Picture the scene. Boya plucks a string.",
+      "zh": "想象一下。伯牙拨响一根琴弦。"
     },
     {
-      "start": 224,
-      "end": 227.5,
-      "en": "An old account tells the story, the Annals of Lü Buwei.",
-      "zh": "古书《吕氏春秋》记着这个故事。"
+      "start": 218.675,
+      "end": 221.876,
+      "en": "Across from him, Zhong Ziqi listens.",
+      "zh": "对面坐着钟子期，正侧耳听。"
     },
     {
-      "start": 227.5,
-      "end": 230.592,
-      "en": "At his qin, Boya is thinking of running water.",
-      "zh": "伯牙抚琴，心里想到了流水。"
+      "start": 225.8,
+      "end": 228.851,
+      "en": "As the tune turns, Boya pictures a river.",
+      "zh": "曲调一转，伯牙心里想到了流水。"
     },
     {
-      "start": 231,
-      "end": 239.466,
-      "en": "His listener, Zhong Ziqi, answers, “Vast and surging, like flowing water.”",
-      "zh": "听琴的钟子期答道：“汤汤乎若流水。”"
+      "start": 228.851,
+      "end": 231.197,
+      "en": "Can the man across from him hear it?",
+      "zh": "对面的人，能听出来吗？"
     },
     {
-      "start": 241.05,
-      "end": 246.076,
-      "en": "He even catches the force of the water. The player knows he has been understood.",
-      "zh": "连水势的浩大都听出来了。伯牙知道，对面这个人听懂了。"
+      "start": 233.25,
+      "end": 237.364,
+      "en": "Then comes the answer: “Vast and surging, like flowing water.”",
+      "zh": "钟子期开口了：“汤汤乎若流水。”"
     },
     {
-      "start": 247.7,
-      "end": 251.222,
-      "en": "Were those the very same sweeping strokes that Boya played?",
-      "zh": "伯牙当年弹的，就是刚才这几下滚拂吗？"
+      "start": 237.364,
+      "end": 238.936,
+      "en": "A great rush of water.",
+      "zh": "好一股浩荡的水势。"
     },
     {
-      "start": 254.8,
-      "end": 257.891,
-      "en": "The story preserves what one listener said.",
-      "zh": "古书记下了听琴者说的话。"
+      "start": 242.0,
+      "end": 246.929,
+      "en": "For a moment, two men share one river. A few notes carried it between them.",
+      "zh": "这一刻，两人心里有了同一条河。几声琴音，让两个人心意相通。"
     },
     {
-      "start": 257.891,
-      "end": 263.154,
-      "en": "To trace what a player's hands did, we need a different kind of evidence: a score.",
-      "zh": "要追查演奏者双手怎样动作，就得看另一类证据：琴谱。"
+      "start": 248.0,
+      "end": 252.33,
+      "en": "But look back at those hands. Which finger set that river moving?",
+      "zh": "再看那双手。是哪根手指，让这条河流动起来？"
     },
     {
-      "start": 271.35,
-      "end": 277.358,
-      "en": "In 1425, Flowing Streams appears in a collection called the Shenqi Mipu.",
-      "zh": "1425年刊行的《神奇秘谱》，已经收有《流水》。"
+      "start": 254.15,
+      "end": 259.38,
+      "en": "The Annals of Lü Buwei keeps the listener’s words. The sound itself is gone.",
+      "zh": "《吕氏春秋》留下了听者的话。那一刻的琴声已经消散。"
     },
     {
-      "start": 280.05,
-      "end": 282.747,
-      "en": "The tablature shows where to place a finger,",
-      "zh": "琴谱会告诉演奏者手指落在哪里，"
+      "start": 259.38,
+      "end": 262.714,
+      "en": "To follow a player’s fingers, follow the ink.",
+      "zh": "想追到琴人的手指，就顺着纸上的墨迹走。"
     },
     {
-      "start": 282.747,
-      "end": 285.88,
-      "en": "which string to sound, and how to set it ringing.",
-      "zh": "拨哪根弦，又怎样让它响起来。"
+      "start": 271.1,
+      "end": 275.791,
+      "en": "1425. Open the pages of Shenqi Mipu.",
+      "zh": "一四二五年。翻开《神奇秘谱》。"
     },
     {
-      "start": 287.3,
-      "end": 292.474,
-      "en": "Four centuries later, a much longer sixth section emerged in Sichuan.",
-      "zh": "四百多年后，四川传出一个大幅扩展第六段的版本。"
+      "start": 275.791,
+      "end": 277.65,
+      "en": "There it is: Flowing Streams.",
+      "zh": "《流水》两个字，已经在这里了。"
     },
     {
-      "start": 292.474,
-      "end": 295.736,
-      "en": "The musician who passed it down was Zhang Kongshan.",
-      "zh": "传下这一版本的琴家，名叫张孔山。"
+      "start": 279.95,
+      "end": 283.254,
+      "en": "A finger lands here. This string answers.",
+      "zh": "手指落在这里，这根弦应声而响。"
     },
     {
-      "start": 297,
-      "end": 303.519,
-      "en": "In 1876, his version appeared in a collection called the Tianwenge Qinpu.",
-      "zh": "1876年刊行的《天闻阁琴谱》保存了这个版本。"
+      "start": 283.254,
+      "end": 285.64,
+      "en": "The signs tell the hands how to move.",
+      "zh": "这些谱字，指给琴人的手下一步怎么走。"
     },
     {
-      "start": 303.519,
-      "end": 307.09,
-      "en": "Listen to the rush of strings late in that sixth section.",
-      "zh": "听听第六段后半，那阵急促的琴声。"
+      "start": 287.15,
+      "end": 291.01,
+      "en": "Four centuries later, the trail leads to Sichuan.",
+      "zh": "顺着线索走过四百年，到了四川。"
+    },
+    {
+      "start": 291.01,
+      "end": 294.717,
+      "en": "Zhang Kongshan passes down a much longer sixth section.",
+      "zh": "张孔山传下的版本里，第六段的急流长得多了。"
+    },
+    {
+      "start": 297.0,
+      "end": 302.912,
+      "en": "1876. Tianwenge Qinpu puts those sweeping strokes on paper.",
+      "zh": "一八七六年。《天闻阁琴谱》把这连串滚拂留在纸上。"
+    },
+    {
+      "start": 302.912,
+      "end": 305.659,
+      "en": "What does all that ink sound like? Listen.",
+      "zh": "这么多墨迹，听起来是什么声音？听。"
     },
     {
       "start": 325.55,
@@ -648,931 +666,841 @@
   "utterances": [
     {
       "cue": "story",
-      "start": 215.65,
-      "end": 221.577,
+      "start": 215.5,
+      "end": 221.876,
       "voice": "en-US-BrianMultilingualNeural",
       "single_take": "story.mp3",
       "words": [
         {
-          "word": "Long",
-          "start": 215.65,
-          "end": 216.029
-        },
-        {
-          "word": "before",
-          "start": 216.043,
-          "end": 216.441
-        },
-        {
-          "word": "this",
-          "start": 216.454,
-          "end": 216.679
-        },
-        {
-          "word": "recording",
-          "start": 216.693,
-          "end": 217.369
-        },
-        {
-          "word": "there",
-          "start": 217.701,
-          "end": 217.86
-        },
-        {
-          "word": "was",
-          "start": 217.873,
-          "end": 218.019
-        },
-        {
-          "word": "a",
-          "start": 218.032,
-          "end": 218.099
-        },
-        {
-          "word": "story",
-          "start": 218.112,
-          "end": 218.656
-        },
-        {
-          "word": "about",
-          "start": 218.669,
-          "end": 219.001
-        },
-        {
-          "word": "a",
-          "start": 219.014,
-          "end": 219.054
-        },
-        {
-          "word": "musician",
-          "start": 219.067,
-          "end": 219.77
-        },
-        {
-          "word": "and",
-          "start": 219.797,
-          "end": 219.943
+          "word": "Picture",
+          "start": 215.5,
+          "end": 215.837
         },
         {
           "word": "the",
-          "start": 219.956,
-          "end": 220.049
+          "start": 215.85,
+          "end": 215.956
         },
         {
-          "word": "person",
-          "start": 220.062,
-          "end": 220.433
+          "word": "scene",
+          "start": 215.969,
+          "end": 216.487
         },
         {
-          "word": "who",
-          "start": 220.447,
-          "end": 220.646
+          "word": "伯牙",
+          "start": 216.911,
+          "end": 217.256
         },
         {
-          "word": "understood",
-          "start": 220.659,
-          "end": 221.163
+          "word": "plucks",
+          "start": 217.256,
+          "end": 217.64
+        },
+        {
+          "word": "a",
+          "start": 217.654,
+          "end": 217.707
+        },
+        {
+          "word": "string",
+          "start": 217.72,
+          "end": 218.25
+        },
+        {
+          "word": "Across",
+          "start": 218.675,
+          "end": 219.112
+        },
+        {
+          "word": "from",
+          "start": 219.126,
+          "end": 219.298
         },
         {
           "word": "him",
-          "start": 221.176,
-          "end": 221.481
+          "start": 219.311,
+          "end": 219.656
+        },
+        {
+          "word": "钟子期",
+          "start": 220.133,
+          "end": 220.916
+        },
+        {
+          "word": "listens",
+          "start": 221.022,
+          "end": 221.778
         }
       ]
     },
     {
       "cue": "boya",
-      "start": 224,
-      "end": 230.592,
+      "start": 225.8,
+      "end": 231.197,
       "voice": "en-US-BrianMultilingualNeural",
       "single_take": "boya.mp3",
       "words": [
         {
-          "word": "An",
-          "start": 224.0,
-          "end": 224.09
-        },
-        {
-          "word": "old",
-          "start": 224.103,
-          "end": 224.356
-        },
-        {
-          "word": "account",
-          "start": 224.369,
-          "end": 224.846
-        },
-        {
-          "word": "tells",
-          "start": 224.86,
-          "end": 225.284
+          "word": "As",
+          "start": 225.8,
+          "end": 225.922
         },
         {
           "word": "the",
-          "start": 225.298,
-          "end": 225.39
+          "start": 225.935,
+          "end": 226.041
         },
         {
-          "word": "story",
-          "start": 225.404,
-          "end": 226.014
+          "word": "tune",
+          "start": 226.054,
+          "end": 226.346
         },
         {
-          "word": "吕氏春秋",
-          "start": 226.027,
-          "end": 227.115
-        },
-        {
-          "word": "At",
-          "start": 227.5,
-          "end": 227.633
-        },
-        {
-          "word": "his",
-          "start": 227.646,
-          "end": 227.819
-        },
-        {
-          "word": "qin",
-          "start": 227.832,
-          "end": 228.296
+          "word": "turns",
+          "start": 226.359,
+          "end": 226.916
         },
         {
           "word": "伯牙",
-          "start": 228.309,
-          "end": 228.853
+          "start": 226.929,
+          "end": 227.327
         },
         {
-          "word": "is",
-          "start": 228.853,
-          "end": 229.092
+          "word": "pictures",
+          "start": 227.327,
+          "end": 227.817
         },
         {
-          "word": "thinking",
-          "start": 229.106,
-          "end": 229.49
+          "word": "a",
+          "start": 227.83,
+          "end": 227.91
         },
         {
-          "word": "of",
-          "start": 229.504,
-          "end": 229.676
+          "word": "river",
+          "start": 227.923,
+          "end": 228.427
         },
         {
-          "word": "running",
-          "start": 229.689,
-          "end": 229.994
+          "word": "Can",
+          "start": 228.851,
+          "end": 229.037
         },
         {
-          "word": "water",
-          "start": 230.008,
-          "end": 230.499
+          "word": "the",
+          "start": 229.05,
+          "end": 229.143
+        },
+        {
+          "word": "man",
+          "start": 229.156,
+          "end": 229.487
+        },
+        {
+          "word": "across",
+          "start": 229.5,
+          "end": 230.004
+        },
+        {
+          "word": "from",
+          "start": 230.017,
+          "end": 230.216
+        },
+        {
+          "word": "him",
+          "start": 230.229,
+          "end": 230.494
+        },
+        {
+          "word": "hear",
+          "start": 230.508,
+          "end": 230.826
+        },
+        {
+          "word": "it",
+          "start": 230.839,
+          "end": 231.104
         }
       ]
     },
     {
       "cue": "ziqi",
-      "start": 231,
-      "end": 239.466,
+      "start": 233.25,
+      "end": 238.936,
       "voice": "en-US-BrianMultilingualNeural",
       "single_take": "ziqi.mp3",
       "words": [
         {
-          "word": "His",
-          "start": 231.0,
-          "end": 231.202
+          "word": "Then",
+          "start": 233.25,
+          "end": 233.502
         },
         {
-          "word": "listener",
-          "start": 231.202,
-          "end": 231.773
+          "word": "comes",
+          "start": 233.515,
+          "end": 233.768
         },
         {
-          "word": "钟子期",
-          "start": 232.038,
-          "end": 232.875
+          "word": "the",
+          "start": 233.781,
+          "end": 233.861
         },
         {
-          "word": "answers",
-          "start": 233.273,
-          "end": 234.004
+          "word": "answer",
+          "start": 233.874,
+          "end": 234.418
         },
         {
           "word": "商商",
-          "start": 234.349,
-          "end": 234.973
+          "start": 234.829,
+          "end": 235.52
         },
         {
           "word": "乎",
-          "start": 234.973,
-          "end": 235.238
+          "start": 235.52,
+          "end": 235.812
         },
         {
           "word": "若",
-          "start": 235.252,
-          "end": 235.451
+          "start": 235.825,
+          "end": 236.011
         },
         {
           "word": "流水",
-          "start": 235.451,
-          "end": 236.088
+          "start": 236.011,
+          "end": 236.674
         },
         {
-          "word": "Vast",
-          "start": 236.885,
-          "end": 237.39
+          "word": "A",
+          "start": 237.364,
+          "end": 237.457
         },
         {
-          "word": "and",
-          "start": 237.403,
-          "end": 237.509
+          "word": "great",
+          "start": 237.471,
+          "end": 237.842
         },
         {
-          "word": "surging",
-          "start": 237.522,
-          "end": 238.16
+          "word": "rush",
+          "start": 237.856,
+          "end": 238.174
         },
         {
-          "word": "like",
-          "start": 238.173,
-          "end": 238.412
-        },
-        {
-          "word": "flowing",
-          "start": 238.425,
-          "end": 238.863
+          "word": "of",
+          "start": 238.187,
+          "end": 238.307
         },
         {
           "word": "water",
-          "start": 238.877,
-          "end": 239.368
+          "start": 238.32,
+          "end": 238.838
         }
       ]
     },
     {
       "cue": "recognition",
-      "start": 241.05,
-      "end": 246.076,
+      "start": 242.0,
+      "end": 246.929,
       "voice": "en-US-BrianMultilingualNeural",
       "single_take": "recognition.mp3",
       "words": [
         {
-          "word": "He",
-          "start": 241.05,
-          "end": 241.122
+          "word": "For",
+          "start": 242.0,
+          "end": 242.111
         },
         {
-          "word": "even",
-          "start": 241.135,
-          "end": 241.453
+          "word": "a",
+          "start": 242.125,
+          "end": 242.164
         },
         {
-          "word": "catches",
-          "start": 241.466,
-          "end": 242.049
+          "word": "moment",
+          "start": 242.178,
+          "end": 242.668
         },
         {
-          "word": "the",
-          "start": 242.063,
-          "end": 242.182
+          "word": "two",
+          "start": 242.694,
+          "end": 242.906
         },
         {
-          "word": "force",
-          "start": 242.195,
-          "end": 242.606
+          "word": "men",
+          "start": 242.92,
+          "end": 243.171
         },
         {
-          "word": "of",
-          "start": 242.619,
-          "end": 242.725
+          "word": "share",
+          "start": 243.185,
+          "end": 243.595
         },
         {
-          "word": "the",
-          "start": 242.738,
-          "end": 242.844
+          "word": "one",
+          "start": 243.609,
+          "end": 243.887
         },
         {
-          "word": "water",
-          "start": 242.858,
-          "end": 243.361
+          "word": "river",
+          "start": 243.9,
+          "end": 244.364
         },
         {
-          "word": "The",
-          "start": 243.759,
-          "end": 243.825
+          "word": "A",
+          "start": 244.748,
+          "end": 244.814
         },
         {
-          "word": "player",
-          "start": 243.838,
-          "end": 244.21
+          "word": "few",
+          "start": 244.828,
+          "end": 245.079
         },
         {
-          "word": "knows",
-          "start": 244.223,
-          "end": 244.634
+          "word": "notes",
+          "start": 245.093,
+          "end": 245.503
         },
         {
-          "word": "he",
-          "start": 244.647,
-          "end": 244.846
+          "word": "carried",
+          "start": 245.517,
+          "end": 245.914
         },
         {
-          "word": "has",
-          "start": 244.859,
-          "end": 245.031
+          "word": "it",
+          "start": 245.927,
+          "end": 246.06
         },
         {
-          "word": "been",
-          "start": 245.045,
-          "end": 245.217
+          "word": "between",
+          "start": 246.073,
+          "end": 246.497
         },
         {
-          "word": "understood",
-          "start": 245.23,
-          "end": 246.039
+          "word": "them",
+          "start": 246.51,
+          "end": 246.828
         }
       ]
     },
     {
       "cue": "old_rolls",
-      "start": 247.7,
-      "end": 251.222,
+      "start": 248.0,
+      "end": 252.33,
       "voice": "en-US-BrianMultilingualNeural",
       "single_take": "old_rolls.mp3",
       "words": [
         {
-          "word": "Were",
-          "start": 247.7,
-          "end": 247.843
+          "word": "But",
+          "start": 248.0,
+          "end": 248.13
+        },
+        {
+          "word": "look",
+          "start": 248.143,
+          "end": 248.368
+        },
+        {
+          "word": "back",
+          "start": 248.382,
+          "end": 248.673
+        },
+        {
+          "word": "at",
+          "start": 248.686,
+          "end": 248.779
         },
         {
           "word": "those",
-          "start": 247.856,
-          "end": 248.174
+          "start": 248.792,
+          "end": 249.018
         },
         {
-          "word": "the",
-          "start": 248.187,
-          "end": 248.293
+          "word": "hands",
+          "start": 249.031,
+          "end": 249.587
         },
         {
-          "word": "very",
-          "start": 248.306,
-          "end": 248.624
+          "word": "Which",
+          "start": 250.025,
+          "end": 250.276
         },
         {
-          "word": "same",
-          "start": 248.637,
-          "end": 248.968
+          "word": "finger",
+          "start": 250.29,
+          "end": 250.687
         },
         {
-          "word": "sweeping",
-          "start": 248.982,
-          "end": 249.511
-        },
-        {
-          "word": "strokes",
-          "start": 249.525,
-          "end": 250.028
+          "word": "set",
+          "start": 250.7,
+          "end": 251.058
         },
         {
           "word": "that",
-          "start": 250.041,
-          "end": 250.226
+          "start": 251.071,
+          "end": 251.349
         },
         {
-          "word": "伯牙",
-          "start": 250.226,
-          "end": 250.61
+          "word": "river",
+          "start": 251.363,
+          "end": 251.667
         },
         {
-          "word": "played",
-          "start": 250.623,
-          "end": 251.14
+          "word": "moving",
+          "start": 251.681,
+          "end": 252.224
         }
       ]
     },
     {
       "cue": "what_survives",
-      "start": 254.8,
-      "end": 263.154,
+      "start": 254.15,
+      "end": 262.714,
       "voice": "en-US-BrianMultilingualNeural",
       "single_take": "what_survives.mp3",
       "words": [
         {
+          "word": "吕氏春秋",
+          "start": 254.15,
+          "end": 255.159
+        },
+        {
+          "word": "keeps",
+          "start": 255.278,
+          "end": 255.61
+        },
+        {
+          "word": "the",
+          "start": 255.623,
+          "end": 255.743
+        },
+        {
+          "word": "listener’s",
+          "start": 255.756,
+          "end": 256.247
+        },
+        {
+          "word": "words",
+          "start": 256.261,
+          "end": 256.884
+        },
+        {
           "word": "The",
-          "start": 254.8,
-          "end": 254.85
+          "start": 257.296,
+          "end": 257.362
         },
         {
-          "word": "story",
-          "start": 254.864,
-          "end": 255.328
+          "word": "sound",
+          "start": 257.376,
+          "end": 257.774
         },
         {
-          "word": "preserves",
-          "start": 255.342,
-          "end": 256.006
+          "word": "itself",
+          "start": 257.787,
+          "end": 258.305
         },
         {
-          "word": "what",
-          "start": 256.019,
-          "end": 256.271
+          "word": "is",
+          "start": 258.318,
+          "end": 258.491
         },
         {
-          "word": "one",
-          "start": 256.284,
-          "end": 256.576
-        },
-        {
-          "word": "listener",
-          "start": 256.59,
-          "end": 257.001
-        },
-        {
-          "word": "said",
-          "start": 257.015,
-          "end": 257.466
+          "word": "gone",
+          "start": 258.504,
+          "end": 258.995
         },
         {
           "word": "To",
-          "start": 257.891,
-          "end": 257.984
+          "start": 259.38,
+          "end": 259.473
         },
         {
-          "word": "trace",
-          "start": 257.997,
-          "end": 258.449
-        },
-        {
-          "word": "what",
-          "start": 258.462,
-          "end": 258.621
+          "word": "follow",
+          "start": 259.486,
+          "end": 259.964
         },
         {
           "word": "a",
-          "start": 258.634,
-          "end": 258.701
+          "start": 259.977,
+          "end": 260.057
         },
         {
-          "word": "player's",
-          "start": 258.714,
-          "end": 259.112
+          "word": "player’s",
+          "start": 260.07,
+          "end": 260.521
         },
         {
-          "word": "hands",
-          "start": 259.126,
-          "end": 259.537
+          "word": "fingers",
+          "start": 260.535,
+          "end": 261.172
         },
         {
-          "word": "did",
-          "start": 259.551,
-          "end": 259.896
+          "word": "follow",
+          "start": 261.583,
+          "end": 262.048
         },
         {
-          "word": "we",
-          "start": 259.922,
-          "end": 260.068
+          "word": "the",
+          "start": 262.061,
+          "end": 262.141
         },
         {
-          "word": "need",
-          "start": 260.082,
-          "end": 260.307
-        },
-        {
-          "word": "a",
-          "start": 260.321,
-          "end": 260.414
-        },
-        {
-          "word": "different",
-          "start": 260.427,
-          "end": 260.799
-        },
-        {
-          "word": "kind",
-          "start": 260.812,
-          "end": 261.024
-        },
-        {
-          "word": "of",
-          "start": 261.038,
-          "end": 261.117
-        },
-        {
-          "word": "evidence",
-          "start": 261.13,
-          "end": 261.821
-        },
-        {
-          "word": "a",
-          "start": 262.352,
-          "end": 262.458
-        },
-        {
-          "word": "score",
-          "start": 262.471,
-          "end": 263.056
+          "word": "ink",
+          "start": 262.154,
+          "end": 262.659
         }
       ]
     },
     {
       "cue": "first_score",
-      "start": 271.35,
-      "end": 277.358,
+      "start": 271.1,
+      "end": 277.65,
       "voice": "en-US-BrianMultilingualNeural",
       "single_take": "first_score.mp3",
       "words": [
         {
-          "word": "In",
-          "start": 271.35,
-          "end": 271.456
-        },
-        {
-          "word": "fourteen",
-          "start": 271.469,
-          "end": 272.0
+          "word": "Fourteen",
+          "start": 271.1,
+          "end": 271.727
         },
         {
           "word": "twenty-five",
-          "start": 272.013,
-          "end": 272.863
+          "start": 271.74,
+          "end": 272.603
         },
         {
-          "word": "Flowing",
-          "start": 273.34,
-          "end": 273.805
+          "word": "Open",
+          "start": 273.028,
+          "end": 273.361
         },
         {
-          "word": "Streams",
-          "start": 273.818,
-          "end": 274.336
+          "word": "the",
+          "start": 273.374,
+          "end": 273.467
         },
         {
-          "word": "appears",
-          "start": 274.349,
-          "end": 274.933
+          "word": "pages",
+          "start": 273.48,
+          "end": 274.118
         },
         {
-          "word": "in",
-          "start": 274.946,
-          "end": 275.105
-        },
-        {
-          "word": "a",
-          "start": 275.119,
-          "end": 275.185
-        },
-        {
-          "word": "collection",
-          "start": 275.198,
-          "end": 275.769
-        },
-        {
-          "word": "called",
-          "start": 275.782,
-          "end": 276.114
+          "word": "of",
+          "start": 274.131,
+          "end": 274.264
         },
         {
           "word": "神奇",
-          "start": 276.114,
-          "end": 276.671
+          "start": 274.277,
+          "end": 274.782
         },
         {
           "word": "秘谱",
-          "start": 276.684,
-          "end": 277.255
+          "start": 274.795,
+          "end": 275.393
+        },
+        {
+          "word": "There",
+          "start": 275.791,
+          "end": 276.017
+        },
+        {
+          "word": "it",
+          "start": 276.03,
+          "end": 276.136
+        },
+        {
+          "word": "is",
+          "start": 276.15,
+          "end": 276.429
+        },
+        {
+          "word": "Flowing",
+          "start": 276.442,
+          "end": 276.893
+        },
+        {
+          "word": "Streams",
+          "start": 276.907,
+          "end": 277.557
         }
       ]
     },
     {
       "cue": "hands_score",
-      "start": 280.05,
-      "end": 285.88,
+      "start": 279.95,
+      "end": 285.64,
       "voice": "en-US-BrianMultilingualNeural",
       "single_take": "hands_score.mp3",
       "words": [
         {
-          "word": "The",
-          "start": 280.05,
-          "end": 280.106
-        },
-        {
-          "word": "tablature",
-          "start": 280.119,
-          "end": 280.663
-        },
-        {
-          "word": "shows",
-          "start": 280.677,
-          "end": 281.101
-        },
-        {
-          "word": "where",
-          "start": 281.115,
-          "end": 281.314
-        },
-        {
-          "word": "to",
-          "start": 281.327,
-          "end": 281.407
-        },
-        {
-          "word": "place",
-          "start": 281.42,
-          "end": 281.725
-        },
-        {
-          "word": "a",
-          "start": 281.738,
-          "end": 281.805
+          "word": "A",
+          "start": 279.95,
+          "end": 279.992
         },
         {
           "word": "finger",
-          "start": 281.818,
-          "end": 282.389
+          "start": 280.006,
+          "end": 280.377
         },
         {
-          "word": "which",
-          "start": 282.747,
-          "end": 283.0
+          "word": "lands",
+          "start": 280.39,
+          "end": 280.788
+        },
+        {
+          "word": "here",
+          "start": 280.801,
+          "end": 281.212
+        },
+        {
+          "word": "This",
+          "start": 281.61,
+          "end": 281.742
         },
         {
           "word": "string",
-          "start": 283.013,
-          "end": 283.331
+          "start": 281.756,
+          "end": 282.18
         },
         {
-          "word": "to",
-          "start": 283.345,
-          "end": 283.438
+          "word": "answers",
+          "start": 282.193,
+          "end": 282.843
         },
         {
-          "word": "sound",
-          "start": 283.451,
-          "end": 284.035
+          "word": "The",
+          "start": 283.254,
+          "end": 283.32
         },
         {
-          "word": "and",
-          "start": 284.46,
-          "end": 284.659
+          "word": "signs",
+          "start": 283.333,
+          "end": 283.837
+        },
+        {
+          "word": "tell",
+          "start": 283.85,
+          "end": 284.129
+        },
+        {
+          "word": "the",
+          "start": 284.142,
+          "end": 284.248
+        },
+        {
+          "word": "hands",
+          "start": 284.261,
+          "end": 284.699
         },
         {
           "word": "how",
-          "start": 284.672,
-          "end": 284.831
+          "start": 284.712,
+          "end": 284.898
         },
         {
           "word": "to",
-          "start": 284.845,
-          "end": 284.938
+          "start": 284.911,
+          "end": 285.004
         },
         {
-          "word": "set",
-          "start": 284.951,
-          "end": 285.177
-        },
-        {
-          "word": "it",
-          "start": 285.19,
-          "end": 285.336
-        },
-        {
-          "word": "ringing",
-          "start": 285.349,
-          "end": 285.8
+          "word": "move",
+          "start": 285.017,
+          "end": 285.547
         }
       ]
     },
     {
       "cue": "zhang",
-      "start": 287.3,
-      "end": 295.736,
+      "start": 287.15,
+      "end": 294.717,
       "voice": "en-US-BrianMultilingualNeural",
       "single_take": "zhang.mp3",
       "words": [
         {
           "word": "Four",
-          "start": 287.3,
-          "end": 287.401
+          "start": 287.15,
+          "end": 287.269
         },
         {
           "word": "centuries",
-          "start": 287.414,
-          "end": 287.945
+          "start": 287.283,
+          "end": 287.813
         },
         {
           "word": "later",
-          "start": 287.959,
-          "end": 288.45
+          "start": 287.827,
+          "end": 288.251
         },
         {
-          "word": "a",
-          "start": 288.875,
-          "end": 288.968
+          "word": "the",
+          "start": 288.742,
+          "end": 288.835
         },
         {
-          "word": "much",
-          "start": 288.981,
-          "end": 289.287
+          "word": "trail",
+          "start": 288.848,
+          "end": 289.365
         },
         {
-          "word": "longer",
-          "start": 289.3,
-          "end": 289.659
+          "word": "leads",
+          "start": 289.379,
+          "end": 289.75
         },
         {
-          "word": "sixth",
-          "start": 289.672,
-          "end": 290.07
-        },
-        {
-          "word": "section",
-          "start": 290.084,
-          "end": 290.588
-        },
-        {
-          "word": "emerged",
-          "start": 290.615,
-          "end": 291.199
-        },
-        {
-          "word": "in",
-          "start": 291.213,
-          "end": 291.372
+          "word": "to",
+          "start": 289.763,
+          "end": 289.896
         },
         {
           "word": "四川",
-          "start": 291.372,
-          "end": 292.049
+          "start": 289.896,
+          "end": 290.586
         },
         {
-          "word": "The",
-          "start": 292.474,
-          "end": 292.541
+          "word": "张",
+          "start": 291.01,
+          "end": 291.249
         },
         {
-          "word": "musician",
-          "start": 292.554,
-          "end": 293.178
+          "word": "孔山",
+          "start": 291.249,
+          "end": 291.74
         },
         {
-          "word": "who",
-          "start": 293.191,
-          "end": 293.364
-        },
-        {
-          "word": "passed",
-          "start": 293.377,
-          "end": 293.802
-        },
-        {
-          "word": "it",
-          "start": 293.816,
-          "end": 293.922
+          "word": "passes",
+          "start": 291.74,
+          "end": 292.337
         },
         {
           "word": "down",
-          "start": 293.935,
-          "end": 294.4
+          "start": 292.35,
+          "end": 292.722
         },
         {
-          "word": "was",
-          "start": 294.427,
-          "end": 294.666
+          "word": "a",
+          "start": 292.735,
+          "end": 292.815
         },
         {
-          "word": "张孔山",
-          "start": 294.666,
-          "end": 295.622
+          "word": "much",
+          "start": 292.828,
+          "end": 293.16
+        },
+        {
+          "word": "longer",
+          "start": 293.173,
+          "end": 293.558
+        },
+        {
+          "word": "sixth",
+          "start": 293.571,
+          "end": 294.022
+        },
+        {
+          "word": "section",
+          "start": 294.035,
+          "end": 294.606
         }
       ]
     },
     {
       "cue": "later_score",
-      "start": 297,
-      "end": 307.09,
+      "start": 297.0,
+      "end": 305.659,
       "voice": "en-US-BrianMultilingualNeural",
       "single_take": "later_score.mp3",
       "words": [
         {
-          "word": "In",
+          "word": "Eighteen",
           "start": 297.0,
-          "end": 297.106
-        },
-        {
-          "word": "eighteen",
-          "start": 297.119,
-          "end": 297.518
+          "end": 297.457
         },
         {
           "word": "seventy-six",
-          "start": 297.531,
-          "end": 298.527
+          "start": 297.47,
+          "end": 298.492
         },
         {
-          "word": "his",
-          "start": 298.686,
-          "end": 299.31
+          "word": "天闻",
+          "start": 298.917,
+          "end": 299.341
         },
         {
-          "word": "version",
-          "start": 299.323,
-          "end": 299.748
-        },
-        {
-          "word": "appeared",
-          "start": 299.762,
-          "end": 300.306
-        },
-        {
-          "word": "in",
-          "start": 300.319,
-          "end": 300.465
-        },
-        {
-          "word": "a",
-          "start": 300.478,
-          "end": 300.545
-        },
-        {
-          "word": "collection",
-          "start": 300.558,
-          "end": 301.142
-        },
-        {
-          "word": "called",
-          "start": 301.156,
-          "end": 301.514
-        },
-        {
-          "word": "天闻阁",
-          "start": 301.514,
-          "end": 302.39
-        },
-        {
-          "word": "琴",
-          "start": 302.404,
-          "end": 302.709
+          "word": "阁琴",
+          "start": 299.355,
+          "end": 299.806
         },
         {
           "word": "谱",
-          "start": 302.709,
-          "end": 303.081
+          "start": 299.806,
+          "end": 300.191
         },
         {
-          "word": "Listen",
-          "start": 303.519,
-          "end": 303.97
+          "word": "puts",
+          "start": 300.31,
+          "end": 300.536
         },
         {
-          "word": "to",
-          "start": 303.984,
-          "end": 304.116
+          "word": "those",
+          "start": 300.549,
+          "end": 300.761
         },
         {
-          "word": "the",
-          "start": 304.13,
-          "end": 304.223
+          "word": "sweeping",
+          "start": 300.775,
+          "end": 301.239
         },
         {
-          "word": "rush",
-          "start": 304.236,
-          "end": 304.621
+          "word": "strokes",
+          "start": 301.253,
+          "end": 301.73
         },
         {
-          "word": "of",
-          "start": 304.634,
-          "end": 304.727
+          "word": "on",
+          "start": 301.744,
+          "end": 301.943
         },
         {
-          "word": "strings",
-          "start": 304.74,
-          "end": 305.271
+          "word": "paper",
+          "start": 301.956,
+          "end": 302.5
         },
         {
-          "word": "late",
-          "start": 305.285,
-          "end": 305.656
+          "word": "What",
+          "start": 302.912,
+          "end": 303.018
         },
         {
-          "word": "in",
-          "start": 305.683,
-          "end": 305.842
+          "word": "does",
+          "start": 303.031,
+          "end": 303.164
+        },
+        {
+          "word": "all",
+          "start": 303.177,
+          "end": 303.35
         },
         {
           "word": "that",
-          "start": 305.856,
-          "end": 306.081
+          "start": 303.363,
+          "end": 303.615
         },
         {
-          "word": "sixth",
-          "start": 306.095,
-          "end": 306.44
+          "word": "ink",
+          "start": 303.628,
+          "end": 303.827
         },
         {
-          "word": "section",
-          "start": 306.453,
-          "end": 306.997
+          "word": "sound",
+          "start": 303.841,
+          "end": 304.265
+        },
+        {
+          "word": "like",
+          "start": 304.279,
+          "end": 304.65
+        },
+        {
+          "word": "Listen",
+          "start": 305.049,
+          "end": 305.553
         }
       ]
     },

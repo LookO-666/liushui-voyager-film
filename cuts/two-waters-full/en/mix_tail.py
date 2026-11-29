@@ -157,6 +157,8 @@ def assemble(plan,music,sources,gains,opts):
         bed = sample * (gains[asset] * 10**(cue['relativeGainDb']/20))
         ramp_edges(bed,.25,.38)
         interval(combined,start,end)[:] += bed
+    from history_sound import add_history_sound
+    add_history_sound(combined, sources["principal"], gains["principal"], RATE, ORIGIN)
     maxlevel = float(np.max(np.abs(combined)))
     if maxlevel >= .995:
         raise ValueError(f'Soundtrack clips at {maxlevel:.4f}')
