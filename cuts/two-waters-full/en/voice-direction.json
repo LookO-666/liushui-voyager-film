@@ -1,0 +1,540 @@
+{
+  "prefix": {
+    "listen": {
+      "text": "Listen to these two sounds.",
+      "rate": -5,
+      "pitch": 4,
+      "focus": [
+        "two"
+      ],
+      "landing": "invite"
+    },
+    "coast": {
+      "text": "A is the sound of waves breaking on shore.",
+      "rate": 1,
+      "pitch": 0,
+      "focus": [
+        "waves breaking"
+      ]
+    },
+    "qin_reveal": {
+      "text": "B is a 古琴, a seven-string zither.",
+      "rate": -2,
+      "pitch": 2,
+      "focus": [
+        "seven-string"
+      ],
+      "landing": "settle"
+    },
+    "destination": {
+      "text": "Both sounds made the same journey.",
+      "rate": -4,
+      "pitch": -2,
+      "focus": [
+        "same journey"
+      ],
+      "landing": "settle"
+    },
+    "launch": {
+      "text": "In 1977, two Voyager spacecraft left Earth.",
+      "rate": 4,
+      "pitch": 1,
+      "focus": [
+        "left Earth"
+      ]
+    },
+    "collection": {
+      "text": "Each carried a Golden Record on which you can hear the song of the surf and 管平湖 playing Flowing Streams.",
+      "rate": 4,
+      "pitch": 2,
+      "focus": [
+        "song of the surf"
+      ]
+    },
+    "duration": {
+      "text": "Seven minutes, thirty-seven seconds.",
+      "rate": -5,
+      "pitch": -3,
+      "focus": [
+        "thirty-seven"
+      ],
+      "landing": "settle"
+    },
+    "opening_question": {
+      "text": "The waves carried the sound of water. What else can the music carry?",
+      "rate": -4,
+      "pitch": 3,
+      "focus": [
+        "else"
+      ],
+      "landing": "open"
+    },
+    "single_note": {
+      "text": "Flowing Streams opens with a few soft, widely spaced notes.",
+      "rate": -5,
+      "pitch": 0,
+      "focus": [
+        "widely spaced"
+      ]
+    },
+    "decay": {
+      "text": "Each pluck of the 古琴 leaves a clear tone hanging in the air.",
+      "rate": -5,
+      "pitch": -2,
+      "focus": [
+        "hanging in the air"
+      ],
+      "landing": "settle"
+    },
+    "listen_decay": {
+      "text": "Pick one note. Follow it until it fades.",
+      "rate": -6,
+      "pitch": 1,
+      "focus": [
+        "one note",
+        "fades"
+      ],
+      "landing": "invite"
+    },
+    "harmonics": {
+      "text": "Those are harmonics.",
+      "rate": 1,
+      "pitch": 2,
+      "focus": [
+        "harmonics"
+      ]
+    },
+    "touch": {
+      "text": "The left hand lightly touches the string; the right hand plucks it.",
+      "rate": 2,
+      "pitch": 1,
+      "focus": [
+        "lightly touches",
+        "plucks"
+      ]
+    },
+    "to_dense": {
+      "text": "Now, section six. Can you still follow a single note — to the end?",
+      "rate": 5,
+      "pitch": 4,
+      "focus": [
+        "still",
+        "single note"
+      ],
+      "landing": "open"
+    },
+    "right_hand": {
+      "text": "Watch the right hand sweep out, then back.",
+      "rate": 4,
+      "pitch": 3,
+      "focus": [
+        "out",
+        "back"
+      ],
+      "landing": "invite"
+    },
+    "gun": {
+      "text": "The outward stroke is 滚. The ring finger sweeps across several strings.",
+      "rate": 3,
+      "pitch": 1,
+      "focus": [
+        "ring finger"
+      ]
+    },
+    "fu": {
+      "text": "The return stroke is 拂. The index finger sweeps back across the strings.",
+      "rate": 5,
+      "pitch": 2,
+      "focus": [
+        "index finger"
+      ]
+    },
+    "overlap": {
+      "text": "As the strokes alternate, one sweep is still ringing when the next begins.",
+      "rate": 4,
+      "pitch": 0,
+      "focus": [
+        "still ringing",
+        "next begins"
+      ]
+    },
+    "slide": {
+      "text": "Meanwhile, the left hand slides along the string, bending the pitch up or down as the note rings.",
+      "rate": 1,
+      "pitch": -1,
+      "focus": [
+        "slides",
+        "up or down"
+      ]
+    },
+    "replay": {
+      "text": "How do the two figures meet?",
+      "rate": -3,
+      "pitch": 4,
+      "focus": [
+        "meet"
+      ],
+      "landing": "open"
+    },
+    "catchup": {
+      "text": "When B begins, A is still ringing.",
+      "rate": 1,
+      "pitch": -1,
+      "focus": [
+        "still ringing"
+      ],
+      "landing": "settle"
+    },
+    "blur": {
+      "text": "The new plucks stand out; the ringing strings blend together.",
+      "rate": 0,
+      "pitch": 2,
+      "focus": [
+        "stand out",
+        "blend together"
+      ]
+    },
+    "flow": {
+      "text": "On the 古琴, one sweep overtakes the last. That's how the rapids take shape.",
+      "rate": 3,
+      "pitch": 0,
+      "focus": [
+        "overtakes",
+        "rapids"
+      ],
+      "landing": "settle"
+    }
+  },
+  "tail": {
+    "story": {
+      "text": "Picture the scene. 伯牙 plucks a string. Across from him, 钟子期 listens.",
+      "rate": -6,
+      "pitch": -2,
+      "focus": [
+        "plucks",
+        "listens"
+      ],
+      "landing": "settle"
+    },
+    "boya": {
+      "text": "As the tune turns, 伯牙 pictures a river. Can the man across from him hear it?",
+      "rate": 2,
+      "pitch": 3,
+      "focus": [
+        "river",
+        "hear"
+      ],
+      "landing": "open"
+    },
+    "ziqi": {
+      "text": "Then comes the answer: “商商乎若流水.” A great rush of water.",
+      "rate": -4,
+      "pitch": -3,
+      "focus": [
+        "rush"
+      ],
+      "landing": "settle"
+    },
+    "recognition": {
+      "text": "For a moment, two men share one river. A few notes carried it between them.",
+      "rate": -6,
+      "pitch": -2,
+      "focus": [
+        "one river"
+      ],
+      "landing": "settle"
+    },
+    "old_rolls": {
+      "text": "But look back at those hands. Which finger set that river moving?",
+      "rate": 3,
+      "pitch": 4,
+      "focus": [
+        "those hands",
+        "which finger"
+      ],
+      "landing": "open"
+    },
+    "what_survives": {
+      "text": "吕氏春秋 keeps the listener’s words. The sound itself is gone. To follow a player’s fingers, follow the ink.",
+      "rate": 0,
+      "pitch": -4,
+      "focus": [
+        "gone",
+        "ink"
+      ],
+      "landing": "settle"
+    },
+    "first_score": {
+      "text": "Fourteen twenty-five. Open the pages of 神奇秘谱. There it is — Flowing Streams.",
+      "rate": 2,
+      "pitch": 2,
+      "focus": [
+        "there it is"
+      ]
+    },
+    "hands_score": {
+      "text": "A finger lands here; this string answers. The signs tell the hands how to move.",
+      "rate": 3,
+      "pitch": 1,
+      "focus": [
+        "lands",
+        "answers"
+      ]
+    },
+    "zhang": {
+      "text": "Four centuries later, the trail leads to 四川. 张孔山 passes down a much longer sixth section.",
+      "rate": 4,
+      "pitch": 1,
+      "focus": [
+        "four centuries",
+        "much longer"
+      ]
+    },
+    "later_score": {
+      "text": "Eighteen seventy-six. 天闻阁琴谱 puts those sweeping strokes on paper. What does all that ink sound like? Listen.",
+      "rate": 3,
+      "pitch": 1,
+      "focus": [
+        "ink",
+        "listen"
+      ],
+      "landing": "invite"
+    },
+    "guan_record": {
+      "text": "The Chinese Music Archive lists a nineteen fifty-six performance based on this score. The player was 管平湖.",
+      "rate": 0,
+      "pitch": -2,
+      "focus": [
+        "player"
+      ]
+    },
+    "nasa_row": {
+      "text": "In 1977, the two Voyagers carried his playing into space. Find China in NASA's list of music and read across the row.",
+      "rate": 5,
+      "pitch": 3,
+      "focus": [
+        "into space",
+        "read across"
+      ]
+    },
+    "catalog_name": {
+      "text": "Alongside the title and the length, there is the player’s name: 管平湖.",
+      "rate": -3,
+      "pitch": -1,
+      "focus": [
+        "player’s name"
+      ],
+      "landing": "settle"
+    },
+    "boat_image": {
+      "text": "One account of this passage puts the listener in a precarious little boat.",
+      "rate": -4,
+      "pitch": -4,
+      "focus": [
+        "precarious"
+      ]
+    },
+    "boat_words": {
+      "text": "宛然坐危舟。 As if sitting in a boat in peril. Those five characters put the listener right on the water.",
+      "rate": -3,
+      "pitch": -3,
+      "focus": [
+        "peril",
+        "right on the water"
+      ],
+      "landing": "settle"
+    },
+    "boat_listen": {
+      "text": "Keep listening as the sweeps grow dense, and then thin out.",
+      "rate": 1,
+      "pitch": 1,
+      "focus": [
+        "dense",
+        "thin out"
+      ],
+      "landing": "invite"
+    },
+    "what_returns": {
+      "text": "Once that rush has passed, what's the first sound you can pick out again?",
+      "rate": -3,
+      "pitch": 2,
+      "focus": [
+        "first sound"
+      ],
+      "landing": "open"
+    },
+    "rings": {
+      "text": "Hear the bright harmonics come through again? There’s room now for one note to ring before the next begins.",
+      "rate": 4,
+      "pitch": 2,
+      "focus": [
+        "come through",
+        "room now"
+      ]
+    },
+    "yijing": {
+      "text": "That change gives us a way into the Chinese idea of 意境.",
+      "rate": 0,
+      "pitch": -1,
+      "focus": [
+        "change"
+      ]
+    },
+    "jingqing": {
+      "text": "The spacing between the notes gives the water its shape. The danger the writer feels belongs to someone riding those waters.",
+      "rate": -1,
+      "pitch": 0,
+      "focus": [
+        "spacing",
+        "danger"
+      ]
+    },
+    "where": {
+      "text": "You might feel the swell, or the relief as it passes. The old image leaves a question. Listening to the same stretch of water, where do you find yourself?",
+      "rate": -1,
+      "pitch": 2,
+      "focus": [
+        "relief",
+        "where"
+      ],
+      "landing": "open"
+    },
+    "cut_test": {
+      "text": "Try an experiment with a second recording. Listen to this short phrase on its own.",
+      "rate": 5,
+      "pitch": 3,
+      "focus": [
+        "experiment",
+        "on its own"
+      ],
+      "landing": "invite"
+    },
+    "one_word": {
+      "text": "Hold on to one word that describes how it feels to you.",
+      "rate": -4,
+      "pitch": 1,
+      "focus": [
+        "one word"
+      ],
+      "landing": "invite"
+    },
+    "play_again": {
+      "text": "Now hear the same phrase again. This time the recording starts twelve seconds earlier.",
+      "rate": 3,
+      "pitch": 4,
+      "focus": [
+        "twelve seconds earlier"
+      ]
+    },
+    "same_end": {
+      "text": "Listen all the way to the same last note.",
+      "rate": -3,
+      "pitch": 0,
+      "focus": [
+        "same last note"
+      ],
+      "landing": "invite"
+    },
+    "same_samples": {
+      "text": "The last twenty seconds were exactly the same. The same performance, at the same speed and volume.",
+      "rate": 2,
+      "pitch": 0,
+      "focus": [
+        "exactly the same"
+      ]
+    },
+    "quiet": {
+      "text": "On its own: quiet. After the rush: growing quiet.",
+      "rate": -8,
+      "pitch": -4,
+      "focus": [
+        "growing"
+      ],
+      "landing": "settle"
+    },
+    "change": {
+      "text": "“Growing” gives quiet a past. The dense strokes have already passed, but you still carry them into the next sound.",
+      "rate": -2,
+      "pitch": -2,
+      "focus": [
+        "a past",
+        "still carry"
+      ]
+    },
+    "back_to_guan": {
+      "text": "Now listen again to 管平湖. Late in his performance, a familiar sound brings that memory back.",
+      "rate": 1,
+      "pitch": 1,
+      "focus": [
+        "familiar sound"
+      ]
+    },
+    "short_return": {
+      "text": "Near the end of the eighth section, the sweeping strokes return: 滚拂. Listen for how long they last this time.",
+      "rate": 2,
+      "pitch": 2,
+      "focus": [
+        "return",
+        "how long"
+      ],
+      "landing": "invite"
+    },
+    "short_burst": {
+      "text": "Just a brief burst. Earlier, the long sweeps drove the music to its crest.",
+      "rate": 1,
+      "pitch": -2,
+      "focus": [
+        "brief",
+        "long sweeps"
+      ]
+    },
+    "afterwash": {
+      "text": "Just a handful of strokes brings that whole current back to mind. Think of them as 余波, the ripples left in its wake.",
+      "rate": -5,
+      "pitch": -3,
+      "focus": [
+        "handful",
+        "ripples"
+      ],
+      "landing": "settle"
+    },
+    "back_record": {
+      "text": "Back to the Golden Record. Listen.",
+      "rate": -3,
+      "pitch": 1,
+      "focus": [
+        "listen"
+      ],
+      "landing": "invite"
+    },
+    "surf_kept": {
+      "text": "One track keeps the sound of surf breaking on the shore.",
+      "rate": 2,
+      "pitch": -1,
+      "focus": [
+        "breaking on the shore"
+      ],
+      "landing": "settle"
+    },
+    "qin_kept": {
+      "text": "The other keeps the way one player made seven strings rise and fall, so someone else could hear water.",
+      "rate": 4,
+      "pitch": 0,
+      "focus": [
+        "rise and fall",
+        "hear water"
+      ],
+      "landing": "settle"
+    },
+    "last_question": {
+      "text": "Both sounds went into space. For someone who's never seen this instrument, which note, in seven minutes and thirty-seven seconds, might first bring water to mind?",
+      "rate": 2,
+      "pitch": 1,
+      "focus": [
+        "which note",
+        "water"
+      ],
+      "landing": "open"
+    }
+  }
+}

@@ -10,8 +10,8 @@
   "narrator": "en-US-BrianMultilingualNeural",
   "classroomMaster": {
     "file": "Two_Waters_Full_1080p60.mp4",
-    "bytes": 294874178,
-    "sha256": "4b1c281624b731d5876f6e68e9a830655f493f3ff2563d60c4260a941b412705"
+    "bytes": 294701560,
+    "sha256": "34b4b3a91029ccc543b808518ed56c91b9442cee816fffc79c4ea8a3453d28f2"
   },
   "approvedStandaloneOpening": {
     "seconds": 215,
@@ -22,38 +22,49 @@
     {
       "name": "review.mp4",
       "seconds": 720,
-      "bytes": 25580147,
-      "sha256": "e993f0969a22145181a5e470e99c8badee5db67dade63b716351cc303a2ac6c1"
+      "bytes": 25499851,
+      "sha256": "5850bcbac5e735aabb20f2e4e319b6cf00e36e27b1d5a23f88a08b2df68da00f"
     },
     {
       "name": "01-02-listening.mp4",
       "seconds": 215,
-      "bytes": 43281086,
-      "sha256": "c662c1c4dc709f1573517186ea71e861f1053109c2538e9d1b5e0265aa71f448"
+      "bytes": 43259382,
+      "sha256": "b239c2cd5954c6f517ee2c32a7a51416c65b380ab96250e40e6be45b9d61a4f3"
     },
     {
       "name": "03-score.mp4",
       "seconds": 140,
-      "bytes": 39052737,
-      "sha256": "2b115d40040ff078644e4084256c025e375d4b76303cb08c14a1ebe79263ca52"
+      "bytes": 39027637,
+      "sha256": "310754ae69c75e7edd8d68f54638803541b6634e795df1637d537a19f20d3cc7"
     },
     {
       "name": "04-boat.mp4",
       "seconds": 125,
-      "bytes": 21040151,
-      "sha256": "a57145d8e37e50d4f812256e733510a9d79603b30a57a3dbea3ded342045a1fd"
+      "bytes": 20920267,
+      "sha256": "74ee2a2962f3b24001c7208f5558988da7ed7dbe9f9f6d10e5b622314541cbdf"
     },
     {
       "name": "05-edit.mp4",
       "seconds": 120,
-      "bytes": 9569786,
-      "sha256": "5f4459d33c6ee34bd57c49b69b92956fb6a211ae053d375e581ecfe914c61328"
+      "bytes": 9552651,
+      "sha256": "784224427660dd7ec66c255c88ba2e815509b643098120bac1fce0748bc474d1"
     },
     {
       "name": "06-return.mp4",
       "seconds": 120,
-      "bytes": 17676346,
-      "sha256": "5e7331ffbe769f5df67c4d85b871c7ec9bf906342feab128e54ac0dc30313af9"
+      "bytes": 17663479,
+      "sha256": "10af5a3a2af605b53fdc0a1817b7266999f891a875e2b5d13d335a75530fab20"
     }
-  ]
+  ],
+  "directedTakes": {
+    "file": "directed-narration.zip",
+    "bytes": 24159114,
+    "sha256": "2cb530672aecadf604a3df738ac5d9bc0b906f4e50609c70abb4eb8c06a89e5a"
+  },
+  "narrationComparison": {
+    "file": "narration-comparison.mp4",
+    "bytes": 9535816,
+    "sha256": "c29c60810a76d1bb0dcfd9664ae6bea0917190240702add382ffe33c71658bbc",
+    "seconds": 62
+  }
 }

@@ -18,7 +18,7 @@ UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名
 
 全片由项目维护者独立完成。组员和制作助手目前按成片时码提交细节微调，使用独立分支和 PR 交给维护者审阅、合并。[协作流程](../../../docs/team-workflow.md) · [Agent 工作约定](../../../AGENTS.md)
 
-[中文工作脚本](storyboard-zh.md)收录六节分镜和聆听问题。跨语言的句子整句合成，中文姓名、引文和前后的英语共享一次朗读的气口。六节采用同一位多语讲述者 `en-US-BrianMultilingualNeural`。[第三至六节的配音计划](narration_plan.json)列出送入语音引擎的文字与双语译文，[声音时间表](narration_cues.json)给出实际入片时码。完整影片以 0:00 为起点，第三至六节的工作母带从 3:35 起算。早先独立审定的[前两节样片](../../two-waters-01-02/en/README.md)仍可在原目录查阅。
+[中文工作脚本](storyboard-zh.md)收录六节分镜和聆听问题。跨语言的句子整句合成，中文姓名、引文和前后的英语共享一次朗读的气口。六节采用同一位多语讲述者 `en-US-BrianMultilingualNeural`。[第三至六节的配音计划](narration_plan.json)列出分句、台词和双语译文，[声音时间表](narration_cues.json)给出实际入片时码。完整影片以 0:00 为起点，第三至六节的工作母带从 3:35 起算。早先独立审定的[前两节样片](../../two-waters-01-02/en/README.md)仍可在原目录查阅。
 
 | 要修改的内容 | 对应文件 |
 | --- | --- |
@@ -27,16 +27,22 @@ UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名
 | 滚拂回返、金唱片与片尾 | [回返与片尾](closing.mjs) · [“余波”回闪](ripple-story.mjs) |
 | 前两节的声音、指法和标题 | [台词与琴尾淡出](opening/prefix_changes.json) · [实际字幕时点](opening/cues.json) · [声音重建](opening/build_prefix.py) · [急流、双手与听辨提问的画面](opening/listening-picture.mjs) |
 | 后四节的旁白、字幕与琴声时点 | [逐句计划](narration_plan.json) · [实际时点](narration_cues.json) · [历史动画的动作拟音](history_sound.py) · [实录波形](music_evidence.json) |
-| 全片逐句录音 | [59 段原声及逐词时点](narration-takes.zip)，其中 `prefix/` 为前两节，`tail/` 为后四节 |
+| 全片旁白的表演与录音 | [59 句朗读指令](voice-direction.json) · [本版原始录音、入片 WAV 与逐词时点](directed-narration.zip) · [整句录音](record_directed.py) · [重音与字幕对时](prepare_directed.py) · [混音](mix_directed.py) |
 | 字体、空间、色彩与画面内的语言主次 | [初版拍板的字体规范](../../two-waters-01-02/en/README.md#画面内的中英文字) |
 
 片头和片尾的海浪使用 NASA 的同一段声音。第五节另用小组的课堂比较录音，演奏者待考；两次试听的末二十秒在混音的 PCM 中逐样本相同。每项素材的来源、时间、SHA-256 与增益见[音乐剪辑表](music_plan.json)。[NASA 唱片目录](https://science.nasa.gov/mission/voyager/golden-record-contents/sounds/) · [NASA 海浪来源](https://soundcloud.com/nasa/wind-rain-surf)
+
+## 旁白的读法
+
+[62 秒同响度对照](narration-comparison.mp4)摘取开场、伯牙、剪点实验和片尾四处。每处先听原版，再听新版。
+
+开场问句把重音放在 *else*，邀请听众找出海浪和琴声之间的关系。03:35 伯牙和钟子期一拨一听，两个动作各有落点。09:30 第一次 *quiet* 描述安静的声音，第二次让 *growing* 承担转折。11:34 的问句在 *which note* 稍停，留给观众自己回答。逐句指令中的 `text` 保留实际发音用字，`focus` 提示重音，`landing` 指示句尾如何收住或留有余意。这套读法参考了广播教学中按意思分句、让关键词承担重音和把听众带入下一段原声的方法。[伯克利新闻学院配音示范](https://multimedia.journalism.berkeley.edu/tutorials/standups/) · [BBC Academy 声音教练讲稿](https://downloads.bbc.co.uk/academy/academyfiles/Presenting_Finding_Your_Voice_BBC_Academy_Podcast_Transcript__201016.pdf)
 
 ## 重建整片
 
 在本目录执行下列 PowerShell 命令。需要 Python、NumPy、SciPy、Pillow、Chromium 和含 libass 的 FFmpeg。将 FFmpeg 加入 PATH，或将其绝对路径填入 `FFMPEG`。排版使用 Segoe UI Semibold 和 Microsoft YaHei。其它系统可给 `finish_full.py` 指定等效字体文件及字体名。
 
-按[前两节工程](../../two-waters-01-02/en/README.md#重建)准备主录音 `liushui-original.m4a` 和七秒海浪 `surf.wav`，另将课堂比较录音放到 `local/sections-01-02/comparison.m4a`。录音身份由[音乐剪辑表](music_plan.json)中的 SHA-256 确定。下面的 `--full-cut` 会生成本版前两节的动态急流、双手联动和标题过渡。
+按[前两节工程](../../two-waters-01-02/en/README.md#重建)准备主录音 `liushui-original.m4a` 和七秒海浪 `surf.wav`，另将课堂比较录音放到 `local/sections-01-02/comparison.m4a`。录音身份由[音乐剪辑表](music_plan.json)中的 SHA-256 确定。本版逐句 WAV 已收录在仓库中，可以离线混音。复刻交付音轨时直接使用包里的 WAV。若从原始 MP3 重新运行 Praat，清辅音等无声带振动的部分可能出现细微采样差异。
 
 ```powershell
 $baseCut = "../../two-waters-01-02"
@@ -45,14 +51,20 @@ $fullBuild = "../../../local/full-film"
 $env:FFMPEG = (Get-Command ffmpeg).Source
 New-Item -ItemType Directory -Force $fullBuild | Out-Null
 python -m pip install numpy scipy Pillow
-python -m zipfile -e narration-takes.zip "$fullBuild/takes"
-python opening/build_prefix.py --base $baseCut --takes "$fullBuild/takes/prefix" --music "$mediaDir/liushui-original.m4a" --surf "$mediaDir/surf.wav" --out "$fullBuild/opening-mix.wav" --cues "$fullBuild/opening-cues.json" --ffmpeg $env:FFMPEG
-python "$baseCut/en/render_english.py" --base $baseCut --full-cut --cues "$fullBuild/opening-cues.json" --scratch "$fullBuild/opening-render" --output "$fullBuild/opening-picture.mp4"
-python "$baseCut/en/finish_english.py" --picture "$fullBuild/opening-picture.mp4" --audio "$fullBuild/opening-mix.wav" --cues "$fullBuild/opening-cues.json" --out "$fullBuild/opening.mp4"
-python build_narration.py --cached --plan narration_plan.json --cache "$fullBuild/takes/tail" --base $baseCut --ffmpeg $env:FFMPEG --out "$fullBuild/narrator.wav" --cues "$fullBuild/cues.json"
-python mix_tail.py --principal "$mediaDir/liushui-original.m4a" --comparison "$mediaDir/comparison.m4a" --surf "$mediaDir/surf.wav" --voice "$fullBuild/narrator.wav" --approved-pcm "$fullBuild/opening-mix.wav" --evidence "$fullBuild/peaks.json" --out "$fullBuild/mix.wav" --report "$fullBuild/audio-report.json" --ffmpeg $env:FFMPEG
-python render_tail.py --base $baseCut --data "$fullBuild/peaks.json" --cues "$fullBuild/cues.json" --work "$fullBuild/render" --output "$fullBuild/picture.mp4" --jobs 3
-python finish_full.py --base $baseCut --prefix "$fullBuild/opening.mp4" --prefix-audio "$fullBuild/opening-mix.wav" --prefix-cues "$fullBuild/opening-cues.json" --picture "$fullBuild/picture.mp4" --audio "$fullBuild/mix.wav" --cues "$fullBuild/cues.json" --work "$fullBuild/finish" --out "$fullBuild/Two_Waters_Full_1080p60.mp4" --srt "$fullBuild/captions.srt"
+python -m zipfile -e directed-narration.zip "$fullBuild/directed"
+python mix_directed.py --takes "$fullBuild/directed/final" --principal "$mediaDir/liushui-original.m4a" --comparison "$mediaDir/comparison.m4a" --surf "$mediaDir/surf.wav" --out-dir "$fullBuild/audio" --ffmpeg $env:FFMPEG
+python "$baseCut/en/render_english.py" --base $baseCut --full-cut --cues opening/cues.json --scratch "$fullBuild/opening-render" --output "$fullBuild/opening-picture.mp4"
+python "$baseCut/en/finish_english.py" --picture "$fullBuild/opening-picture.mp4" --audio "$fullBuild/audio/opening-mix.wav" --cues opening/cues.json --out "$fullBuild/opening.mp4"
+python render_tail.py --base $baseCut --data music_evidence.json --cues narration_cues.json --work "$fullBuild/render" --output "$fullBuild/picture.mp4" --jobs 3
+python finish_full.py --base $baseCut --prefix "$fullBuild/opening.mp4" --prefix-audio "$fullBuild/audio/opening-mix.wav" --prefix-cues opening/cues.json --picture "$fullBuild/picture.mp4" --audio "$fullBuild/audio/tail-mix.wav" --cues narration_cues.json --work "$fullBuild/finish" --out "$fullBuild/Two_Waters_Full_1080p60.mp4" --srt "$fullBuild/captions.srt"
 ```
 
-改配音时先编辑对应句组，安装 `edge-tts>=7.3`。在一个新的缓存目录中，前段为 `build_prefix.py` 增加 `--synthesize`，后段运行 `build_narration.py` 时移除 `--cached`。每句英文和其中的汉语使用同一个声音请求。引文里的“汤汤”读 *shāng shāng*；配音计划分别保存合成用字和正式字幕。
+调整某一句的读法时，先编辑 `voice-direction.json`。修改合成文字、整句语速或音高需要联网重录对应句子。仅调整重音或句尾可直接使用包里的 `raw/` 原声。以下示例重录 09:30 的两句对照，再按现行字幕时间重建全套干声。古引文中的“汤汤”仍读 *shāng shāng*。
+
+```powershell
+python -m pip install edge-tts==7.3.1 praat-parselmouth==0.4.7
+python record_directed.py --out "$fullBuild/directed/raw" --only tail/quiet
+python prepare_directed.py --raw "$fullBuild/directed/raw" --out "$fullBuild/directed/final" --ffmpeg $env:FFMPEG
+```
+
+`final/directed-words.json` 使用全片绝对秒数记录本版入片逐词时间，`prefix/` 对应前两节，`tail/` 对应后四节。较早版本的录音保存在 [narration-takes.zip](narration-takes.zip)。
