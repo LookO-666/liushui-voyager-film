@@ -1,6 +1,6 @@
 # Historical evidence in chapter three
 
-From 3:35 to 5:08, an original animated retelling follows Boya and his listener, then the transmission of *Flowing Streams* through two named handbooks. The river, figures, printing gestures and book designs are editorial illustrations. The listening excerpt and catalogue sequence follow.
+From 3:35 to 5:08, an original animated retelling follows Boya and his listener, then the transmission of *Flowing Streams* through two named handbooks. The river, figures, printing gestures and book designs are editorial illustrations. The listening excerpt follows. At 5:25, an illustrated player’s hand and a separate shot of the 1977 spacecraft lead into the catalogue. The player and instrument are editorial illustrations. The two dated sources are shown separately.
 
 | Passage | Evidence and use |
 | --- | --- |

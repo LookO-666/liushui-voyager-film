@@ -1,3 +1,4 @@
+import {rippleStory} from './ripple-story.mjs';
 // The closing disc uses the very same two material layers as the approved opening.
 // The assembly script exposes them on its temporary copy of the original module.
 import { createMetal, createLabel } from './opening_en.mjs';
@@ -275,6 +276,7 @@ export function closing(c,t,shared){
   c.drawImage(background,0,0);
   if(t<648)sweepListen(c,t,clips.return);
   if(t>645&&t<667)echoes(c,t,clips);
+  if(t >= 654 && t < 662.3) rippleStory(c,t);
   if(t>=663){disc(c,t);turnGroove(c,t);onRecord(c,t,clips);lastQuestion(c,t);}
   if(t>704.6)credits(c,t,clips.coda);
   alpha(c,reveal(t,719.12,719.97),()=>{c.fillStyle='#071015';c.fillRect(0,0,W,H);});

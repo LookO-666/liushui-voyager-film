@@ -22,9 +22,9 @@ UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名
 
 | 要修改的内容 | 对应文件 |
 | --- | --- |
-| 历史叙述、题名及引文 | [伯牙与钟子期](boya-story.mjs) · [两部琴谱](score-story.mjs) · [实录与目录](history.mjs) · [出处](history_sources.md) |
-| 景与情、剪点对照 | [画面](listening.mjs) · [录音与原曲时点](music_plan.json) |
-| 滚拂回返、金唱片与片尾 | [画面](closing.mjs) |
+| 历史叙述、题名及引文 | [伯牙与钟子期](boya-story.mjs) · [两部琴谱](score-story.mjs) · [管平湖与金唱片](record-story.mjs) · [实录与目录](history.mjs) · [出处](history_sources.md) |
+| 景与情、剪点对照 | [听辨画面](listening.mjs) · [“危舟”的两次船中视角](boat-story.mjs) · [录音与原曲时点](music_plan.json) |
+| 滚拂回返、金唱片与片尾 | [回返与片尾](closing.mjs) · [“余波”回闪](ripple-story.mjs) |
 | 前两节的旁白与字幕 | [片头台词调整](opening/prefix_changes.json) · [实际字幕时点](opening/cues.json) · [重建脚本](opening/build_prefix.py) |
 | 后四节的旁白、字幕与琴声时点 | [逐句计划](narration_plan.json) · [实际时点](narration_cues.json) · [历史动画的动作拟音](history_sound.py) · [实录波形](music_evidence.json) |
 | 全片逐句录音 | [59 段原声及逐词时点](narration-takes.zip)，其中 `prefix/` 为前两节，`tail/` 为后四节 |

@@ -1,3 +1,4 @@
+import {recordStory} from './record-story.mjs';
 import {boyaStory} from './boya-story.mjs';
 import {scoreStory} from './score-story.mjs';
 
@@ -108,6 +109,7 @@ export function history(c,t,shared){
   if(t<308){scoreStory(c,t);return}
   if(!art.bg)prepareHistory();c.save();c.drawImage(art.bg,0,0);
   listening(c,t,shared);credit(c,t);
+  if(t >= 325.55 && t < 351.15) recordStory(c,t);
   // Clear the archive row before the listener's new vantage point appears.
   layer(c,ease(t,353.1,355),()=>{c.fillStyle='#0b171e';c.fillRect(0,0,W,H)});
   c.restore();
