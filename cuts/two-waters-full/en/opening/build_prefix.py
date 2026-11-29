@@ -62,6 +62,8 @@ def main():
     base=args.base.resolve()
     changes=json.loads(args.changes.read_text(encoding='utf-8'))
     script=json.loads((base/'en/script_en.json').read_text(encoding='utf-8'))
+    if 'intro_fade_out_seconds' in changes:
+        script['intro_fade_out_seconds']=changes['intro_fade_out_seconds']
     altered={cue['id']:cue for cue in changes['speech']}
     assert set(altered).issubset({cue['id'] for cue in script['speech']})
     for line in script['speech']:

@@ -25,7 +25,7 @@ UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名
 | 历史叙述、题名及引文 | [伯牙与钟子期](boya-story.mjs) · [两部琴谱](score-story.mjs) · [管平湖与金唱片](record-story.mjs) · [实录与目录](history.mjs) · [出处](history_sources.md) |
 | 景与情、剪点对照 | [听辨画面](listening.mjs) · [“危舟”的两次船中视角](boat-story.mjs) · [录音与原曲时点](music_plan.json) |
 | 滚拂回返、金唱片与片尾 | [回返与片尾](closing.mjs) · [“余波”回闪](ripple-story.mjs) |
-| 前两节的旁白与字幕 | [片头台词调整](opening/prefix_changes.json) · [实际字幕时点](opening/cues.json) · [重建脚本](opening/build_prefix.py) |
+| 前两节的声音、指法和标题 | [台词与琴尾淡出](opening/prefix_changes.json) · [实际字幕时点](opening/cues.json) · [声音重建](opening/build_prefix.py) · [急流、双手与听辨提问的画面](opening/listening-picture.mjs) |
 | 后四节的旁白、字幕与琴声时点 | [逐句计划](narration_plan.json) · [实际时点](narration_cues.json) · [历史动画的动作拟音](history_sound.py) · [实录波形](music_evidence.json) |
 | 全片逐句录音 | [59 段原声及逐词时点](narration-takes.zip)，其中 `prefix/` 为前两节，`tail/` 为后四节 |
 | 字体、空间、色彩与画面内的语言主次 | [初版拍板的字体规范](../../two-waters-01-02/en/README.md#画面内的中英文字) |
@@ -36,7 +36,7 @@ UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名
 
 在本目录执行下列 PowerShell 命令。需要 Python、NumPy、SciPy、Pillow、Chromium 和含 libass 的 FFmpeg。将 FFmpeg 加入 PATH，或将其绝对路径填入 `FFMPEG`。排版使用 Segoe UI Semibold 和 Microsoft YaHei。其它系统可给 `finish_full.py` 指定等效字体文件及字体名。
 
-按[前两节工程](../../two-waters-01-02/en/README.md#重建)准备主录音 `liushui-original.m4a` 和七秒海浪 `surf.wav`，另将课堂比较录音放到 `local/sections-01-02/comparison.m4a`。录音身份由[音乐剪辑表](music_plan.json)中的 SHA-256 确定。已有前两节英文版无字幕画面母版的组员，可以直接将它用作下文的 `opening-picture.mp4`。
+按[前两节工程](../../two-waters-01-02/en/README.md#重建)准备主录音 `liushui-original.m4a` 和七秒海浪 `surf.wav`，另将课堂比较录音放到 `local/sections-01-02/comparison.m4a`。录音身份由[音乐剪辑表](music_plan.json)中的 SHA-256 确定。下面的 `--full-cut` 会生成本版前两节的动态急流、双手联动和标题过渡。
 
 ```powershell
 $baseCut = "../../two-waters-01-02"
@@ -47,7 +47,7 @@ New-Item -ItemType Directory -Force $fullBuild | Out-Null
 python -m pip install numpy scipy Pillow
 python -m zipfile -e narration-takes.zip "$fullBuild/takes"
 python opening/build_prefix.py --base $baseCut --takes "$fullBuild/takes/prefix" --music "$mediaDir/liushui-original.m4a" --surf "$mediaDir/surf.wav" --out "$fullBuild/opening-mix.wav" --cues "$fullBuild/opening-cues.json" --ffmpeg $env:FFMPEG
-python "$baseCut/en/render_english.py" --base $baseCut --scratch "$fullBuild/opening-render" --output "$fullBuild/opening-picture.mp4"
+python "$baseCut/en/render_english.py" --base $baseCut --full-cut --cues "$fullBuild/opening-cues.json" --scratch "$fullBuild/opening-render" --output "$fullBuild/opening-picture.mp4"
 python "$baseCut/en/finish_english.py" --picture "$fullBuild/opening-picture.mp4" --audio "$fullBuild/opening-mix.wav" --cues "$fullBuild/opening-cues.json" --out "$fullBuild/opening.mp4"
 python build_narration.py --cached --plan narration_plan.json --cache "$fullBuild/takes/tail" --base $baseCut --ffmpeg $env:FFMPEG --out "$fullBuild/narrator.wav" --cues "$fullBuild/cues.json"
 python mix_tail.py --principal "$mediaDir/liushui-original.m4a" --comparison "$mediaDir/comparison.m4a" --surf "$mediaDir/surf.wav" --voice "$fullBuild/narrator.wav" --approved-pcm "$fullBuild/opening-mix.wav" --evidence "$fullBuild/peaks.json" --out "$fullBuild/mix.wav" --report "$fullBuild/audio-report.json" --ffmpeg $env:FFMPEG

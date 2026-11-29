@@ -27,6 +27,7 @@
     "comparison": {"asset":"comparison","filmStart":530,"filmEnd":562,"sourceStart":388.9,"sourceEnd":420.9,"fades":[0.025,0.045]},
     "return": {"asset":"principal","filmStart":611,"filmEnd":646,"sourceStart":360,"sourceEnd":395,"fades":[0.035,0.070]},
     "surf": {"asset":"surf","filmStart":670,"filmEnd":677,"sourceStart":73.6,"sourceEnd":80.6,"excerptStartsAt":73.6,"fades":[0.075,0.105]},
+    "qinAnswer": {"asset":"principal","filmStart":681.1,"filmEnd":688.1,"sourceStart":262,"sourceEnd":269,"fades":[0.075,0.18]},
     "coda": {"asset":"principal","filmStart":705,"filmEnd":720,"sourceStart":433.25,"sourceEnd":448.25,"fades":[0.08,0]}
   },
   "comparisonReplay": {

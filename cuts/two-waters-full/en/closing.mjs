@@ -123,7 +123,7 @@ function sweepListen(c,t,clip) {
   alpha(c,inward*leave,()=>{
     rule(c,x,113,x+48,113,gold,2.1);
     bilingual(c,'Flowing Streams','流水',x+67,121,29,gold,26);
-    const title=1-reveal(t,613.4,618.3), reframe=reveal(t,613.4,618.3);
+    const title=1-reveal(t,613.4,615.25), reframe=reveal(t,615.25,617.1);
     alpha(c,title,()=>{
       type(c,'How long does the rush last this time?',x,245,74,ivory,serif);
       type(c,'急流这一次，回来多久？',x+2,307,46,ivory,song);
@@ -201,30 +201,39 @@ function turnGroove(c,t){
   });
 }
 function onRecord(c,t,clips){
-  const a=gate(t,666.6,669.3,692.6,693.75);
+  const a=gate(t,666.6,669.3,693.05,694.25);
   alpha(c,a,()=>{
     const x=154;
     bilingual(c,'Voyager · 1977','旅行者号',x,142,31,gold,25);
     type(c,'Two sounds from Earth',x,252,66,ivory,serif);
     type(c,'从地球带走的两种声音',x+1,308,38,smoke,song);
-    const p=clip01((t-670)/7),after=reveal(t,683.6,685.1);
+    const surf=clips.surf,qin=clips.qinAnswer;
+    const progress=clip=>clip01((t-clip.filmStart)/(clip.filmEnd-clip.filmStart));
+    const cursor=(clip,y)=>{
+      if(t<clip.filmStart||t>=clip.filmEnd)return;
+      const xx=x+53+608*progress(clip);
+      rule(c,xx,y-57,xx,y+28,clip===surf?'#c2e1d8':'#f2d7a6',1.4);
+    };
+    const after=reveal(t,qin.filmStart-1.0,qin.filmStart);
     alpha(c,1-.53*after,()=>{
       type(c,'A',x,411,27,teal,digits,'600');
       bilingual(c,'Surf','海浪',x+53,412,41,ivory,32);
-      trace(c,clips.surf,x+53,493,608,68,p,'teal');
-      if(t>=670&&t<677){const px=x+53+608*p;rule(c,px,436,px,521,'#c2e1d8',1.4);}
+      type(c,numberTime(surf.filmEnd-surf.filmStart),x+660,411,29,teal,digits,'','right');
+      trace(c,surf,x+53,493,608,68,progress(surf),'teal');
+      cursor(surf,493);
     });
-    alpha(c,reveal(t,682.6,685.0),()=>{
+    alpha(c,after,()=>{
       type(c,'B',x,606,27,gold,digits,'600');
       type(c,'流水',x+51,607,50,ivory,song);
       type(c,'Flowing Streams',x+181,606,43,ivory,serif,'italic');
-      type(c,'7:37',x+623,606,35,gold,digits,'','right');
-      trace(c,clips.rolls,x+53,684,608,60,reveal(t,684.4,689.3),'gold');
+      type(c,numberTime(qin.filmEnd-qin.filmStart),x+660,606,29,gold,digits,'','right');
+      trace(c,qin,x+53,684,608,68,progress(qin),'gold');
+      cursor(qin,684);
     });
   });
 }
 function lastQuestion(c,t){
-  const a=gate(t,693.75,695.2,703.3,704.85);
+  const a=gate(t,694.25,695.45,703.3,704.85);
   alpha(c,a,()=>{
     const x=151;
     bilingual(c,'Flowing Streams','流水',x,195,32,gold,28);
@@ -270,7 +279,7 @@ function credits(c,t,coda){
 export function closing(c,t,shared){
   prepareClosing();
   const clips=shared?.peaks?.clips;
-  if(!clips?.return||!clips?.rolls||!clips?.surf||!clips?.coda)
+  if(!clips?.return||!clips?.rolls||!clips?.surf||!clips?.qinAnswer||!clips?.coda)
     throw new Error('Missing closing audio evidence');
   c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
   c.drawImage(background,0,0);
