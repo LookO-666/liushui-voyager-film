@@ -10,8 +10,8 @@
   "narrator": "en-US-BrianMultilingualNeural",
   "classroomMaster": {
     "file": "Two_Waters_Full_1080p60.mp4",
-    "bytes": 294874811,
-    "sha256": "496815bbe52b0570a0b7f5e302303a6d7d4644762de064536095289b9294c8fb"
+    "bytes": 294874178,
+    "sha256": "4b1c281624b731d5876f6e68e9a830655f493f3ff2563d60c4260a941b412705"
   },
   "approvedStandaloneOpening": {
     "seconds": 215,
@@ -22,26 +22,26 @@
     {
       "name": "review.mp4",
       "seconds": 720,
-      "bytes": 25351865,
-      "sha256": "b084ea9abd2bfc3714b3daf6563cfdbf3590eb47fabe46a55c661f8886e8bdb6"
+      "bytes": 25580147,
+      "sha256": "e993f0969a22145181a5e470e99c8badee5db67dade63b716351cc303a2ac6c1"
     },
     {
       "name": "01-02-listening.mp4",
       "seconds": 215,
-      "bytes": 43115729,
-      "sha256": "5644fa9f8a1c8f7752faa791588a4d5409a9e83982dc7c1035b9e4620d90083b"
+      "bytes": 43281086,
+      "sha256": "c662c1c4dc709f1573517186ea71e861f1053109c2538e9d1b5e0265aa71f448"
     },
     {
       "name": "03-score.mp4",
       "seconds": 140,
-      "bytes": 39685398,
-      "sha256": "cf011f45cf6fae4c6370ede9bb061f5c970e2f36411aa69d40266cc1fa1efc81"
+      "bytes": 39052737,
+      "sha256": "2b115d40040ff078644e4084256c025e375d4b76303cb08c14a1ebe79263ca52"
     },
     {
       "name": "04-boat.mp4",
       "seconds": 125,
-      "bytes": 21014142,
-      "sha256": "3dcd1a693d68175944a78c5c761812ae6738786ef3cdc8bed2f9f65dd8ba0e12"
+      "bytes": 21040151,
+      "sha256": "a57145d8e37e50d4f812256e733510a9d79603b30a57a3dbea3ded342045a1fd"
     },
     {
       "name": "05-edit.mp4",
