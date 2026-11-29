@@ -56,23 +56,7 @@ def add_bilingual(groups,raw_voice,markers,cue,pcm,lib):
     boundaries.append(end)
     return [dict(start=round(boundaries[i],3),end=round(boundaries[i+1],3),en=q['en'],zh=q['zh']) for i,q in enumerate(groups)]
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--base',type=Path,default=HERE.parent,help='Directory of the Chinese cut audio_build.py and audio_plan.json.')
-    p.add_argument('--plan',type=Path,default=HERE/'script_en.json')
-    p.add_argument('--voice-dir',type=Path,required=True)
-    p.add_argument('--music',type=Path,required=True);p.add_argument('--surf',type=Path,required=True)
-    p.add_argument('--out',type=Path,required=True);p.add_argument('--cues',type=Path,default=HERE/'cues_en.json')
-    p.add_argument('--ffmpeg',default=shutil.which('ffmpeg'));a=p.parse_args()
-    if not a.ffmpeg:p.error('Supply --ffmpeg or install FFmpeg on PATH.')
-    spec=importlib.util.spec_from_file_location('audio_base',a.base/'audio_build.py')
-    lib=importlib.util.module_from_spec(spec);spec.loader.exec_module(lib)
-    import hashlib
-    if hashlib.sha256(a.music.read_bytes()).hexdigest()!=lib.MUSIC_SHA256:p.error('Unmatched guqin file hash.')
-    old=json.loads((a.base/'audio_plan.json').read_text(encoding='utf-8'))
-    plan=json.loads(a.plan.read_text(encoding='utf-8'))
-    script=plan['speech']
-    src=lib.get_pcm(a.ffmpeg,a.music);surf=lib.get_pcm(a.ffmpeg,a.surf)
+def music_track(src,surf,old,plan,lib):
     if len(surf)<7*lib.FS-24:raise ValueError('The selected surf excerpt is shorter than 7s')
     if len(surf)<7*lib.FS:surf=np.pad(surf,((0,7*lib.FS-len(surf)),(0,0)))
     music=[dict(c) for c in old['music'] if c['id'] not in ['returns','coda']]
@@ -94,6 +78,39 @@ def main():
             fades=(fades[0],cue['fade_out_seconds'])
         if cue['id']=='coda':fades=(.035,.22)
         lib.write_clip(master,cue['start'],audio[lo:hi]*gain,*fades)
+    return master,music,music_gain
+
+def teaching_bed(master,src,cues,lib):
+    # Restore the same teaching bed as the Chinese master, ducking to the English voice.
+    lo,hi,base=134.8,173.3,239.2;frames=round((hi-lo)*lib.FS)
+    bed=src[round(base*lib.FS):round(base*lib.FS)+frames]
+    t=lo+np.arange(frames)/lib.FS;duck=np.ones(frames,dtype=np.float32)
+    for c in cues:
+        if c['end']<lo or c['start']>hi:continue
+        attack=np.clip((t-c['start']+.24)/.24,0,1);release=np.clip((c['end']+.42-t)/.42,0,1)
+        duck=np.minimum(duck,1.-.7*np.minimum(attack,release))
+    bed_gain=10**(-26./20)/max(.0001,float(np.sqrt(np.mean(bed**2))))
+    lib.write_clip(master,lo,bed*duck[:,None]*bed_gain,.4,.48)
+    return dict(start=lo,end=hi,source_start=base,gain_between_utterances_db=round(20*math.log10(bed_gain),2))
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--base',type=Path,default=HERE.parent,help='Directory of the Chinese cut audio_build.py and audio_plan.json.')
+    p.add_argument('--plan',type=Path,default=HERE/'script_en.json')
+    p.add_argument('--voice-dir',type=Path,required=True)
+    p.add_argument('--music',type=Path,required=True);p.add_argument('--surf',type=Path,required=True)
+    p.add_argument('--out',type=Path,required=True);p.add_argument('--cues',type=Path,default=HERE/'cues_en.json')
+    p.add_argument('--ffmpeg',default=shutil.which('ffmpeg'));a=p.parse_args()
+    if not a.ffmpeg:p.error('Supply --ffmpeg or install FFmpeg on PATH.')
+    spec=importlib.util.spec_from_file_location('audio_base',a.base/'audio_build.py')
+    lib=importlib.util.module_from_spec(spec);spec.loader.exec_module(lib)
+    import hashlib
+    if hashlib.sha256(a.music.read_bytes()).hexdigest()!=lib.MUSIC_SHA256:p.error('Unmatched guqin file hash.')
+    old=json.loads((a.base/'audio_plan.json').read_text(encoding='utf-8'))
+    plan=json.loads(a.plan.read_text(encoding='utf-8'))
+    script=plan['speech']
+    src=lib.get_pcm(a.ffmpeg,a.music);surf=lib.get_pcm(a.ffmpeg,a.surf)
+    master,music,music_gain=music_track(src,surf,old,plan,lib)
     cues=[];caps=[]
     for v in script:
         stem=a.voice_dir/(v['id']+'.mp3')
@@ -105,23 +122,14 @@ def main():
         end=round(v['start']+len(fitted)/lib.FS,3)
         cues.append(dict(id=v['id'],start=v['start'],end=end,en=v['en'],zh=v['zh'],duration_fit_ratio=round(ratio,3)))
         caps.extend(add_bilingual(v['parts'],raw,marks,v,fitted,lib))
-    # Restore the same teaching bed as the Chinese master, ducking to the English voice.
-    lo,hi,base=134.8,173.3,239.2;frames=round((hi-lo)*lib.FS)
-    bed=src[round(base*lib.FS):round(base*lib.FS)+frames]
-    t=lo+np.arange(frames)/lib.FS;duck=np.ones(frames,dtype=np.float32)
-    for c in cues:
-        if c['end']<lo or c['start']>hi:continue
-        attack=np.clip((t-c['start']+.24)/.24,0,1);release=np.clip((c['end']+.42-t)/.42,0,1)
-        duck=np.minimum(duck,1.-.7*np.minimum(attack,release))
-    bed_gain=10**(-26./20)/max(.0001,float(np.sqrt(np.mean(bed**2))))
-    lib.write_clip(master,lo,bed*duck[:,None]*bed_gain,.4,.48)
+    underscore=teaching_bed(master,src,cues,lib)
     peak=float(np.max(np.abs(master)))
     if peak>.995:raise ValueError('Peak exceeds headroom')
     a.out.parent.mkdir(parents=True,exist_ok=True);wavfile.write(a.out,lib.FS,np.round(master*32767).astype('<i2'))
     doc=dict(version=1,duration=215,sample_rate=lib.FS,narrator='en-US-AndrewMultilingualNeural',music_source_duration=len(src)/lib.FS,
              source_sha256=lib.MUSIC_SHA256,music=music,speech=cues,captions=caps,pcm_peak_dbfs=round(20*math.log10(peak),2),
              comparison={'source_join':263.340,'joined_film_seam':188.120,'speed':1.0,'gain_db':round(20*math.log10(music_gain),3)},
-             narration_underscore={'start':lo,'end':hi,'source_start':base,'gain_between_utterances_db':round(20*math.log10(bed_gain),2)})
+             narration_underscore=underscore)
     a.cues.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(f'{len(master)/lib.FS:.3f}s; {len(caps)} bilingual cue pairs; peak {doc["pcm_peak_dbfs"]} dBFS')
 if __name__=='__main__':main()
