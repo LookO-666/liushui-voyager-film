@@ -304,7 +304,7 @@ function wide(c,t,shared=false){
   pose(c,702,395,1.17,1,()=>boya(c,t,shared?.25:1));
   pose(c,1323,407,1.12,-1,()=>ziqi(c,t,shared?.84:.18+.22*smooth(2,6,t)));
   c.restore();
-  if(!shared){const a=smooth(.85,1.55,t)*(1-smooth(4.3,5.45,t));
+  if(!shared){const a=smooth(.25,.53,t)*(1-smooth(1.32,1.58,t));
     label(c,470,527,'伯牙','Boya','right',a);label(c,1531,528,'钟子期','Zhong Ziqi','left',a);}
 }
 function closeBackdrop(c,t,warm=false){
@@ -318,18 +318,21 @@ function closeBackdrop(c,t,warm=false){
 }
 function closeFace(c,t,person){
   closeBackdrop(c,t,person==='boya');
-  const player=person==='boya',u=player?smooth(3.8,8.3,t):smooth(7,12.5,t);
-  const x=player?635+u*36:1310-u*48;
-  pose(c,x,player?359:343,player?2.45:2.5,player?1:-1,()=>player?boya(c,t,1):ziqi(c,t,.38+u*.54));
+  const player=person==='boya',u=player?smooth(8.6,12.4,t):smooth(3.86,5.70,t);
+  const x=player?635+u*36:1262-u*24;
+  pose(c,x,player?359:343,player?2.45:2.5,player?1:-1,()=>player?boya(c,t,1):ziqi(c,t,.18+u*.98));
   if(!player){
     c.save();c.globalAlpha=.65;pose(c,175,770,1.05,1,()=>qin(c,t,.72));c.restore();
   }
 }
-function stringMacro(c,t,strong,reverse=false){
+function stringMacro(c,t,strong,shot='river'){
   closeBackdrop(c,t,true);
+  const reverse=shot==='return', opening=shot==='first';
   const u=reverse?smooth(32,38,t):smooth(13.2,18.4,t);
   c.save();c.translate(950+(reverse?-85:55)*u,534-u*22);c.rotate(reverse?-.058:-.085);
-  c.scale(3.65,3.65);c.translate(-82,-180);
+  // In the first cut the two fingertips and the struck fourth string fill the frame.
+  const zoom=opening?5.15:3.65;
+  c.scale(zoom,zoom);c.translate(opening?-174:-82,opening?-171:-180);
   shape(c,'M-350 123 Q-48 88 60 121 L255 135 Q376 153 405 206 L405 310 L-350 310Z','#314440');
   const stroke=strokeAt(t);
   const rightX=218+stroke.lean*.95,rightY=147+stroke.lean*.8-stroke.curl*1.5;
@@ -481,12 +484,14 @@ function paperEnd(c,t){
 }
 const scenes=[
   [0,    (c,t)=>wide(c,t)],
-  [4.9,  (c,t)=>closeFace(c,t,'boya')],
-  [8.6,  (c,t)=>closeFace(c,t,'ziqi')],
+  // Cut into the first attack at 217.680, then reverse on “Across from him” at 218.675.
+  [1.59, (c,t)=>stringMacro(c,t,1,'first'),0],
+  [3.675,(c,t)=>closeFace(c,t,'ziqi'),0],
+  [8.6,  (c,t)=>closeFace(c,t,'boya')],
   [12.4, (c,t)=>stringMacro(c,t,.90)],
   [17.9, (c,t)=>quoteScene(c,t)],
   [26.9, (c,t)=>recognition(c,t)],
-  [32.8, (c,t)=>stringMacro(c,t,.32,true)],
+  [32.8, (c,t)=>stringMacro(c,t,.32,'return')],
   [37.7, (c,t)=>paperEnd(c,t)]
 ];
 export function boyaStory(c,filmTime){
@@ -494,9 +499,9 @@ export function boyaStory(c,filmTime){
   const t=filmTime-215;
   let i=scenes.length-1;while(i>0 && t<scenes[i][0])i--;
   c.save();
-  const rem=t-scenes[i][0];
-  if(i>0&&rem<.19){
-    scenes[i-1][1](c,t);c.save();c.globalAlpha*=smooth(0,.19,rem);scenes[i][1](c,t);c.restore();
+  const rem=t-scenes[i][0],dissolve=scenes[i][2]??.19;
+  if(i>0&&rem<dissolve){
+    scenes[i-1][1](c,t);c.save();c.globalAlpha*=smooth(0,dissolve,rem);scenes[i][1](c,t);c.restore();
   }else scenes[i][1](c,t);
   // Keeping the lower frame dark ensures the real bilingual subtitles remain
   // clear even when the river fills the screen.

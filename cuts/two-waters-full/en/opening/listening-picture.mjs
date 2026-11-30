@@ -1,8 +1,8 @@
 // Visual revision for the full film. Times are absolute, including the uncut A/B examples.
 // The independent two-chapter edition continues to use its own original scene selection.
 import {prepareQin, drawQinGround, sceneHarm, sceneTechnique, sceneFigures, diagram,
-  textHeader, strip, qinBody, sy, grad, type, circ, line, ease, sat, lerp, withAlpha,
-  arrow, speechTime, paper, amber, aqua, serif, sans, uiEn} from './qin-base.mjs';
+  textHeader, strip, qinBody, sy, grad, circ, line, ease, sat, lerp, withAlpha,
+  speechTime} from './qin-base.mjs';
 import {silhouette} from './silhouette.mjs';
 export {prepareQin};
 
@@ -184,60 +184,57 @@ function linkedHands(c,t,shared) {
     diagram(c,t,shared,draw=>withAlpha(c,windowAt(t,previous,previous+.23,next-.21,next),draw));
     return;
   }
-  const scale=2.50,ox=1190-1375*scale,oy=492-134*scale;
-  const seconds=Math.max(0,t-start+.12),period=1.62,step=.172;
-  const which=Math.floor(seconds/period),local=seconds-which*period;
-  const direction=which%2===0?-1:1,from=direction<0?6:0;
-  const rollWrist=ease(local,6*step+.08,period-.014);
-  const indexMix=direction<0?rollWrist:1-rollWrist;
-  const pass=sat(local/(6*step)),position=from+direction*6*pass;
-  const contactX=j=>1375+(j-3)*5+lerp(-4,7,indexMix);
-  const sweepX=j=>ox+scale*contactX(j),sweepY=j=>oy+scale*sy(j,contactX(j));
+  const elapsed=t-start, settle=ease(elapsed,-.15,.45);
+  const scale=lerp(2.59,2.50,settle), axisX=lerp(1196,1190,settle),axisY=lerp(495,492,settle);
+  const ox=axisX-1375*scale,oy=axisY-134*scale;
+  const fourth=3, first=.40, step=.235;
+  const speechEnd=shared.cues.speech.find(cue=>cue.id==='slide')?.end??start+6.467;
+  const sweep=speechEnd-start+.14, sweepAge=elapsed-sweep;
+  const contactX=j=>1371+(j-fourth)*5;
+  const xOnBoard=j=>ox+scale*contactX(j);
+  const yOnBoard=j=>oy+scale*sy(j,contactX(j));
   const events=[];
-  for(let n=0;n<=6;n++){
-    const j=from+n*direction,age=local-n*step;
-    if(age>=-.047 && age<.43)events.push({j,age,x:contactX(j),strength:4.2,direction});
+  function pluck(j,age){
+    if(age>=-.047&&age<.43)events.push({j,age,x:contactX(j),strength:4.2,direction:-1});
   }
-  c.save();c.beginPath();c.rect(414,251,1506,482);c.clip();
+  pluck(fourth,elapsed-first);
+  for(let n=0;n<7;n++)pluck(6-n,sweepAge-n*step);
+  // Match the previous close-up before easing out to show both wrists.
+  const top=lerp(207,251,settle),bottom=lerp(743,737,settle);
+  c.save();c.beginPath();c.rect(414,top,1506,bottom-top);c.clip();
   qinBody(c,ox,oy,scale,0,events);c.restore();
   c.fillStyle=grad(c,411,0,780,0,[[0,'#111b23'],[.5,'rgba(16,26,34,.73)'],[1,'rgba(16,26,34,0)']]);
-  c.fillRect(411,251,370,482);
-  withAlpha(c,ease(t,start-.15,start+.23),()=>{
-    type(c,'滑音',145,483,105,paper,serif);
-    type(c,'Huáyīn',373,471,34,amber,uiEn);
-    line(c,150,518,234,518,amber,1.8);
-    type(c,'Two hands on one phrase',150,578,33,'#ead8b9',uiEn);
-    type(c,'两手共奏一句',151,624,28,'#becac5',sans);
-  });
-  // Keep the fourth string pressed through the right-hand strokes; slide after
-  // its release, then back on the answering pass. This is a gesture study.
-  const movement=ease(local,3*step+.03,1.48);
-  const leftX=lerp(755,1014,direction<0?movement:1-movement);
-  const leftY=oy+scale*sy(3,(leftX-ox)/scale);
-  const px=sweepX(position),py=sweepY(position);
-  const lift=Math.sin(Math.PI*rollWrist);
-  const near=Math.round(local/step);
-  const touch=near<=6?Math.exp(-((local-near*step)**2)/.00085):0;
-  const pickup=Math.exp(-Math.max(0,local-3*step)*5)*(local>=3*step?1:0);
-  line(c,leftX,leftY,px,leftY,'rgba(171,216,191,'+(.23+.67*pickup)+')',2.7);
-  arrow(c,direction<0?751:1016,leftY-32,direction<0?1013:755,leftY-32,aqua,2);
-  arrow(c,sweepX(from)+80,sweepY(from),sweepX(6-from)+80,sweepY(6-from),amber,2);
-  for(const event of events) {
-    const a=Math.exp(-Math.max(0,event.age)*6);
-    withAlpha(c,a,()=>{const xx=sweepX(event.j),yy=sweepY(event.j);
-      c.beginPath();c.arc(xx,yy,11+Math.max(0,event.age)*46,0,tau);
-      c.strokeStyle=amber;c.lineWidth=2;c.stroke();});
-  }
-  c.save();c.beginPath();c.rect(411,250,1508,491);c.clip();
-  const leftTilt=.045*direction*Math.sin(Math.PI*movement);
-  const contactY=py+scale*4.2*direction*touch;
-  silhouette(c,layer=>{
-    contactHand(layer,leftX,leftY,'left',0,.35+.48*Math.sin(Math.PI*movement),leftTilt);
-    contactHand(layer,px+lift*5,contactY-lift*11,'right',indexMix,touch,.11*(indexMix-.5)-.06*lift);
-  });
+  c.fillRect(411,top,370,bottom-top);
+
+  // The stopped fourth string is sounded once, then shortened and lengthened
+  // under continuous left-finger pressure. Only the final pass spans seven strings.
+  const forward=ease(elapsed,.91,3.48),back=ease(elapsed,3.82,6.06);
+  const finalSlide=ease(sweepAge,3*step+.10,2.06);
+  const leftX=758+254*forward-231*back+198*finalSlide;
+  const leftY=oy+scale*sy(fourth,(leftX-ox)/scale);
+  const leftTurn=.035*(Math.sin(Math.PI*forward)-Math.sin(Math.PI*back)+Math.sin(Math.PI*finalSlide));
+  // The finger clears the string after release, then stays quiet while the left moves.
+  const ready=ease(sweepAge,-.83,0),position=6-sat(sweepAge/(6*step))*6;
+  const loss=ease(elapsed,first,first+.27),bend=ease(elapsed,first-.047,first);
+  const onceX=xOnBoard(fourth)+14*loss;
+  const onceY=yOnBoard(fourth)+14*(1-ease(elapsed,-.12,first-.047))-4.2*scale*bend-10*loss;
+  const near=Math.round(sweepAge/step);
+  const touch=near>=0&&near<=6?Math.exp(-((sweepAge-near*step)**2)/.00075):0;
+  const lift=ease(sweepAge,6*step+.04,6*step+.30);
+  const rightX=lerp(onceX,xOnBoard(position)+10*lift,ready);
+  const rightY=lerp(onceY,yOnBoard(position)-4.2*scale*touch-16*lift,ready);
+  c.save();c.beginPath();c.rect(413,top,1506,bottom-top);c.clip();
+  withAlpha(c,ease(elapsed,-.15,.16),()=>silhouette(c,layer=>{
+    contactHand(layer,leftX,leftY,'left',0,.64,leftTurn);
+    contactHand(layer,rightX,rightY,'right',0,lerp(bend*(1-loss),touch,ready),-.055+.045*loss);
+  }));
   c.restore();
-  circ(c,leftX,leftY,3.1,'#b5dfce');
-  withAlpha(c,touch,()=>circ(c,px,contactY,3,'#ffdfa5'));
+  // The flash at the pluck comes from the string renderer. Once it clears,
+  // one warm point stays on the pressing fingertip until the whole gesture returns.
+  withAlpha(c,windowAt(elapsed,first+.42,first+.60,sweep-.68,sweep-.26),()=>{
+    c.shadowColor='#ecc487';c.shadowBlur=8;
+    circ(c,leftX,leftY,6.1,'#ffe6a8');
+  });
 }
 
 function heading(c,t,start,open,close,end,labels){
@@ -251,23 +248,26 @@ const titles={
   harmonics:['Flowing Streams · Guqin solo','《流水》· 古琴独奏','How far can one note travel?','一声能走多远？'],
   rush:['Flowing Streams · Section 6, second half','《流水》· 第六段后半','From one note to a current','从一颗音，到一股水','zh'],
   technique:['Flowing Streams · Playing technique','《流水》· 演奏技法','An outward sweep, then a return','一去，一回','zh'],
+  slide:['Flowing Streams · Playing technique','《流水》· 演奏技法','Huáyīn · Sliding on one string','滑音','zh'],
   question:['Flowing Streams · Close listening','《流水》· 细听','How do the two figures meet?','两串拨弦，怎样相接？'],
   answer:['Flowing Streams · Close listening','《流水》· 细听','One figure rings into the next','前一串未尽，后一串已至']
 };
 export function qin(c,t,shared){
   drawQinGround(c);
-  const question=speechTime(shared,'replay',173.4);
+  const slide=speechTime(shared,'slide',163.75),question=speechTime(shared,'replay',173.4);
   const seam=shared.cues.music.find(item=>item.id==='figures_joined')?.end??191.01;
   const handoff=ease(t,214.2,215);
   withAlpha(c,1-ease(t,99.5,100.8),()=>sceneHarm(c,t,shared,noHeader));
   withAlpha(c,windowAt(t,100.55,101.75,133.9,134.95),()=>rushStudy(c,t,shared));
   withAlpha(c,windowAt(t,134.7,135.95,question-.30,question+1.13),()=>{
-    sceneTechnique(c,t,shared,noHeader,linkedHands);
+    linkedHands(c,t,shared);
+    withAlpha(c,1-ease(t,slide-.15,slide+.36),()=>sceneTechnique(c,t,shared,noHeader,noHeader));
   });
   withAlpha(c,(1-handoff)*ease(t,question+1.25,question+2.75),()=>sceneFigures(c,t,shared,noHeader));
   heading(c,t,55,59.5,99.22,100.2,titles.harmonics);
   heading(c,t,100.25,101.45,133.64,134.53,titles.rush);
-  heading(c,t,134.57,135.65,question-.91,question-.03,titles.technique);
+  heading(c,t,134.57,135.65,slide-.15,slide+.13,titles.technique);
+  heading(c,t,slide+.13,slide+.46,question-.91,question-.03,titles.slide);
   heading(c,t,question,question+.87,seam-.32,seam+.48,titles.question);
   heading(c,t,seam+.52,seam+1.5,213.92,215,titles.answer);
   // Match the recording axis to the fourth string in the opening wide shot of Boya.

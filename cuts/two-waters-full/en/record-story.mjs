@@ -92,8 +92,8 @@ function garment(c){
   draw(c,'M870 306 L893 287 Q913 304 939 301 Q954 297 965 288 L974 307 Q952 328 918 339 Q890 335 870 318Z',ink,ink,2.7);
 }
 function head(c,t){
-  // The lowered profile inclines slightly with the breath.
-  c.save();c.translate(931,287);c.rotate(-.21+.004*Math.sin((t-325.55)*1.3));c.translate(-934,-282);
+  const inclination=.007*ease(326.35,327.45,t)-.006*ease(328.70,330.70,t);
+  c.save();c.translate(931,287);c.rotate(-.21+inclination);c.translate(-934,-282);
   draw(c,'M874 156 C878 126 903 111 934 111 C970 111 999 131 1007 162 C1016 191 1004 222 982 247 Q969 262 953 274 Q938 290 922 289 Q905 285 891 274 L885 265 Q880 264 880 259 Q877 257 878 254 L882 249 Q881 245 878 244 L867 241 Q861 240 859 236 Q858 233 861 228 L869 207 Q868 188 871 174Z',ink,ink,3.25);
   // A few short points along the crown survive at review size.
   draw(c,'M871 166 Q865 146 872 129 L870 130 Q871 123 876 117 L875 120 Q879 109 889 104 L885 104 Q898 96 912 95 L909 94 Q927 88 947 93 Q967 91 979 104 C1002 119 1012 146 1012 167 Q1016 192 998 214 L986 226 953 208 933 149 879 151Z',ink,ink,2.8);
@@ -102,8 +102,8 @@ function head(c,t){
 // The yueshan (raised bridge) is on the seated player's right, at screen left.
 // Reflect the instrument in its sloping long axis to retain the room perspective.
 const qinA=-.94, qinB=.141, qinX=1975, qinY=-132;
-const beats=[327.05,330.65];
-const notes=[3,2];
+// A single illustrated gesture under the archive narration.
+const pluckAt=327.45, playedString=2;
 function stringY(x,n){
   const u=(x-qinX)/qinA;
   return mix(649+n*8.7,548+n*9.3,(u-222)/1390)+qinB*u+qinY;
@@ -120,16 +120,14 @@ function instrument(c,t){
   draw(c,'M168 660 Q194 633 244 630 L417 612 Q451 611 481 599 L508 589 Q547 578 610 579 L1459 524 Q1512 521 1551 537 L1648 530 Q1696 526 1717 549 L1736 592 Q1735 610 1690 616 L778 711 Q710 715 670 700 Q628 689 592 694 L276 729 Q208 736 167 711Z','#80624a',ink,3);
   draw(c,'M247 635 Q525 609 656 597 L1525 537 M240 716 Q411 702 583 680 M915 682 Q1329 649 1705 599',null,'#a0835b',2.1);
   draw(c,'M1599 539 Q1606 538 1611 541 L1631 608 Q1622 614 1617 610Z','#4b4034','#b59d75',1.8);
+  const age=t-pluckAt;
+  const vibration=age>=0&&age<1.4 ? 2.35*Math.exp(-3.6*age)*Math.sin(43*age) : 0;
   for(let j=0;j<7;j++){
     const y0=649+j*8.7,y1=548+j*9.3;
-    let amp=0;for(let i=0;i<beats.length;i++){
-      const dt=t-beats[i];
-      if(dt>=0&&dt<.55&&notes[i]===j)
-        amp+=1.4*Math.exp(-7*dt)*Math.sin(dt*44);
-    }
+    const amp=j===playedString?vibration:0;
     c.beginPath();c.moveTo(222,y0);
     for(let k=1;k<=32;k++){const u=k/32;c.lineTo(222+1390*u,mix(y0,y1,u)+amp*Math.sin(Math.PI*u));}
-    c.lineWidth=1.55+j*.18;c.strokeStyle=j===2?'#f6d79e':'#e3c89a';c.stroke();
+    c.lineWidth=1.55+j*.18;c.strokeStyle=j===playedString?'#f6d79e':'#e3c89a';c.stroke();
   }
   const hui=[.08,.18,.28,.34,.39,.44,.50,.57,.62,.67,.72,.82,.92];
   for(const u of hui)oval(c,241+1352*u,637-96*u,3.6,2.6,'#dfca9f');
@@ -176,37 +174,41 @@ function sleeves(c, pluckWrist, pressWrist) {
   c.restore();
 }
 function arms(c,t) {
-  // Two understated gestures while the narrator introduces the recording.
-  // The left hand prepares the second note in advance, then rests on the string.
-  const reach=ease(328.9,330.12,t);
-  const note=mix(notes[0],notes[1],reach);
-  let release=0;
-  for(const at of beats)
-    release+=ease(at,at+.12,t)*(1-ease(at+.22,at+.59,t));
-  const px=572+2*release,py=stringY(px-56,note)-30-1.5*release;
-  const sx=1140+24*reach,sy=stringY(sx+57,note)-32;
+  const approach=ease(326.32,327.31,t);
+  const release=ease(pluckAt,pluckAt+.17,t)*(1-ease(pluckAt+.27,328.48,t));
+  const rest=ease(pluckAt+.20,328.48,t);
+  const px=575-6*approach+5*release+3*rest;
+  const py=stringY(px-56,playedString)-30-15*(1-approach)-6*release-8*rest;
   c.save();c.translate(px,py);c.scale(-1,1);recordingPluck(c,release);c.restore();
-  c.save();c.translate(sx,sy);recordingPress(c);c.restore();
+
+  // The left thumb meets the same string, travels along its slope, then stays.
+  // The wrist can turn slightly while the pad stays in contact with the board.
+  const press=ease(327.80,328.42,t),slide=ease(328.58,330.76,t);
+  const angle=-.06*(1-press)+.052*Math.sin(Math.PI*slide);
+  const sx=1118+91*slide;
+  const padX=57*Math.cos(angle)-32*Math.sin(angle);
+  const padY=57*Math.sin(angle)+32*Math.cos(angle);
+  const sy=stringY(sx+padX,playedString)-padY-12*(1-press);
+  c.save();c.translate(sx,sy);c.rotate(angle);recordingPress(c);c.restore();
   sleeves(c,[px,py],[sx,sy]);
 }
 function playerShot(c,t){
   c.fillStyle='#11242b';c.fillRect(0,0,W,H);c.drawImage(room,0,0);
   // Hold the whole seated figure, both wrists and the bridge in the same shot.
-  const approach=ease(325.98,334.85,t),zoom=1+.047*approach;
-  c.save();c.translate(960,445);c.scale(zoom,zoom);c.translate(-955-7*approach,-434);
+  c.save();c.translate(3,11);
   silhouette(c,layer=>{garment(layer);head(layer,t);arms(layer,t);});
   c.save();c.transform(qinA,qinB,0,1,qinX,qinY);instrument(c,t);c.restore();
   c.save();c.clip(recordingBoard);
   silhouette(c,layer=>arms(layer,t));
   c.restore();c.restore();
-  const label=1-ease(334.6,335.5,t);
-  if(label>0){
-    c.save();c.globalAlpha*=label;
-    line(c,131,111,131,238,'#944f41',6);
-    text(c,'1956',161,173,79,book,'#243e3d');
-    text(c,'演奏记录  /  Performance record',163,220,28,sans,'#36534e');
-    const inkOn=ease(328.70,329.65,t);
-    if(inkOn>0){c.globalAlpha*=inkOn;text(c,'管平湖',163,345,57,song,'#334b45');text(c,'Guan Pinghu',165,389,32,book,'#416058');}
+  line(c,131,111,131,238,'#944f41',6);
+  text(c,'1956',161,173,79,book,'#243e3d');
+  text(c,'演奏记录  /  Performance record',163,220,28,sans,'#36534e');
+  const inkOn=ease(331.07,331.85,t);
+  if(inkOn>0){
+    c.save();c.globalAlpha*=inkOn;
+    text(c,'管平湖',163,345,57,song,'#334b45');
+    text(c,'Guan Pinghu',165,389,32,book,'#416058');
     c.restore();
   }
   const veil=gradient(c,0,722,0,920,[[0,'rgba(12,25,32,0)'],[.44,'rgba(12,25,32,.32)'],[1,'#0c1920']]);
