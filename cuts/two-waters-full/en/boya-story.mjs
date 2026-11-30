@@ -561,4 +561,9 @@ export function boyaStory(c,filmTime){
   const shade=c.createLinearGradient(0,0,0,198);shade.addColorStop(0,'rgba(11,27,31,.37)');shade.addColorStop(1,'rgba(11,27,31,0)');c.fillStyle=shade;c.fillRect(0,0,W,198);
   c.globalAlpha*=.74;c.fillStyle=c.createPattern(paperGrain,'repeat');c.fillRect(0,0,W,H);c.restore();
   if(t<.38){c.save();c.globalAlpha=1-smooth(0,.38,t);c.fillStyle='#0c1a22';c.fillRect(0,0,W,H);c.restore();}
+  // The waveform axis settles on Boya's fourth string as the landscape appears.
+  if(t<.8){
+    c.save();c.globalAlpha*=1-smooth(0,.8,t);
+    line(c,[480,629,1013,603],'rgba(146,192,181,.82)',2);c.restore();
+  }
 }

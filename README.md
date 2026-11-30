@@ -2,7 +2,9 @@
 
 UCUG 2500 *Music of China* 课堂短片，全长 12:00，六节，英语旁白配中英双语字幕。look 已独立完成整片制作。其他组员现在可以审片、核实细节，并和自己的 AI 助手一起提交局部修改。
 
-**[播放完整审片](cuts/two-waters-full/en/review.mp4)** · [1080p60 分节与播放清单](cuts/two-waters-full/en/README.md) · [双语字幕](cuts/two-waters-full/en/captions.srt) · [母版及分节校验值](cuts/two-waters-full/en/delivery.json)
+**[下载金线字幕版全片（1080p60 MP4）](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-pr11-gold-cfc945f/two-waters-pr11-gold.mp4)** · [金线字幕 ASS](cuts/two-waters-full/en/captions-gold.ass) · [双语字幕 SRT](cuts/two-waters-full/en/captions.srt)
+
+本版沿用 PR #11 的六章画面与原声。03:35 的波形线接到伯牙的琴弦，10:00 的金线接入第六章。[PR #11 原始审片](cuts/two-waters-full/en/review.mp4) · [原版分节与播放清单](cuts/two-waters-full/en/README.md) · [原版交付清单](cuts/two-waters-full/en/delivery.json)
 
 ## 参与微调
 

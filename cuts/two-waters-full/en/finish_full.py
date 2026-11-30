@@ -24,11 +24,11 @@ def srt_time(seconds):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--prefix',type=Path,required=True,help='3:35 opening with the matching voice-timed captions')
-    p.add_argument('--prefix-audio',type=Path,required=True,help='Exact 48 kHz PCM used for this opening')
-    p.add_argument('--picture',type=Path,required=True,help='505-second new picture master')
+    p.add_argument('--prefix',type=Path,help='3:35 opening with the matching voice-timed captions')
+    p.add_argument('--prefix-audio',type=Path,help='Exact 48 kHz PCM used for this opening')
+    p.add_argument('--picture',type=Path,help='505-second new picture master')
     p.add_argument('--captioned-tail',type=Path,help='Reuse the 505-second picture already rendered with these captions')
-    p.add_argument('--audio',type=Path,required=True,help='505-second new dialogue and music mix')
+    p.add_argument('--audio',type=Path,help='505-second new dialogue and music mix')
     p.add_argument('--cues',type=Path,default=HERE/'narration_cues.json')
     p.add_argument('--prefix-cues',type=Path,help='Caption timeline for the opening used in this edition')
     p.add_argument('--base',type=Path,default=BASE)
@@ -38,10 +38,19 @@ def main():
     p.add_argument('--en-font-file',default='C:/Windows/Fonts/seguisb.ttf')
     p.add_argument('--zh-font-file',default='C:/Windows/Fonts/msyh.ttc')
     p.add_argument('--work',type=Path,required=True)
-    p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--out',type=Path)
     p.add_argument('--srt',type=Path,help='Also save the complete bilingual captions as editable SRT')
+    p.add_argument('--full-ass',type=Path,help='Also save styled captions for a clean, full-length picture')
     p.add_argument('--captions-only',action='store_true',help='Prepare the subtitle files without encoding')
     opts=p.parse_args()
+    opts.caption_layout = 'film'
+    if not opts.captions_only:
+        required = ['prefix', 'prefix_audio', 'audio', 'out']
+        if not opts.captioned_tail:
+            required.append('picture')
+        missing = ['--' + name.replace('_', '-') for name in required if getattr(opts, name) is None]
+        if missing:
+            p.error('video export requires ' + ', '.join(missing))
     ff=os.environ.get('FFMPEG') or shutil.which('ffmpeg') or r'C:\Program Files (x86)\RainClassroomX\resources\app.asar.unpacked\dist\electron\ffmpeg.exe'
     d=opts.work.resolve();d.mkdir(parents=True,exist_ok=True)
     spec=spec_from_file_location('previous_captions',opts.caption_module or opts.base/'en/finish_english.py')
@@ -49,9 +58,13 @@ def main():
     cues=json.loads(opts.cues.read_text(encoding='utf-8'))['captions']
     relative=[{**c,'start':c['start']-215,'end':c['end']-215} for c in cues]
     (d/'captions.ass').write_text(cap.make_ass(relative,opts,505,False),encoding='utf-8-sig')
-    if opts.srt:
-        opening=json.loads((opts.prefix_cues or opts.base/'en/cues_en.json').read_text(encoding='utf-8'))['captions']
+    if opts.srt or opts.full_ass:
+        opening=json.loads((opts.prefix_cues or HERE/'opening/cues.json').read_text(encoding='utf-8'))['captions']
         all_cues=opening+cues
+    if opts.full_ass:
+        opts.full_ass.parent.mkdir(parents=True,exist_ok=True)
+        opts.full_ass.write_text(cap.make_ass(all_cues,opts,720,True),encoding='utf-8-sig')
+    if opts.srt:
         subtitle='\n\n'.join(f"{n}\n{srt_time(c['start'])} --> {srt_time(c['end'])}\n{c['en']}\n{c['zh']}"
                              for n,c in enumerate(all_cues,1))
         opts.srt.parent.mkdir(parents=True,exist_ok=True)

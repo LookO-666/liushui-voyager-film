@@ -35,8 +35,12 @@ def run_piece(opt, first, last, scratch, samples=None):
     work = scratch / label
     work.mkdir(parents=True, exist_ok=True)
     target = work/'segment.mp4'
-    if not samples and opt.resume and target.is_file() and (work/'complete').is_file():
-        return target
+    marker = work/'complete'
+    stamp = f'{label}\nframe-clock-{FPS}-v2'
+    if not samples:
+        if opt.resume and target.is_file() and marker.is_file() and marker.read_text() == stamp:
+            return target
+        marker.unlink(missing_ok=True)
     raw = work/'movie.h264'
     state = {'encoder':None, 'file':None, 'proc':None, 'error':None, 'bytes':0,'activity':time.monotonic(),'mode':None}
     done = threading.Event()
@@ -109,8 +113,12 @@ def run_piece(opt, first, last, scratch, samples=None):
     if state['error']:raise RuntimeError(state['error'])
     if samples:return None
     if state['mode']=='avc':
-        subprocess.run([opt.ffmpeg,'-y','-loglevel','error','-framerate',str(FPS),'-i',str(raw),'-c:v','copy','-video_track_timescale','60000',str(target)],check=True)
-    (work/'complete').write_text(label)
+        # Annex B from the low-latency WebCodecs encoder has one access unit per
+        # frame and no MP4 timestamps. Restore the canvas clock before joining shots.
+        clock = f'setts=ts=N/({FPS}*TB):duration=1/({FPS}*TB)'
+        subprocess.run([opt.ffmpeg,'-y','-loglevel','error','-framerate',str(FPS),'-i',str(raw),
+                        '-c:v','copy','-bsf:v',clock,'-video_track_timescale','60000',str(target)],check=True)
+    marker.write_text(stamp)
     print('Finished '+label,flush=True)
     return target
 
