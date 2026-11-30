@@ -54,7 +54,7 @@ python -m pip install numpy scipy Pillow
 python -m zipfile -e directed-narration.zip "$fullBuild/directed"
 python mix_directed.py --takes "$fullBuild/directed/final" --principal "$mediaDir/liushui-original.m4a" --comparison "$mediaDir/comparison.m4a" --surf "$mediaDir/surf.wav" --out-dir "$fullBuild/audio" --ffmpeg $env:FFMPEG
 python "$baseCut/en/render_english.py" --base $baseCut --full-cut --cues opening/cues.json --scratch "$fullBuild/opening-render" --output "$fullBuild/opening-picture.mp4"
-python "$baseCut/en/finish_english.py" --picture "$fullBuild/opening-picture.mp4" --audio "$fullBuild/audio/opening-mix.wav" --cues opening/cues.json --out "$fullBuild/opening.mp4"
+python "$baseCut/en/finish_english.py" --picture "$fullBuild/opening-picture.mp4" --audio "$fullBuild/audio/opening-mix.wav" --cues opening/cues.json --caption-layout film --out "$fullBuild/opening.mp4"
 python render_tail.py --base $baseCut --data music_evidence.json --cues narration_cues.json --work "$fullBuild/render" --output "$fullBuild/picture.mp4" --jobs 3
 python finish_full.py --base $baseCut --prefix "$fullBuild/opening.mp4" --prefix-audio "$fullBuild/audio/opening-mix.wav" --prefix-cues opening/cues.json --picture "$fullBuild/picture.mp4" --audio "$fullBuild/audio/tail-mix.wav" --cues narration_cues.json --work "$fullBuild/finish" --out "$fullBuild/Two_Waters_Full_1080p60.mp4" --srt "$fullBuild/captions.srt"
 ```
@@ -68,3 +68,22 @@ python prepare_directed.py --raw "$fullBuild/directed/raw" --out "$fullBuild/dir
 ```
 
 `final/directed-words.json` 使用全片绝对秒数记录本版入片逐词时间，`prefix/` 对应前两节，`tail/` 对应后四节。较早版本的录音保存在 [narration-takes.zip](narration-takes.zip)。
+
+## PR #11 金线字幕与转场版
+
+此版从 [PR #11 的旁白精修版](https://github.com/LookO-666/liushui-voyager-film/pull/11) 派生，底片提交为 `1a1912a`。95 组字幕沿用该版的台词和时码，英文在上、中文在下，两种文字都排在铜金色竖线右侧。03:35 的波形轴接入伯牙的琴弦，10:00 的金线从第五章接入第六章。
+
+在本目录执行下列命令。用上文的 `render_english.py --full-cut` 和 `render_tail.py` 生成 `opening-picture.mp4` 与 `picture.mp4`，分别为 215 秒和 505 秒的无字幕画面。声音和六章标记直接取自本目录中 PR #11 的连续审片。该审片的 SHA-256 为 `5850bcbac5e735aabb20f2e4e319b6cf00e36e27b1d5a23f88a08b2df68da00f`。
+
+```powershell
+$originalReview = (Resolve-Path ./review.mp4).Path
+python finish_full.py --captions-only --work "$fullBuild/titles" --full-ass "$fullBuild/pr11-gold.ass" --srt "$fullBuild/pr11-gold.srt"
+Push-Location $fullBuild
+@('ffconcat version 1.0', 'file opening-picture.mp4', 'duration 215', 'file picture.mp4', 'duration 505') | Set-Content -Encoding ascii clean.ffconcat
+& $env:FFMPEG -copyts -f concat -safe 0 -i clean.ffconcat -i $originalReview `
+    -map 0:v:0 -map 1:a:0 -map_chapters 1 -map_metadata 1 -map_metadata:s:a:0 1:s:a:0 `
+    -vf "settb=1/60000,setpts=N*1000,ass=pr11-gold.ass" -fps_mode passthrough `
+    -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -video_track_timescale 60000 `
+    -c:a copy -avoid_negative_ts disabled -movflags +faststart two-waters-pr11-gold.mp4
+Pop-Location
+```

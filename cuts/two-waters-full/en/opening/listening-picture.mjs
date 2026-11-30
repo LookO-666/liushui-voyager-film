@@ -279,15 +279,22 @@ export function qin(c,t,shared){
   drawQinGround(c);
   const question=speechTime(shared,'replay',173.4);
   const seam=shared.cues.music.find(item=>item.id==='figures_joined')?.end??191.01;
+  const handoff=ease(t,214.2,215);
   withAlpha(c,1-ease(t,99.5,100.8),()=>sceneHarm(c,t,shared,noHeader));
   withAlpha(c,windowAt(t,100.55,101.75,133.9,134.95),()=>rushStudy(c,t,shared));
   withAlpha(c,windowAt(t,134.7,135.95,question-.30,question+1.13),()=>{
     sceneTechnique(c,t,shared,noHeader,linkedHands);
   });
-  withAlpha(c,ease(t,question+1.25,question+2.75),()=>sceneFigures(c,t,shared,noHeader));
+  withAlpha(c,(1-handoff)*ease(t,question+1.25,question+2.75),()=>sceneFigures(c,t,shared,noHeader));
   heading(c,t,55,59.5,99.22,100.2,titles.harmonics);
   heading(c,t,100.25,101.45,133.64,134.53,titles.rush);
   heading(c,t,134.57,135.65,question-.91,question-.03,titles.technique);
   heading(c,t,question,question+.87,seam-.32,seam+.48,titles.question);
   heading(c,t,seam+.52,seam+1.5,213.92,215,titles.answer);
+  // Match the recording axis to the fourth string in the opening wide shot of Boya.
+  withAlpha(c,handoff,()=>{
+    c.fillStyle='#0c1a22';c.fillRect(0,0,1920,1080);
+    line(c,lerp(150,480,handoff),lerp(542,629,handoff),
+      lerp(1770,1013,handoff),lerp(542,603,handoff),'rgba(146,192,181,.82)',2);
+  });
 }

@@ -38,7 +38,8 @@ async function run() {
     }
     await send('/done','shots');return;
   }
-  const config={codec:'avc1.64002A',width:1920,height:1080,framerate:fps,bitrate:12000000,
+  // Keep the finely shaded, rapidly dissolving story shots intact in the picture master.
+  const config={codec:'avc1.64002A',width:1920,height:1080,framerate:fps,bitrate:42000000,
                 latencyMode:'realtime',avc:{format:'annexb'}};
   const native=search.get('encoder')!=='jpeg' && typeof VideoEncoder!=='undefined' &&
                (await VideoEncoder.isConfigSupported(config)).supported;
@@ -52,7 +53,7 @@ async function run() {
     for(let n=first;n<last;n++){
       draw(n);
       const frame=new VideoFrame(canvas,{timestamp:Math.round((n-first)*1e6/fps),duration:Math.round(1e6/fps)});
-      encoder.encode(frame,{keyFrame:(n-first)%120===0});frame.close();
+      encoder.encode(frame,{keyFrame:(n-first)%30===0});frame.close();
       if(encoder.encodeQueueSize>7)await encoder.flush();
       if((n-first+1)%60===0||n+1===last){
         await encoder.flush();if(error)throw error;await send('/video',new Blob(chunks));chunks=[];

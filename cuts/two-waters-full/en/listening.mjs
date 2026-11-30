@@ -267,7 +267,7 @@ function compareTracks(c,t,clip){
   atAlpha(c,smooth(t,482.5,487),()=>pair(c,'Classroom comparison recording','课堂比较录音',151,840,26,24));
 }
 function fifth(c,t,clip){
-  eyebrow(c,'Listening experiment','剪点实验');
+  pair(c,'Listening experiment','剪点实验',201,108,24,22);
   atAlpha(c,1-smooth(t,568.7,570),()=>{
     atAlpha(c,1-smooth(t,515,516),()=>headline(c,'How would you describe this phrase?','给这句琴声，留一个形容词。'));
     atAlpha(c,visible(t,516,517.3,562,562.65),()=>headline(c,'Start twelve seconds earlier.','让剪点提前十二秒。'));
@@ -299,7 +299,16 @@ export function prepareListening(shared){initialize(shared)}
 export function listening(c,t,shared){
   initialize(shared);c.save();c.drawImage(scene.bg,0,0);const clip=shared.peaks.clips;
   if(t<480){atAlpha(c,smooth(t,355,356.1)*(1-smooth(t,478.8,480)),()=>fourth(c,t,clip.transition))}
-  else{atAlpha(c,smooth(t,480,481.1)*(1-smooth(t,598.8,600)),()=>fifth(c,t,clip.comparison))}
+  else{
+    const enter=smooth(t,480,481.1),handoff=smooth(t,599.2,600);
+    atAlpha(c,enter*(1-handoff),()=>fifth(c,t,clip.comparison));
+    // Move the chapter-five gold rule onto the opening rule of the final chapter.
+    atAlpha(c,enter,()=>{
+      const y=lerp(99,113,handoff);
+      line(c,lerp(150,154,handoff),y,lerp(184,202,handoff),y,
+        lerpColor(gold,'#e8c88b',handoff),lerp(2,2.1,handoff));
+    });
+  }
   if((t >= 355 && t < 378) || (t >= 456 && t < 470)) boatStory(c,t);
   c.restore();
 }

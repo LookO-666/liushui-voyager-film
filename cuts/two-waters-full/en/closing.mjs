@@ -119,9 +119,9 @@ function guide(c,x,y,w,clip){
 }
 function sweepListen(c,t,clip) {
   const x=154,y=563,w=1604;
-  const inward=reveal(t,600,603),leave=1-reveal(t,645.0,647.4);
+  const inward=reveal(t,600,601),leave=1-reveal(t,645.0,647.4);
+  alpha(c,leave,()=>rule(c,x,113,x+48,113,gold,2.1));
   alpha(c,inward*leave,()=>{
-    rule(c,x,113,x+48,113,gold,2.1);
     bilingual(c,'Flowing Streams','流水',x+67,121,29,gold,26);
     const title=1-reveal(t,613.4,615.25), reframe=reveal(t,615.25,617.1);
     alpha(c,title,()=>{
