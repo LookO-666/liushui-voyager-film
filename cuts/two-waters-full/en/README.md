@@ -102,3 +102,14 @@ Pop-Location
 下载金线字幕版 MP4 后，在本目录运行 `python fade_listening.py two-waters-pr11-gold.mp4 two-waters-pr12-fades.mp4`。输出沿用原片的视频、章节和英文旁白。
 
 淡出版的 SHA-256 为 `e3ebf6645906ee00dfd34b8f1e6ac4d4550efbc89a4a0771ef2dbb1bd0eb2d34`。已核对全部 43,200 帧画面与六章时码，并逐样本核对 59 句旁白、海浪、片尾自然余韵和十二处收尾以外的音频。
+
+## 管平湖演奏镜头修订
+
+05:25.550–05:35.700 的中景让观众同时看见演奏者的目光和双手。右手在岳山附近轻拨，左手按弦后稍作移位。姿态参照故宫博物院刊物所载的管平湖抚琴照片。[第三节史料说明](history_sources.md)
+
+在本目录执行以下两步可将新镜头接回上面的淡出版。局部导出使用支持 `h264_nvenc` 和 `libass` 的 FFmpeg，并在写入成片前核对音轨、章节和画面时码。
+
+```powershell
+python render_tail.py --start 325 --end 336 --work "$fullBuild/guan-render" --output "$fullBuild/guan-picture.mp4"
+python replace_performance.py two-waters-pr12-fades.mp4 "$fullBuild/guan-picture.mp4" two-waters-natural-performance.mp4
+```

@@ -55,3 +55,36 @@ export function pressHand(c){
   paint(c,'M6 -8 Q19 -10 28 -5 M24 17 Q20 19 19 23 M34 37 Q37 34 40 36 M43 41 Q45 42 45 45',null,edge,1.1);
   c.restore();
 }
+
+// The archival performance is held in a medium shot. Use a continuous palm
+// silhouette and show just the exposed edges of the fingers in this projection.
+export function recordingPluck(c,release){
+  c.save();c.lineJoin='round';c.lineCap='round';
+  paint(c,'M21 -6 Q32 -8 43 -4 L63 4 Q71 6 71 9 Q71 12 66 12 L47 8 31 7Z','#bd9877',ink,1.6);
+  paint(c,'M24 -5 Q37 -6 48 0 L64 10 Q71 15 68 18 Q66 20 61 17 L45 10 30 9Z','#cda785',ink,1.6);
+  const tipX=56-release*6,tipY=30-release*8;
+  c.beginPath();c.moveTo(-20,-15);
+  c.bezierCurveTo(-6,-11,5,-12,14,-11);
+  c.bezierCurveTo(25,-13,32,-9,40,-6);c.quadraticCurveTo(52,-2,57,5);
+  c.bezierCurveTo(61,11,tipX+5,tipY-9,tipX+4,tipY-4);
+  c.quadraticCurveTo(tipX+4,tipY,tipX,tipY);
+  c.quadraticCurveTo(tipX-5,tipY,tipX-5,tipY-5);
+  c.quadraticCurveTo(51,13,46,11);c.lineTo(39,9);
+  c.quadraticCurveTo(35,12,33,13);c.quadraticCurveTo(38,16,46,17);
+  c.quadraticCurveTo(52,18,51,21);c.quadraticCurveTo(51,25,45,24);
+  c.lineTo(30,23);c.quadraticCurveTo(22,22,15,17);
+  c.quadraticCurveTo(3,11,-16,10);c.closePath();
+  c.fillStyle=skin;c.fill();c.strokeStyle=ink;c.lineWidth=1.8;c.stroke();
+  paint(c,'M-13 5 Q6 6 16 13 Q24 20 34 21 Q21 21 13 16 Q0 11 -14 9Z',shade);
+  paint(c,'M17 -6 Q26 -7 34 -3 M32 15 Q31 10 35 7',null,edge,1.1);
+  c.restore();
+}
+export function recordingPress(c){
+  c.save();c.lineJoin='round';c.lineCap='round';
+  paint(c,'M24 -4 Q39 -9 52 -5 L73 0 Q81 2 80 5 Q79 8 73 7 L53 4 34 9Z','#bc9775',ink,1.5);
+  paint(c,'M29 -4 Q42 -7 56 -2 L76 7 Q82 10 80 13 Q78 16 72 13 L55 8 35 10Z','#cda884',ink,1.5);
+  paint(c,'M-15 -11 Q3 -11 14 -12 Q29 -15 42 -8 Q51 -6 60 -3 L73 4 Q78 7 76 10 Q75 12 70 11 L55 6 Q50 6 46 8 Q42 11 39 13 Q44 17 52 20 L58 24 Q63 27 62 30 Q61 32 57 32 Q51 32 46 29 L30 23 Q20 21 13 16 Q3 11 -13 12Z',skin,ink,1.8);
+  paint(c,'M-10 7 Q7 8 17 15 Q23 19 31 21 L48 28 Q52 30 56 31 Q50 31 45 28 L29 22 Q19 20 12 16 Q3 11 -11 11Z',shade);
+  paint(c,'M17 -7 Q27 -8 34 -4 M30 9 Q26 15 32 19 Q36 22 42 23 M34 14 Q35 9 40 6 M52 24 Q55 23 57 25',null,edge,1.1);
+  c.restore();
+}

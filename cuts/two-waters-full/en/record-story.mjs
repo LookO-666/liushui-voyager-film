@@ -1,4 +1,4 @@
-import {pluckHand,pressHand} from './performance-hands.mjs';
+import {recordingPluck,recordingPress} from './performance-hands.mjs';
 // Two editorial views: a cited performance in 1956 and a separate catalogue in 1977.
 // The qin player and spacecraft are drawn illustrations. Times are absolute film seconds.
 const W = 1920, H = 1080, TAU = 2 * Math.PI;
@@ -84,33 +84,58 @@ function prepare() {
     oval(c,0,0,11,11,'#162c32');oval(c,-1,-2,5,5,'#27383b');
   });
 }
+// A three-quarter seated figure. The robe carries through both shoulders.
+const robe='#476c63', seam='#354f4c', pale='#a7a78e';
 function garment(c){
-  // Rear sleeve and torso meet at the same seam, below the near arm.
-  draw(c,'M954 315 Q1017 284 1091 299 L1187 327 Q1244 339 1274 412 L1343 600 1293 677 842 702 864 481 Q879 387 954 315Z','#345a58',ink,5);
-  draw(c,'M950 328 Q998 314 1043 326 L1089 429 1048 446 927 364Z','#617e70');
-  draw(c,'M1066 302 L1130 290 1184 320 1151 355 1128 399 1099 363Z','#b9916b',ink,4);
-  draw(c,'M1151 335 L1183 311 1206 332 1180 366 1132 389Z','#d5c6a2',ink,3);
-  draw(c,'M1045 315 L1076 300 1121 356 1131 390 1097 368Z','#b7b6a0',ink,3);
-  draw(c,'M1128 387 Q1146 453 1171 503',null,'#1c3b40',4);
-  for(const [x,y] of [[1137,419],[1149,461]]){line(c,x,y,x+24,y-5,'#263e40',5);oval(c,x+23,y-5,4.3,4,'#ac9971');}
-  draw(c,'M915 429 Q922 467 901 522 M976 422 Q957 467 957 500 M1234 431 Q1235 468 1256 500',null,'#456d64',3);
+  draw(c,'M862 298 C844 306 824 311 801 315 C768 321 742 333 724 358 C705 386 703 434 711 477 L722 548 Q715 584 701 650 L1083 665 Q1092 608 1079 542 L1084 419 C1082 368 1073 340 1030 323 L964 298Z',robe,ink,3.5);
+  draw(c,'M735 438 Q766 456 797 424 Q790 491 812 548 Q770 545 724 567Z','#3c5e56');
+  draw(c,'M973 324 C996 344 1024 353 1049 350 C1068 368 1071 391 1072 414 Q1031 380 1000 380Z','#557669');
+  draw(c,'M815 450 Q824 476 828 512 M847 490 Q851 507 851 521 M986 411 Q978 446 981 460',null,'#547267',2.3);
+  // The neck disappears under the standing collar and stays attached at the nape.
+  draw(c,'M900 257 Q902 282 886 300 L884 307 Q905 322 924 321 Q950 313 968 297 C959 284 958 271 962 252Z','#c69d78',ink,3);
+  draw(c,'M898 284 Q908 302 938 306 Q959 304 961 289 L962 299 Q941 320 911 326 L889 316Z','#b28b68');
+  draw(c,'M870 306 L893 287 Q913 304 939 301 Q954 297 965 288 L974 307 Q952 328 918 339 Q890 335 870 318Z','#344f4a',ink,2.7);
+  draw(c,'M876 308 L893 294 Q907 306 923 307 M929 330 Q947 324 966 308',null,'#789080',1.9);
+  draw(c,'M918 339 C909 362 899 412 897 486',null,seam,3);
+  for(const [x,y] of [[908,379],[900,417]]){
+    line(c,x-4,y+1,x+14,y+4,'#294640',3);
+    oval(c,x+13,y+4,3,2.5,'#89917c');
+  }
+  draw(c,'M908 437 Q894 475 887 517 Q881 551 867 578 Q884 560 893 529Z','#3e6057');
+  draw(c,'M912 453 Q912 486 908 509 M1000 473 Q1003 499 1011 516',null,'#5b796b',2);
 }
 function head(c,t){
-  c.save();c.translate(1105,310);c.rotate(mix(.045,-.012,ease(328,331.5,t))+.008*Math.sin(t*1.35));c.translate(-1105,-310);
-  draw(c,'M1033 214 Q1029 156 1060 129 Q1091 100 1141 107 Q1193 112 1212 147 L1210 190 1216 214 1234 238 Q1237 243 1226 248 L1215 250 1214 264 Q1199 270 1204 280 Q1199 304 1174 311 L1147 307 1125 335 1072 299 1077 273 Q1044 253 1033 214Z','#d0a985',ink,3.8);
-  draw(c,'M1035 219 Q1017 196 1026 158 Q1025 132 1048 113 Q1081 83 1130 87 Q1187 85 1206 115 Q1217 122 1218 148 L1200 158 1184 153 1172 159 Q1143 161 1119 170 L1091 192 1080 223 1063 232 1053 220Z','#394747',ink,4.5);
-  draw(c,'M1038 162 Q1044 130 1076 114 Q1104 94 1145 102 M1057 159 Q1071 135 1102 122 Q1121 113 1145 111 M1158 109 Q1192 108 1202 128',null,'#87968b',2.4);
-  draw(c,'M1075 205 Q1057 187 1051 202 Q1047 222 1068 231',null,'#9c7659',3);
-  draw(c,'M1166 196 Q1183 191 1200 201',null,'#353f39',5);
-  draw(c,'M1177 211 Q1187 212 1198 215 M1166 219 L1175 224 M1194 181 L1200 187',null,'#776750',2.2);
-  draw(c,'M1214 263 Q1206 263 1199 264 M1155 242 Q1162 252 1168 254',null,'#8b745c',2.7);
-  draw(c,'M1115 278 Q1138 298 1162 302',null,'#9e8066',2.5);
+  // Lowered eyes remain on the strings; only a small breath moves the head.
+  c.save();c.translate(931,287);c.rotate(-.21+.004*Math.sin((t-325.55)*1.3));c.translate(-934,-282);
+  draw(c,'M874 156 C878 126 903 111 934 111 C970 111 999 131 1007 162 C1016 191 1004 222 982 247 Q969 262 953 274 Q938 290 922 289 Q905 285 891 274 L885 265 Q880 264 880 259 Q877 257 878 254 L882 249 Q881 245 878 244 L867 241 Q861 240 859 236 Q858 233 861 228 L869 207 Q868 188 871 174Z','#d3ae89',ink,3.25);
+  draw(c,'M956 258 Q976 244 990 226 Q983 247 961 259 Q944 279 932 280 Q922 280 913 276 Q932 284 956 258Z','#c7a17b');
+  // Closely cropped temples and the short upright crown of the archival portraits.
+  const temple=gradient(c,951,137,980,219,[[0,'#44544c'],[.26,'#667467'],[.69,'#96927b'],[1,'#b69c7c']]);
+  draw(c,'M871 166 Q870 145 885 128 Q916 104 961 115 C992 123 1012 146 1012 167 Q1016 189 1000 212 L986 225 979 227 972 212 960 206 953 207 950 195 951 179 Q943 166 937 147 Q906 143 879 150Z',temple);
+  draw(c,'M871 155 Q865 142 872 129 L870 130 Q871 123 876 117 L875 120 Q879 109 889 104 L885 104 Q898 96 912 95 L909 94 Q927 88 947 93 Q967 91 979 104 C994 111 1004 128 1008 144 L1007 154 Q994 147 975 144 Q956 139 940 145 L935 147 932 146 925 149 918 147 Q899 143 879 150Z',gradient(c,944,116,951,152,[[0,'#3c4c46'],[.60,'#405049'],[1,'#4b5a50']]));
+  draw(c,'M871 164 Q866 150 871 132 Q877 107 895 101 M891 103 Q910 91 929 93 M924 93 Q956 88 979 104 C1002 119 1012 146 1012 167 Q1016 192 998 214 L989 223',null,ink,2.8);
+  draw(c,'M878 137 Q878 123 885 115 M889 132 Q889 116 895 109 M903 130 Q904 114 910 106 M921 125 Q922 109 927 103 M940 127 Q946 112 949 108 M958 128 Q959 118 966 113 M979 133 Q980 129 981 124',null,'#5c6e61',1.65);
+  draw(c,'M947 153 L950 166 M956 151 L958 163 M967 150 L969 160 M977 153 L979 163 M989 158 L990 169 M995 166 L995 176 M990 181 L988 190 M981 182 L980 188 M979 215 L977 220',null,'#7e8778',1.4);
+  draw(c,'M952 200 C955 188 967 186 972 194 C979 204 969 220 961 222 L954 219', '#cea882','#856b53',2.2);
+  draw(c,'M955 204 Q960 195 966 198 Q967 203 963 207 M959 213 Q962 211 962 207',null,'#aa8464',1.6);
+  draw(c,'M873 189 Q881 186 890 188 M909 189 Q922 186 933 192',null,'#545548',3.9);
+  draw(c,'M873 199 Q880 196 890 200 Q884 204 878 203Z M906 202 Q916 198 929 204 Q922 209 913 207Z','#d4b898');
+  oval(c,880,200.5,2.35,2.6,'#443f34');oval(c,914.5,204,2.9,2.9,'#443f34');
+  draw(c,'M873 199 Q880 196 890 200 M906 202 Q916 198 929 204',null,'#554e3f',2.25);
+  draw(c,'M874 207 Q880 210 885 210 M908 211 Q917 216 927 213 M894 199 Q889 212 884 220 M868 234 Q872 235 877 232 M888 237 Q896 240 898 248 M920 217 Q925 218 932 216 M905 223 Q911 229 920 231',null,'#a38061',1.65);
+  draw(c,'M879 254 Q886 254 891 252 Q895 251 899 252',null,'#785d49',2.1);
+  draw(c,'M882 259 Q890 261 896 258 M909 276 Q925 286 938 279',null,'#a78363',1.7);
   c.restore();
 }
-// Each onset selects a string for both the fingertip and its visible vibration.
-const beats=[326.30,327.16,328.02,329.07,330.12,331.12,332.15,333.35];
-const notes=[3,1,5,4,2,0,4,2];
-const stringY=(x,n)=>mix(649+n*8.7,548+n*9.3,(x-222)/1390);
+// The yueshan (raised bridge) is on the seated player's right, at screen left.
+// Reflect the instrument in its sloping long axis to retain the room perspective.
+const qinA=-.94, qinB=.141, qinX=1975, qinY=-132;
+const beats=[327.05,330.65];
+const notes=[3,2];
+function stringY(x,n){
+  const u=(x-qinX)/qinA;
+  return mix(649+n*8.7,548+n*9.3,(u-222)/1390)+qinB*u+qinY;
+}
 function instrument(c,t){
   draw(c,'M112 716 Q416 674 730 645 L1680 568 1784 592 1807 651 306 827 124 825Z','#263d3b',ink,5);
   draw(c,'M112 716 L305 741 1784 592 1800 611 310 775 119 748Z','#937f5f',ink,4);
@@ -122,9 +147,9 @@ function instrument(c,t){
   for(let j=0;j<7;j++){
     const y0=649+j*8.7,y1=548+j*9.3;
     let amp=0;for(let i=0;i<beats.length;i++){
-      const dt=t-beats[i],last=i===beats.length-1;
-      if(dt>=0&&dt<(last?2.6:1.4)&&notes[i]===j)
-        amp+=(last?5.5:3.1)*Math.exp(-dt*(last?1.25:3.5))*Math.sin(dt*49);
+      const dt=t-beats[i];
+      if(dt>=0&&dt<.55&&notes[i]===j)
+        amp+=1.4*Math.exp(-7*dt)*Math.sin(dt*44);
     }
     c.beginPath();c.moveTo(222,y0);
     for(let k=1;k<=32;k++){const u=k/32;c.lineTo(222+1390*u,mix(y0,y1,u)+amp*Math.sin(Math.PI*u));}
@@ -133,45 +158,72 @@ function instrument(c,t){
   const hui=[.08,.18,.28,.34,.39,.44,.50,.57,.62,.67,.72,.82,.92];
   for(const u of hui)oval(c,241+1352*u,637-96*u,3.6,2.6,'#dfca9f');
 }
-function arms(c,t){
-  let note=notes[0],curl=0,seated=0;
-  for(let i=0;i<beats.length;i++){
-    const at=beats[i];
-    if(i)note+=(notes[i]-notes[i-1])*ease(beats[i-1]+.22,at-.20,t);
-    curl+=ease(at,at+.13,t)*(1-ease(at+.20,at+.54,t));
-    seated+=ease(at-.33,at-.065,t)*(1-ease(at,at+.21,t));
-  }
-  const end=ease(333.45,334.48,t);
-  const hold=1-ease(333.30,334.45,t),glide=(9*Math.sin((t-325.55)*1.24)+5*Math.sin((t-325.55)*2.36))*hold;
-  const leftX=830+glide,leftY=stringY(leftX-42*1.08,note)-48*1.08;
-  const rightX=1352-5*end,angle=-.10+.06*end;
-  const tipX=rightX+1.07*(62*Math.cos(angle)-48*Math.sin(angle));
-  const rightY=stringY(tipX,note)-1.07*(62*Math.sin(angle)+48*Math.cos(angle))-5*(1-seated)-30*end;
-  // Let the sleeves turn from the shoulders as the wrists move across the instrument.
-  // Their drawn cuffs and the roots of the hands meet at the same moving points.
-  c.save();c.translate(leftX,leftY);c.scale(-1.08,1.08);pressHand(c);c.restore();
-  c.save();const leftDX=(leftX-830)/(830-975),leftDY=(leftY-582)/(830-975);
-  c.transform(1+leftDX,leftDY,0,1,-975*leftDX,-975*leftDY);
-  draw(c,'M972 376 Q944 377 928 402 L886 474 Q866 511 834 544 L808 566 840 596 Q864 591 881 576 L968 498 Q1009 461 1023 410 Q1015 383 994 375Z','#52766a',ink,4);
-  draw(c,'M839 545 L863 563 877 579 844 607 815 584 801 570Z','#b9b399',ink,3);
-  c.restore();
-  c.save();c.translate(rightX,rightY);c.scale(1.07,1.07);c.rotate(angle);
-  pluckHand(c,curl+.45*end);c.restore();
-  c.save();const rightDX=(rightX-1352)/(1352-1190),rightDY=(rightY-554)/(1352-1190);
-  c.transform(1+rightDX,rightDY,0,1,-1190*rightDX,-1190*rightDY);
-  draw(c,'M1188 367 Q1207 365 1220 382 Q1231 402 1241 425 L1291 496 Q1311 516 1345 534 L1330 579 Q1295 580 1269 564 L1206 524 1145 447 Q1134 425 1145 395 Q1155 375 1188 367Z','#628477',ink,4.6);
-  draw(c,'M1308 516 Q1329 526 1348 531 L1366 538 1346 581 1320 579 1304 570Z','#c0b79b',ink,3.2);
-  draw(c,'M1172 402 Q1181 431 1194 448 M1253 496 Q1279 521 1301 528',null,'#789081',3);
-  c.restore();
+// Wrists grow from shallow, angled cuffs. The forearms turn at relaxed elbows;
+// only the hand and the last part of each sleeve follow the small finger action.
+function sleeves(c, pluckWrist, pressWrist) {
+  const [x,y]=pluckWrist, [u,v]=pressWrist;
+  c.lineJoin='round';c.lineCap='round';
+  // Player's right arm at screen left. The top has no enclosing shoulder seam.
+  c.beginPath();c.moveTo(805,316);
+  c.bezierCurveTo(770,319,742,331,727,351);
+  c.bezierCurveTo(698,389,712,458,695,496);
+  c.bezierCurveTo(677,522,x+52,y-54,x+9,y-22);
+  c.quadraticCurveTo(x+4,y-12,x+10,y+1);
+  c.lineTo(x+29,y+16);
+  c.bezierCurveTo(x+82,y-10,736,568,759,545);
+  c.bezierCurveTo(775,525,776,474,793,434);
+  c.bezierCurveTo(807,404,819,384,823,360);c.closePath();
+  c.fillStyle=robe;c.fill();
+  c.beginPath();c.moveTo(803,316);c.bezierCurveTo(764,320,741,332,727,351);
+  c.bezierCurveTo(698,389,712,458,695,496);c.bezierCurveTo(677,522,x+52,y-54,x+9,y-22);
+  c.moveTo(x+29,y+16);c.bezierCurveTo(x+82,y-10,736,568,759,545);c.bezierCurveTo(775,522,776,474,793,434);
+  c.strokeStyle=ink;c.lineWidth=3.4;c.stroke();
+  draw(c,'M716 491 Q725 504 722 517 M751 503 Q749 522 738 536 M777 386 Q777 401 769 416',null,'#628275',2.2);
+  c.save();c.translate(x,y);
+  draw(c,'M7 -23 L26 -31 Q32 -21 43 -12 L49 -3 27 15 Q17 9 11 1Z',pale,ink,2.7);
+  draw(c,'M18 -20 Q25 -9 35 -6',null,'#85927f',1.6);c.restore();
+  // The left elbow stays low beside the ribs. Light catches the bent forearm.
+  c.beginPath();c.moveTo(988,315);
+  c.bezierCurveTo(1033,317,1065,336,1077,365);
+  c.bezierCurveTo(1091,403,1070,472,1082,495);
+  c.bezierCurveTo(1092,514,u-72,v-40,u-10,v-18);
+  c.lineTo(u-13,v+11);
+  c.bezierCurveTo(u-60,v+6,1050,562,1034,545);
+  c.bezierCurveTo(1014,524,1003,470,999,448);
+  c.bezierCurveTo(992,416,990,387,984,358);c.closePath();
+  c.fillStyle='#52766b';c.fill();
+  c.beginPath();c.moveTo(988,315);c.bezierCurveTo(1033,317,1065,336,1077,365);
+  c.bezierCurveTo(1091,403,1070,472,1082,495);c.bezierCurveTo(1092,514,u-72,v-40,u-10,v-18);
+  c.moveTo(u-13,v+11);c.bezierCurveTo(u-60,v+6,1050,562,1034,545);c.bezierCurveTo(1014,524,1003,470,999,448);
+  c.strokeStyle=ink;c.lineWidth=3.4;c.stroke();
+  draw(c,'M1058 484 Q1058 504 1069 516 M1047 512 Q1051 526 1064 532 M1039 360 Q1051 380 1051 394',null,'#709083',2.1);
+  c.save();c.translate(u,v);
+  draw(c,'M-33 -27 L-6 -20 Q2 -18 6 -13 L-2 10 -15 14 -42 4Z',pale,ink,2.7);
+  draw(c,'M-15 -13 L-22 3',null,'#869581',1.6);c.restore();
+}
+function arms(c,t) {
+  // Two understated gestures while the narrator introduces the recording.
+  // The left hand prepares the second note in advance, then rests on the string.
+  const reach=ease(328.9,330.12,t);
+  const note=mix(notes[0],notes[1],reach);
+  let release=0;
+  for(const at of beats)
+    release+=ease(at,at+.12,t)*(1-ease(at+.22,at+.59,t));
+  const px=572+2*release,py=stringY(px-56,note)-30-1.5*release;
+  const sx=1140+24*reach,sy=stringY(sx+57,note)-32;
+  c.save();c.translate(px,py);c.scale(-1,1);recordingPluck(c,release);c.restore();
+  c.save();c.translate(sx,sy);recordingPress(c);c.restore();
+  sleeves(c,[px,py],[sx,sy]);
 }
 function playerShot(c,t){
   c.fillStyle='#11242b';c.fillRect(0,0,W,H);c.drawImage(room,0,0);
-  const wide=ease(325.55,330.0,t),detail=ease(330.15,331.5,t),last=ease(333.9,335.60,t);
-  const zoom=1+.055*wide+.88*detail+.47*last;
-  c.save();c.translate(960,445);c.scale(zoom,zoom);
-  c.translate(-mix(930,1273,detail)-18*last,-mix(427,538,detail)-13*last);
-  garment(c);head(c,t);instrument(c,t);arms(c,t);c.restore();
-  const label=1-ease(330.0,330.85,t);
+  // Hold the whole seated figure, both wrists and the bridge in the same shot.
+  const approach=ease(325.98,334.85,t),zoom=1+.047*approach;
+  c.save();c.translate(960,445);c.scale(zoom,zoom);c.translate(-955-7*approach,-434);
+  garment(c);head(c,t);
+  c.save();c.transform(qinA,qinB,0,1,qinX,qinY);instrument(c,t);c.restore();
+  arms(c,t);c.restore();
+  const label=1-ease(334.6,335.5,t);
   if(label>0){
     c.save();c.globalAlpha*=label;
     line(c,131,111,131,238,'#944f41',6);
