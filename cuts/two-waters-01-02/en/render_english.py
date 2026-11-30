@@ -19,6 +19,8 @@ def main():
     parser.add_argument('--scratch', type=Path, required=True)
     parser.add_argument('--output', type=Path, default=Path('picture_en.mp4'))
     parser.add_argument('--workers', type=int, default=3)
+    parser.add_argument('--start', type=int, default=0, help='First frame (inclusive)')
+    parser.add_argument('--end', type=int, default=215*60, help='Last frame (exclusive)')
     parser.add_argument('--shots', help='Optional comma-separated times for visual proofing')
     parser.add_argument('--shots-dir', type=Path)
     opts=parser.parse_args()
@@ -32,13 +34,14 @@ def main():
         if opts.full_cut:
             shutil.copyfile(HERE/'qin_en.mjs',engine/'qin-base.mjs')
             shutil.copyfile(full_opening/'listening-picture.mjs',engine/'qin.mjs')
+            shutil.copyfile(full_opening.parent/'silhouette.mjs',engine/'silhouette.mjs')
         else:
             shutil.copyfile(HERE/'qin_en.mjs',engine/'qin.mjs')
         cues=opts.cues or (full_opening/'cues.json' if opts.full_cut else HERE/'cues_en.json')
         cmd=[sys.executable,'-u',str(engine/'render_film.py'),'--clean',
              '--cues',str(cues.resolve()),'--peaks',str((opts.peaks or HERE/'peaks_en.json').resolve()),
              '--scratch',str((opts.scratch/'parts').resolve()),'--output',str(opts.output.resolve()),
-             '--workers',str(opts.workers)]
+             '--workers',str(opts.workers),'--start',str(opts.start),'--end',str(opts.end)]
         if opts.shots:
             cmd.extend(['--shots',opts.shots])
             if opts.shots_dir:cmd.extend(['--shots-dir',str(opts.shots_dir.resolve())])

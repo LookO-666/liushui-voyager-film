@@ -1,6 +1,10 @@
 # Two Waters on the Golden Record · 金唱片上的两种水
 
-UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名与引文由同一声线讲述。**[下载金线字幕版全片（1080p60 MP4）](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-pr11-gold-cfc945f/two-waters-pr11-gold.mp4)** · [金线字幕 ASS](captions-gold.ass) · [中英双语字幕 SRT](captions.srt)
+UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名与引文由同一声线讲述。
+
+**[下载剪影版全片（12 分钟，1080p60）](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/two-waters-gold-silhouettes.mp4)** · [下载剪影镜头预览（17 秒，720p60）](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/silhouette-scenes.mp4)
+
+[此前的金线字幕版](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-pr11-gold-cfc945f/two-waters-pr11-gold.mp4) · [金线字幕 ASS](captions-gold.ass) · [中英双语字幕 SRT](captions.srt)
 
 [PR #11 原始审片](review.mp4)采用 960×540、24 fps。下表和 [1080p60 顺序播放清单](review-1080.m3u)收录该版原始分节，供组员与金线字幕版对照。
 
@@ -88,4 +92,38 @@ Push-Location $fullBuild
     -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -video_track_timescale 60000 `
     -c:a copy -avoid_negative_ts disabled -movflags +faststart two-waters-pr11-gold.mp4
 Pop-Location
+```
+
+## 古琴演示淡出版
+
+以 [PR #12 的金线字幕成片](https://github.com/LookO-666/liushui-voyager-film/releases/tag/review-pr11-gold-cfc945f) 为输入，在下列十二段古琴演示末尾逐渐收声。短句 A 的淡出为 0.30 秒，短句 B 和连奏结尾同为 0.50 秒。第五章的两次试听在相同的原曲位置使用同一条 0.75 秒曲线。
+
+| 演示 | 全片收尾时码 |
+| --- | --- |
+| 泛音、滚拂、短句 A、短句 B、连奏、章末 | 01:30、02:14、02:59.320、03:03.990、03:11.010、03:35 |
+| 琴谱示范、危舟试听、两次课堂对照、滚拂回返、琴声回答 | 05:25、07:20、08:35、09:22、10:46、11:28.100 |
+
+下载金线字幕版 MP4 后，在本目录运行 `python fade_listening.py two-waters-pr11-gold.mp4 two-waters-pr12-fades.mp4`。输出沿用原片的视频、章节和英文旁白。
+
+淡出版的 SHA-256 为 `e3ebf6645906ee00dfd34b8f1e6ac4d4550efbc89a4a0771ef2dbb1bd0eb2d34`。已核对全部 43,200 帧画面与六章时码，并逐样本核对 59 句旁白、海浪、片尾自然余韵和十二处收尾以外的音频。
+
+## 管平湖演奏镜头修订
+
+05:25.550–05:35.700 的中景让观众同时看见演奏者的目光和双手。右手在岳山附近轻拨，左手按弦后稍作移位。姿态参照故宫博物院刊物所载的管平湖抚琴照片。[第三节史料说明](history_sources.md)
+
+在本目录执行以下两步可将新镜头接回上面的淡出版。局部导出使用支持 `h264_nvenc` 和 `libass` 的 FFmpeg，并在写入成片前核对音轨、章节和画面时码。
+
+```powershell
+python render_tail.py --start 325 --end 336 --work "$fullBuild/guan-render" --output "$fullBuild/guan-picture.mp4"
+python replace_performance.py two-waters-pr12-fades.mp4 "$fullBuild/guan-picture.mp4" two-waters-natural-performance.mp4
+```
+
+## 人物剪影版
+
+以管平湖演奏镜头修订版为底片。伯牙和钟子期、张孔山、管平湖、舟中乘客，以及滑音、拓印和抓握船舷的手部特写都使用墨黑实形，朝向光源的一侧带暖金边光。琴弦、谱面、船舷和技法指示单独绘制，手指越过器物的部分置于前景。
+
+若需重建上一节的底片，请在 `ccf69b4` 版本运行其命令。随后回到当前版本，在本目录执行以下命令。程序按原片关键帧切出六段画面，使用同一份金线字幕，并在导出前逐包核对完整音轨和其余画面。
+
+```powershell
+python finish_silhouettes.py two-waters-natural-performance.mp4 two-waters-gold-silhouettes.mp4 --work "$fullBuild/silhouettes"
 ```
