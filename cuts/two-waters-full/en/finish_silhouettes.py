@@ -1,4 +1,4 @@
-"""Insert the new silhouette scenes into the continuous natural-performance master."""
+"""Insert the silhouette or three-scene revision into its verified continuous master."""
 import argparse
 import os
 from pathlib import Path
@@ -12,9 +12,11 @@ from replace_performance import digest, ledger, metadata, run
 
 HERE = Path(__file__).resolve().parent
 BASE_SHA256 = "9a05c8cbfc06db68d53e7bb36b27d6b761d168505a6293d0160e1d89dd7f8adf"
+PR13_SHA256 = "e645e543b4456d4262924bfd01c39d7a7a9cdde1717484000dbae9116915aacc"
 FPS = 60
-# Each interval starts and ends on an independent picture in the source master.
+# Each interval starts and ends on an independent picture in its source master.
 WINDOWS = ((162, 176), (214, 254), (268, 298), (324, 336), (354, 378), (456, 470))
+FOCUS_WINDOWS = ((162, 176), (214, 228), (324, 336))
 
 
 def sections(start, end):
@@ -23,8 +25,8 @@ def sections(start, end):
     return [(start, end)]
 
 
-def render(work, ffmpeg):
-    for start, end in WINDOWS:
+def render(work, ffmpeg, windows=WINDOWS):
+    for start, end in windows:
         for a, b in sections(start, end):
             output = work / f"clean-{a}-{b}.mp4"
             scratch = work / f"render-{a}"
@@ -45,7 +47,7 @@ def playlist(path, items):
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def verify(ffmpeg, work, source, output):
+def verify(ffmpeg, work, source, output, windows=WINDOWS):
     if ledger(ffmpeg, work, source, "0:a:0") != ledger(ffmpeg, work, output, "0:a:0"):
         raise ValueError("Audio packets or timestamps changed")
     if metadata(ffmpeg, work, source) != metadata(ffmpeg, work, output):
@@ -56,7 +58,7 @@ def verify(ffmpeg, work, source, output):
         raise ValueError("Video configuration or frame count changed")
     old, new = old[first:], new[first:]
     previous = 0
-    for start, end in WINDOWS:
+    for start, end in windows:
         if old[previous:start*FPS] != new[previous:start*FPS]:
             raise ValueError(f"Original pictures changed before {start} seconds")
         previous = end*FPS
@@ -68,18 +70,18 @@ def verify(ffmpeg, work, source, output):
         raise ValueError("Video presentation times changed")
 
 
-def finish(ffmpeg, source, clean, output):
+def finish(ffmpeg, source, clean, output, windows=WINDOWS):
     with TemporaryDirectory(prefix="silhouette-finish-", dir=clean) as tmp:
         work = Path(tmp)
         shutil.copyfile(HERE / "captions-gold.ass", work / "gold.ass")
-        boundaries = [time for pair in WINDOWS for time in pair]
+        boundaries = [time for pair in windows for time in pair]
         run(ffmpeg, work, "-i", source, "-map", "0:v:0", "-c", "copy", "-map_chapters", "-1",
             "-f", "segment", "-segment_times", ",".join(map(str, boundaries)), "-reset_timestamps", "1",
             "-segment_format", "mp4", "-segment_format_options",
             "video_track_timescale=60000:avoid_negative_ts=disabled", "piece-%02d.mp4")
         timeline = []
         previous = 0
-        for i, (start, end) in enumerate(WINDOWS):
+        for i, (start, end) in enumerate(windows):
             timeline.append((work / f"piece-{2*i:02}.mp4", start-previous))
             playlist(work / "clean.ffconcat", [(clean / f"clean-{a}-{b}.mp4", b-a)
                                                for a, b in sections(start, end)])
@@ -105,7 +107,7 @@ def finish(ffmpeg, source, clean, output):
                 "-map_chapters", "1", "-map_metadata", "1", "-map_metadata:s:a:0", "1:s:a:0",
                 "-c", "copy", "-video_track_timescale", "60000", "-avoid_negative_ts", "disabled",
                 "-movflags", "+faststart", candidate)
-            verify(ffmpeg, work, source, candidate)
+            verify(ffmpeg, work, source, candidate, windows)
             os.replace(candidate, output)
         finally:
             candidate.unlink(missing_ok=True)
@@ -120,9 +122,10 @@ if __name__ == "__main__":
     parser.add_argument("--ffmpeg", default=os.environ.get("FFMPEG") or shutil.which("ffmpeg"))
     args = parser.parse_args()
     source, output, work = (p.resolve() for p in (args.master, args.output, args.work))
-    if not args.ffmpeg or source == output or digest(source) != BASE_SHA256:
-        parser.error("Supply FFmpeg, the natural-performance master, and a separate output file")
+    windows = {BASE_SHA256: WINDOWS, PR13_SHA256: FOCUS_WINDOWS}.get(digest(source))
+    if not args.ffmpeg or source == output or windows is None:
+        parser.error("Supply FFmpeg, the natural-performance or PR #13 master, and a separate output file")
     work.mkdir(parents=True, exist_ok=True)
     if not args.use_rendered:
-        render(work, args.ffmpeg)
-    finish(args.ffmpeg, source, work, output)
+        render(work, args.ffmpeg, windows)
+    finish(args.ffmpeg, source, work, output, windows)

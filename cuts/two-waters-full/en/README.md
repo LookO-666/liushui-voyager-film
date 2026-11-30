@@ -122,8 +122,16 @@ python replace_performance.py two-waters-pr12-fades.mp4 "$fullBuild/guan-picture
 
 以管平湖演奏镜头修订版为底片。伯牙和钟子期、张孔山、管平湖、舟中乘客，以及滑音、拓印和抓握船舷的手部特写都使用墨黑实形，朝向光源的一侧带暖金边光。琴弦、谱面、船舷和技法指示单独绘制，手指越过器物的部分置于前景。
 
-若需重建上一节的底片，请在 `ccf69b4` 版本运行其命令。随后回到当前版本，在本目录执行以下命令。程序按原片关键帧切出六段画面，使用同一份金线字幕，并在导出前逐包核对完整音轨和其余画面。
+若需重建上一节的底片，请在 `ccf69b4` 版本运行其命令。随后在 PR #13 的 `05fbdab` 版本执行以下命令。程序按原片关键帧切出六段画面，使用同一份金线字幕，并在导出前逐包核对完整音轨和其余画面。
 
 ```powershell
 python finish_silhouettes.py two-waters-natural-performance.mp4 two-waters-gold-silhouettes.mp4 --work "$fullBuild/silhouettes"
+```
+
+## 三处镜头节奏修订
+
+从 [PR #13 的剪影版完整成片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/two-waters-gold-silhouettes.mp4) 重建本版。02:44 的滑音示范先拨第四弦，亮点随后跟随左指滑行，最后再合看两手。03:37.683 的拨弦接原琴声，03:38.683 随 “Across from him” 切到钟子期。05:25.550–05:35.700 固定中景演示管平湖拨、按、滑、停的动作，保留资料馆旁白及句后的安静。
+
+```powershell
+python finish_silhouettes.py two-waters-gold-silhouettes.mp4 two-waters-three-scene-focus.mp4 --work "$fullBuild/three-scene-focus"
 ```
