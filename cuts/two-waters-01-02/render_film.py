@@ -54,6 +54,8 @@ def run_piece(opt, first, last, scratch, samples=None):
             assets={'/stage.mjs':ROOT/'stage.mjs','/opening.mjs':ROOT/'opening.mjs','/qin.mjs':ROOT/'qin.mjs','/peaks.json':opt.peaks,'/cues.json':opt.cues}
             if (ROOT/'qin-base.mjs').is_file():
                 assets['/qin-base.mjs']=ROOT/'qin-base.mjs'
+            if (ROOT/'silhouette.mjs').is_file():
+                assets['/silhouette.mjs']=ROOT/'silhouette.mjs'
             assets.update(getattr(opt,'scene_files',{}))
             if path=='/':
                 self.answer(200,PAGE,'text/html; charset=utf-8');return

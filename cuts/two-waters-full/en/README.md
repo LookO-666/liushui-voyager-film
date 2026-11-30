@@ -113,3 +113,13 @@ Pop-Location
 python render_tail.py --start 325 --end 336 --work "$fullBuild/guan-render" --output "$fullBuild/guan-picture.mp4"
 python replace_performance.py two-waters-pr12-fades.mp4 "$fullBuild/guan-picture.mp4" two-waters-natural-performance.mp4
 ```
+
+## 人物剪影版
+
+以管平湖演奏镜头修订版为底片。伯牙和钟子期、张孔山、管平湖、舟中乘客，以及滑音、拓印和抓握船舷的手部特写都使用墨黑实形，朝向光源的一侧带暖金边光。琴弦、谱面、船舷和技法指示单独绘制，手指越过器物的部分置于前景。
+
+若需重建上一节的底片，请在 `ccf69b4` 版本运行其命令。随后回到当前版本，在本目录执行以下命令。程序按原片关键帧切出六段画面，使用同一份金线字幕，并在导出前逐包核对完整音轨和其余画面。
+
+```powershell
+python finish_silhouettes.py two-waters-natural-performance.mp4 two-waters-gold-silhouettes.mp4 --work "$fullBuild/silhouettes"
+```

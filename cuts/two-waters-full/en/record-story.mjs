@@ -1,3 +1,4 @@
+import {silhouette} from './silhouette.mjs';
 import {recordingPluck,recordingPress} from './performance-hands.mjs';
 // Two editorial views: a cited performance in 1956 and a separate catalogue in 1977.
 // The qin player and spacecraft are drawn illustrations. Times are absolute film seconds.
@@ -85,46 +86,17 @@ function prepare() {
   });
 }
 // A three-quarter seated figure. The robe carries through both shoulders.
-const robe='#476c63', seam='#354f4c', pale='#a7a78e';
 function garment(c){
-  draw(c,'M862 298 C844 306 824 311 801 315 C768 321 742 333 724 358 C705 386 703 434 711 477 L722 548 Q715 584 701 650 L1083 665 Q1092 608 1079 542 L1084 419 C1082 368 1073 340 1030 323 L964 298Z',robe,ink,3.5);
-  draw(c,'M735 438 Q766 456 797 424 Q790 491 812 548 Q770 545 724 567Z','#3c5e56');
-  draw(c,'M973 324 C996 344 1024 353 1049 350 C1068 368 1071 391 1072 414 Q1031 380 1000 380Z','#557669');
-  draw(c,'M815 450 Q824 476 828 512 M847 490 Q851 507 851 521 M986 411 Q978 446 981 460',null,'#547267',2.3);
-  // The neck disappears under the standing collar and stays attached at the nape.
-  draw(c,'M900 257 Q902 282 886 300 L884 307 Q905 322 924 321 Q950 313 968 297 C959 284 958 271 962 252Z','#c69d78',ink,3);
-  draw(c,'M898 284 Q908 302 938 306 Q959 304 961 289 L962 299 Q941 320 911 326 L889 316Z','#b28b68');
-  draw(c,'M870 306 L893 287 Q913 304 939 301 Q954 297 965 288 L974 307 Q952 328 918 339 Q890 335 870 318Z','#344f4a',ink,2.7);
-  draw(c,'M876 308 L893 294 Q907 306 923 307 M929 330 Q947 324 966 308',null,'#789080',1.9);
-  draw(c,'M918 339 C909 362 899 412 897 486',null,seam,3);
-  for(const [x,y] of [[908,379],[900,417]]){
-    line(c,x-4,y+1,x+14,y+4,'#294640',3);
-    oval(c,x+13,y+4,3,2.5,'#89917c');
-  }
-  draw(c,'M908 437 Q894 475 887 517 Q881 551 867 578 Q884 560 893 529Z','#3e6057');
-  draw(c,'M912 453 Q912 486 908 509 M1000 473 Q1003 499 1011 516',null,'#5b796b',2);
+  draw(c,'M862 298 C844 306 824 311 801 315 C768 321 742 333 724 358 C728 390 770 403 785 422 C799 445 796 480 794 508 Q789 574 770 650 L1051 665 Q1033 602 1026 546 C1019 506 1019 455 1031 422 C1042 396 1060 373 1072 353 Q1056 332 1030 323 L964 298Z',ink,ink,3.5);
+  draw(c,'M900 257 Q902 282 886 300 L884 307 Q905 322 924 321 Q950 313 968 297 C959 284 958 271 962 252Z',ink,ink,3);
+  draw(c,'M870 306 L893 287 Q913 304 939 301 Q954 297 965 288 L974 307 Q952 328 918 339 Q890 335 870 318Z',ink,ink,2.7);
 }
 function head(c,t){
-  // Lowered eyes remain on the strings; only a small breath moves the head.
+  // The lowered profile inclines slightly with the breath.
   c.save();c.translate(931,287);c.rotate(-.21+.004*Math.sin((t-325.55)*1.3));c.translate(-934,-282);
-  draw(c,'M874 156 C878 126 903 111 934 111 C970 111 999 131 1007 162 C1016 191 1004 222 982 247 Q969 262 953 274 Q938 290 922 289 Q905 285 891 274 L885 265 Q880 264 880 259 Q877 257 878 254 L882 249 Q881 245 878 244 L867 241 Q861 240 859 236 Q858 233 861 228 L869 207 Q868 188 871 174Z','#d3ae89',ink,3.25);
-  draw(c,'M956 258 Q976 244 990 226 Q983 247 961 259 Q944 279 932 280 Q922 280 913 276 Q932 284 956 258Z','#c7a17b');
-  // Closely cropped temples and the short upright crown of the archival portraits.
-  const temple=gradient(c,951,137,980,219,[[0,'#44544c'],[.26,'#667467'],[.69,'#96927b'],[1,'#b69c7c']]);
-  draw(c,'M871 166 Q870 145 885 128 Q916 104 961 115 C992 123 1012 146 1012 167 Q1016 189 1000 212 L986 225 979 227 972 212 960 206 953 207 950 195 951 179 Q943 166 937 147 Q906 143 879 150Z',temple);
-  draw(c,'M871 155 Q865 142 872 129 L870 130 Q871 123 876 117 L875 120 Q879 109 889 104 L885 104 Q898 96 912 95 L909 94 Q927 88 947 93 Q967 91 979 104 C994 111 1004 128 1008 144 L1007 154 Q994 147 975 144 Q956 139 940 145 L935 147 932 146 925 149 918 147 Q899 143 879 150Z',gradient(c,944,116,951,152,[[0,'#3c4c46'],[.60,'#405049'],[1,'#4b5a50']]));
-  draw(c,'M871 164 Q866 150 871 132 Q877 107 895 101 M891 103 Q910 91 929 93 M924 93 Q956 88 979 104 C1002 119 1012 146 1012 167 Q1016 192 998 214 L989 223',null,ink,2.8);
-  draw(c,'M878 137 Q878 123 885 115 M889 132 Q889 116 895 109 M903 130 Q904 114 910 106 M921 125 Q922 109 927 103 M940 127 Q946 112 949 108 M958 128 Q959 118 966 113 M979 133 Q980 129 981 124',null,'#5c6e61',1.65);
-  draw(c,'M947 153 L950 166 M956 151 L958 163 M967 150 L969 160 M977 153 L979 163 M989 158 L990 169 M995 166 L995 176 M990 181 L988 190 M981 182 L980 188 M979 215 L977 220',null,'#7e8778',1.4);
-  draw(c,'M952 200 C955 188 967 186 972 194 C979 204 969 220 961 222 L954 219', '#cea882','#856b53',2.2);
-  draw(c,'M955 204 Q960 195 966 198 Q967 203 963 207 M959 213 Q962 211 962 207',null,'#aa8464',1.6);
-  draw(c,'M873 189 Q881 186 890 188 M909 189 Q922 186 933 192',null,'#545548',3.9);
-  draw(c,'M873 199 Q880 196 890 200 Q884 204 878 203Z M906 202 Q916 198 929 204 Q922 209 913 207Z','#d4b898');
-  oval(c,880,200.5,2.35,2.6,'#443f34');oval(c,914.5,204,2.9,2.9,'#443f34');
-  draw(c,'M873 199 Q880 196 890 200 M906 202 Q916 198 929 204',null,'#554e3f',2.25);
-  draw(c,'M874 207 Q880 210 885 210 M908 211 Q917 216 927 213 M894 199 Q889 212 884 220 M868 234 Q872 235 877 232 M888 237 Q896 240 898 248 M920 217 Q925 218 932 216 M905 223 Q911 229 920 231',null,'#a38061',1.65);
-  draw(c,'M879 254 Q886 254 891 252 Q895 251 899 252',null,'#785d49',2.1);
-  draw(c,'M882 259 Q890 261 896 258 M909 276 Q925 286 938 279',null,'#a78363',1.7);
+  draw(c,'M874 156 C878 126 903 111 934 111 C970 111 999 131 1007 162 C1016 191 1004 222 982 247 Q969 262 953 274 Q938 290 922 289 Q905 285 891 274 L885 265 Q880 264 880 259 Q877 257 878 254 L882 249 Q881 245 878 244 L867 241 Q861 240 859 236 Q858 233 861 228 L869 207 Q868 188 871 174Z',ink,ink,3.25);
+  // A few short points along the crown survive at review size.
+  draw(c,'M871 166 Q865 146 872 129 L870 130 Q871 123 876 117 L875 120 Q879 109 889 104 L885 104 Q898 96 912 95 L909 94 Q927 88 947 93 Q967 91 979 104 C1002 119 1012 146 1012 167 Q1016 192 998 214 L986 226 953 208 933 149 879 151Z',ink,ink,2.8);
   c.restore();
 }
 // The yueshan (raised bridge) is on the seated player's right, at screen left.
@@ -136,11 +108,15 @@ function stringY(x,n){
   const u=(x-qinX)/qinA;
   return mix(649+n*8.7,548+n*9.3,(u-222)/1390)+qinB*u+qinY;
 }
+const soundboard='M168 664 Q195 633 244 630 L417 611 Q451 610 481 599 L508 589 Q543 579 610 579 L1459 523 Q1519 520 1552 535 L1648 528 Q1701 524 1724 547 L1744 599 Q1739 623 1692 632 L781 727 Q711 730 668 716 Q627 702 589 709 L281 745 Q207 751 166 720Z';
+// Include the thick rim painted around the far edge of the recording instrument.
+const recordingBoard=new Path2D();
+recordingBoard.addPath(new Path2D(soundboard),new DOMMatrix([qinA,qinB,0,1,qinX,qinY-7]));
 function instrument(c,t){
   draw(c,'M112 716 Q416 674 730 645 L1680 568 1784 592 1807 651 306 827 124 825Z','#263d3b',ink,5);
   draw(c,'M112 716 L305 741 1784 592 1800 611 310 775 119 748Z','#937f5f',ink,4);
   draw(c,'M307 804 L365 796 342 891 285 891Z M1666 640 L1707 637 1749 787 1703 787Z','#354b46',ink,3);
-  draw(c,'M168 664 Q195 633 244 630 L417 611 Q451 610 481 599 L508 589 Q543 579 610 579 L1459 523 Q1519 520 1552 535 L1648 528 Q1701 524 1724 547 L1744 599 Q1739 623 1692 632 L781 727 Q711 730 668 716 Q627 702 589 709 L281 745 Q207 751 166 720Z','#563e32',ink,5);
+  draw(c,soundboard,'#563e32',ink,5);
   draw(c,'M168 660 Q194 633 244 630 L417 612 Q451 611 481 599 L508 589 Q547 578 610 579 L1459 524 Q1512 521 1551 537 L1648 530 Q1696 526 1717 549 L1736 592 Q1735 610 1690 616 L778 711 Q710 715 670 700 Q628 689 592 694 L276 729 Q208 736 167 711Z','#80624a',ink,3);
   draw(c,'M247 635 Q525 609 656 597 L1525 537 M240 716 Q411 702 583 680 M915 682 Q1329 649 1705 599',null,'#a0835b',2.1);
   draw(c,'M1599 539 Q1606 538 1611 541 L1631 608 Q1622 614 1617 610Z','#4b4034','#b59d75',1.8);
@@ -173,16 +149,15 @@ function sleeves(c, pluckWrist, pressWrist) {
   c.bezierCurveTo(x+82,y-10,736,568,759,545);
   c.bezierCurveTo(775,525,776,474,793,434);
   c.bezierCurveTo(807,404,819,384,823,360);c.closePath();
-  c.fillStyle=robe;c.fill();
+  c.fillStyle=ink;c.fill();
   c.beginPath();c.moveTo(803,316);c.bezierCurveTo(764,320,741,332,727,351);
   c.bezierCurveTo(698,389,712,458,695,496);c.bezierCurveTo(677,522,x+52,y-54,x+9,y-22);
   c.moveTo(x+29,y+16);c.bezierCurveTo(x+82,y-10,736,568,759,545);c.bezierCurveTo(775,522,776,474,793,434);
   c.strokeStyle=ink;c.lineWidth=3.4;c.stroke();
-  draw(c,'M716 491 Q725 504 722 517 M751 503 Q749 522 738 536 M777 386 Q777 401 769 416',null,'#628275',2.2);
   c.save();c.translate(x,y);
-  draw(c,'M7 -23 L26 -31 Q32 -21 43 -12 L49 -3 27 15 Q17 9 11 1Z',pale,ink,2.7);
-  draw(c,'M18 -20 Q25 -9 35 -6',null,'#85927f',1.6);c.restore();
-  // The left elbow stays low beside the ribs. Light catches the bent forearm.
+  draw(c,'M7 -23 L26 -31 Q32 -21 43 -12 L49 -3 27 15 Q17 9 11 1Z',ink,ink,2.7);
+  c.restore();
+  // The left elbow stays low beside the ribs.
   c.beginPath();c.moveTo(988,315);
   c.bezierCurveTo(1033,317,1065,336,1077,365);
   c.bezierCurveTo(1091,403,1070,472,1082,495);
@@ -191,15 +166,14 @@ function sleeves(c, pluckWrist, pressWrist) {
   c.bezierCurveTo(u-60,v+6,1050,562,1034,545);
   c.bezierCurveTo(1014,524,1003,470,999,448);
   c.bezierCurveTo(992,416,990,387,984,358);c.closePath();
-  c.fillStyle='#52766b';c.fill();
+  c.fillStyle=ink;c.fill();
   c.beginPath();c.moveTo(988,315);c.bezierCurveTo(1033,317,1065,336,1077,365);
   c.bezierCurveTo(1091,403,1070,472,1082,495);c.bezierCurveTo(1092,514,u-72,v-40,u-10,v-18);
   c.moveTo(u-13,v+11);c.bezierCurveTo(u-60,v+6,1050,562,1034,545);c.bezierCurveTo(1014,524,1003,470,999,448);
   c.strokeStyle=ink;c.lineWidth=3.4;c.stroke();
-  draw(c,'M1058 484 Q1058 504 1069 516 M1047 512 Q1051 526 1064 532 M1039 360 Q1051 380 1051 394',null,'#709083',2.1);
   c.save();c.translate(u,v);
-  draw(c,'M-33 -27 L-6 -20 Q2 -18 6 -13 L-2 10 -15 14 -42 4Z',pale,ink,2.7);
-  draw(c,'M-15 -13 L-22 3',null,'#869581',1.6);c.restore();
+  draw(c,'M-33 -27 L-6 -20 Q2 -18 6 -13 L-2 10 -15 14 -42 4Z',ink,ink,2.7);
+  c.restore();
 }
 function arms(c,t) {
   // Two understated gestures while the narrator introduces the recording.
@@ -220,9 +194,11 @@ function playerShot(c,t){
   // Hold the whole seated figure, both wrists and the bridge in the same shot.
   const approach=ease(325.98,334.85,t),zoom=1+.047*approach;
   c.save();c.translate(960,445);c.scale(zoom,zoom);c.translate(-955-7*approach,-434);
-  garment(c);head(c,t);
+  silhouette(c,layer=>{garment(layer);head(layer,t);arms(layer,t);});
   c.save();c.transform(qinA,qinB,0,1,qinX,qinY);instrument(c,t);c.restore();
-  arms(c,t);c.restore();
+  c.save();c.clip(recordingBoard);
+  silhouette(c,layer=>arms(layer,t));
+  c.restore();c.restore();
   const label=1-ease(334.6,335.5,t);
   if(label>0){
     c.save();c.globalAlpha*=label;

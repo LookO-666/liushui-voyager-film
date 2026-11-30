@@ -1,3 +1,5 @@
+import { silhouette } from './silhouette.mjs';
+
 // An imagined listener's boat, after the image in Qin Xue Cong Shu.
 // Both onboard shots share the same hull, shore and hand. Times use the film clock.
 const W = 1920, H = 1080;
@@ -27,13 +29,13 @@ function oval(c,x,y,rx,ry,color,angle=0){
 function line(c,x1,y1,x2,y2,col,width){
   c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=col;c.lineWidth=width;c.lineCap='round';c.stroke();
 }
-function silhouette(c,points,floor,color){
+function ridgeShape(c,points,floor,color){
   c.beginPath();c.moveTo(points[0][0],floor);
   for(const [x,y] of points)c.lineTo(x,y);
   c.lineTo(points.at(-1)[0],floor);c.closePath();c.fillStyle=color;c.fill();
 }
 function ridge(c,points,floor,color,light,seed){
-  silhouette(c,points,floor,color);
+  ridgeShape(c,points,floor,color);
   const r=random(seed);
   for(let i=1;i<points.length-1;i++){
     const [x,y]=points[i],[nx,ny]=points[i+1];
@@ -154,14 +156,11 @@ function skiff(c){
     // Individual light edges on the actual thwarts.
     c.save();c.translate(x,y);shape(c,'M-31 -13 L7 -26 L63 -17 L20 -3Z','#ad9470','#4b5344',2);c.restore();
   }
-  // A listener's sleeve and basket, seen only at this distance.
-  c.save();c.translate(44,-47);
-  shape(c,'M-38 57 Q-41 24 -31 3 L-18 -10 L6 -6 Q23 12 28 35 L45 48 L68 54 L72 62Z','#455e59','#2b4946',2.2);
-  shape(c,'M-14 -7 L-10 -27 L8 -27 L6 -6Z','#b59974');
-  shape(c,'M-22 -32 Q-20 -51 -4 -53 Q10 -54 16 -39 L21 -31 L15 -27 L17 -19 L12 -13 Q-5 -8 -14 -17Z','#ccb18a','#3b4c42',2);
-  shape(c,'M-23 -32 Q-30 -49 -13 -57 Q-2 -67 8 -58 Q18 -57 20 -47 L15 -42 Q-4 -49 -14 -27Z','#354741');
-  oval(c,-9,-59,8,7,'#354741');line(c,0,3,24,35,'#7f9180',4);
-  c.restore();
+  // The passenger sits behind the nearer gunwale, including in the reflected view.
+  silhouette(c,m=>{
+    m.translate(44,-47);
+    shape(m,'M-37 57 Q-39 20 -29 3 Q-26 -4 -19 -7 L-13 -10 L-12 -19 Q-27 -29 -24 -43 Q-23 -54 -13 -56 Q-23 -62 -17 -69 Q-11 -75 -4 -70 Q2 -65 -3 -59 Q12 -58 15 -44 L15 -38 Q16 -34 20 -30 L16 -28 L15 -22 Q13 -17 6 -17 L5 -9 Q19 -3 24 15 L31 32 Q46 47 67 51 L71 59Z',ink);
+  });
   shape(c,'M-403 -43 Q-207 48 78 29 Q282 13 401 -94 L387 -63 Q278 62 43 70 Q-254 82 -370 13Z','#866747','#31443b',3);
   shape(c,'M-396 -41 Q-192 49 76 26 Q264 17 402 -98 L394 -84 Q251 43 49 43 Q-201 61 -389 -27Z','#c6aa79');
   shape(c,'M-345 16 Q-203 75 26 68 Q257 60 366 -35 Q294 40 162 70 Q-144 121 -326 41Z','#6c5840');
@@ -217,13 +216,12 @@ function plank(c){
 // Open and curled poses, from the knuckle to the pad. The proximal joint
 // takes weight on the edge before the last two joints close against the wood.
 const graspDigits=[
-  {open:[[-56,-55],[-105,-64],[-137,-63],[-153,-55]],held:[[-56,-55],[-88,-30],[-99,0],[-93,23]],r:[19,16.5,13.1,10.3]},
-  {open:[[-23,-61],[-76,-61],[-115,-53],[-141,-38]],held:[[-23,-61],[-57,-28],[-70,9],[-60,39]],r:[20,18,15,11.8]},
-  {open:[[8,-54],[-38,-42],[-78,-30],[-103,-15]],held:[[8,-54],[-20,-24],[-30,16],[-20,44]],r:[20,17.7,14.4,11.6]},
-  {open:[[36,-43],[2,-32],[-29,-13],[-44,1]],held:[[36,-43],[12,-15],[7,15],[17,34]],r:[16.5,14.5,12.1,9.4]}
+  {open:[[-56,-55],[-105,-64],[-137,-63],[-153,-55]],held:[[-56,-55],[-94,-32],[-112,-3],[-108,17]],r:[18,15,11,8.3]},
+  {open:[[-23,-61],[-76,-61],[-115,-53],[-141,-38]],held:[[-23,-61],[-61,-30],[-77,6],[-69,34]],r:[19.5,17,13,9.8]},
+  {open:[[8,-54],[-38,-42],[-78,-30],[-103,-15]],held:[[8,-54],[-20,-25],[-31,13],[-24,39]],r:[20,17,13,9.7]},
+  {open:[[36,-43],[2,-32],[-29,-13],[-44,1]],held:[[36,-43],[12,-17],[9,10],[16,27]],r:[16.5,14.2,11.5,7.9]}
 ];
-const nailTone='#dbb590';
-function curledDigit(c,points,widths,skin,thumb=false){
+function curledDigit(c,points,widths){
   // A single tapered contour over all three phalanges. Round caps keep the
   // foreshortened fingertip readable as its direction turns towards us.
   const spine=[];
@@ -251,17 +249,7 @@ function curledDigit(c,points,widths,skin,thumb=false){
   const tip=edge[end],{x,y,r,nx,ny,dx,dy}=tip;
   c.bezierCurveTo(x+r*nx+r*dx,y+r*ny+r*dy,x-r*nx+r*dx,y-r*ny+r*dy,x-r*nx,y-r*ny);
   for(let i=end-1;i>=0;i--){const p=edge[i];c.lineTo(p.x-p.r*p.nx,p.y-p.r*p.ny);}
-  c.fillStyle=skin;c.fill();c.strokeStyle='#654f3e';c.lineWidth=2.6;c.lineJoin='round';c.stroke();
-  for(const idx of thumb?[11]:[8,16]){
-    const p=edge[idx],w=p.r*(idx===16?.41:.63);
-    c.beginPath();c.moveTo(p.x+p.nx*w,p.y+p.ny*w);
-    c.quadraticCurveTo(p.x+p.dx*2.7,p.y+p.dy*2.7,p.x-p.nx*w*.85,p.y-p.ny*w*.85);
-    c.strokeStyle='#ad8666';c.lineWidth=idx===16?1.15:1.65;c.stroke();
-  }
-  const n=edge[end-2];c.save();c.translate(n.x,n.y);c.transform(n.nx,n.ny,n.dx,n.dy,0,0);
-  c.beginPath();c.moveTo(-r*.54,2);c.quadraticCurveTo(-r*.6,-r*.62,-r*.11,-r*.73);
-  c.quadraticCurveTo(r*.61,-r*.68,r*.57,r*.04);c.quadraticCurveTo(r*.42,r*.58,0,r*.64);
-  c.quadraticCurveTo(-r*.39,r*.62,-r*.54,2);c.fillStyle=nailTone;c.fill();c.lineWidth=1.05;c.strokeStyle='#b28e70';c.stroke();c.restore();
+  c.fillStyle=ink;c.fill();
 }
 function grip(c,closed,load){
   c.save();c.translate(0,-3*(1-closed));
@@ -272,41 +260,15 @@ function grip(c,closed,load){
     return [lerp(p[0],digit.held[j][0],curl),
       lerp(p[1],digit.held[j][1],curl)+(j===1||j===2?1.3*squeeze:0)];
   }));
-  if(closed>.05){
-    c.save();c.globalAlpha*=closed*.35;
-    for(let i=0;i<poses.length;i++){
-      const [px,py]=poses[i][3];
-      oval(c,px+3.7,py+5.5,graspDigits[i].r[3]*1.16,graspDigits[i].r[3]*.85,'#5a493d',-.18);
-    }
-    c.restore();
-  }
-  shape(c,'M163 -96 C211 -107 277 -81 340 -46 Q466 33 608 101 L1115 272 L1026 649 L537 355 Q345 237 255 134 Q191 53 145 -5Z','#476862','#203e3e',6);
-  shape(c,'M177 -80 Q254 -72 338 -26 Q456 58 557 102 Q447 83 342 16 Q242 -44 177 -48Z','#769083');
-  shape(c,'M248 54 Q361 153 519 228 L807 358 Q567 306 427 227 Q325 168 248 54Z','#345852');
-  shape(c,'M153 -90 Q185 -113 217 -91 Q248 -80 269 -60 Q238 -20 226 31 Q195 39 169 18 L133 -6Z','#bea16e','#304c45',4);
-  shape(c,'M166 -76 Q184 -92 207 -86 L243 -71 Q231 -58 224 -37 L203 -43 Q183 -55 163 -58Z','#cbb586');
-  // Fingers overlap in the same order in both shots. The shadow side of each
-  // curl is a little warmer than the ridge of the hand in the sunset.
-  const skins=['#caa37b','#d3ac83','#d6b087','#d5af85'];
-  for(let i=0;i<poses.length;i++)curledDigit(c,poses[i],graspDigits[i].r,skins[i]);
-  const back='M229 -62 Q208 -76 166 -90 C140 -101 123 -105 97 -104 Q57 -105 20 -97 Q-17 -90 -47 -78 Q-65 -73 -75 -60 Q-82 -53 -81 -45 Q-77 -45 -69 -48 Q-47 -53 -36 -40 Q-24 -48 -9 -38 Q4 -40 12 -28 Q27 -32 36 -25 Q51 -22 66 -26 Q94 -27 114 -23 Q153 -18 191 -7 Q205 -2 211 -10 Q226 -34 229 -62Z';
-  shape(c,back,'#d6b086');
-  shape(c,'M229 -62 Q207 -77 167 -91 Q134 -106 97 -104 Q56 -105 20 -97 Q-18 -89 -48 -77 Q-65 -72 -76 -59',null,'#534c3e',3.9);
-  shape(c,'M207 -8 Q199 -5 189 -8 L148 -19',null,'#705941',2.5);
-  shape(c,'M-60 -65 Q-14 -92 52 -97 Q95 -103 133 -96 Q85 -96 49 -87 Q-4 -82 -60 -61Z','#e4c59e');
-  shape(c,'M-48 -62 Q-30 -67 -13 -65 M-14 -70 Q6 -73 22 -70 M19 -68 Q38 -69 51 -63 M61 -65 Q96 -66 126 -73',null,'#be9771',1.7);
-  // The thumb opposes the four fingers. Its pad settles next to the near lip
-  // while the fingers turn over the edge; the thumb saddle blends into the palm.
+  shape(c,'M163 -96 C211 -107 277 -81 340 -46 Q466 33 608 101 L1115 272 L1026 649 L537 355 Q345 237 255 134 Q191 53 145 -5Z',ink);
+  shape(c,'M153 -90 Q185 -113 217 -91 Q248 -80 269 -60 Q238 -20 226 31 Q195 39 169 18 L133 -6Z',ink);
+  for(let i=0;i<poses.length;i++)curledDigit(c,poses[i],graspDigits[i].r);
+  shape(c,'M229 -62 Q208 -76 166 -90 C140 -101 123 -105 97 -104 Q57 -105 20 -97 Q-17 -90 -47 -78 Q-65 -73 -75 -60 Q-82 -53 -81 -45 Q-77 -45 -69 -48 Q-47 -53 -36 -40 Q-24 -48 -9 -38 Q4 -40 12 -28 Q27 -32 36 -25 Q51 -22 66 -26 Q94 -27 114 -23 Q153 -18 191 -7 Q205 -2 211 -10 Q226 -34 229 -62Z',ink);
   const thumbOpen=[[127,-63],[95,-59],[72,-47],[59,-40]];
   const thumbHeld=[[127,-63],[101,-45],[86,-18],[65,1]];
   const thumb=thumbOpen.map((p,j)=>p.map((v,i)=>lerp(v,thumbHeld[j][i],smooth(closed,.06+j*.015,.91))));
-  curledDigit(c,thumb,[24,22,17.5,12],'#d8b38c',true);
-  shape(c,'M141 -85 Q159 -60 139 -41 Q118 -31 99 -33 Q89 -38 94 -47 Q107 -66 110 -80Z','#d6b086');
-  shape(c,'M109 -80 Q123 -85 141 -83 M102 -41 Q118 -37 133 -44',null,'#bb936f',1.6);
-  // The forward fold of the cuff lies over the entering wrist, so the outline
-  // ends at cloth instead of enclosing a separate, squared off patch of skin.
-  shape(c,'M198 -84 Q213 -84 234 -76 L246 -68 Q235 -44 221 -8 L204 -7 Q216 -35 224 -63 Q217 -72 198 -80Z','#c0a574');
-  shape(c,'M198 -81 Q217 -75 224 -63 Q216 -35 205 -8',null,'#5a5d4b',2.15);
+  curledDigit(c,thumb,[24,22,17.5,12]);
+  shape(c,'M141 -85 Q159 -60 139 -41 Q118 -31 99 -33 Q89 -38 94 -47 Q107 -66 110 -80Z',ink);
   c.restore();
 }
 function onboard(c,t,returning){
@@ -336,7 +298,7 @@ function onboard(c,t,returning){
   // exposing the same flush peg that lay beneath the middle finger.
   const retreat=returning ? smooth(u,6.05,10.7) : 1-smooth(u,.0,2.7);
   c.save();c.translate(1+178*retreat,-49*retreat-5*open);c.rotate(-.045*retreat);
-  c.scale(1.37,1.37);grip(c,pull,force*Math.sin(u*.83+.7));c.restore();
+  c.scale(1.37,1.37);silhouette(c,m=>grip(m,pull,force*Math.sin(u*.83+.7)));c.restore();
   c.restore();
   // A few wet beads cling to the near edge; no bubbles follow the calm return.
   if(!returning&&tighten>0){
