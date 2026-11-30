@@ -1,0 +1,327 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: English,Segoe UI Semibold,58,&H00E5EFF7,&H00FFFFFF,&H4520120A,&H90150D08,0,0,0,0,100,100,0,0,1,1.9,1,5,100,100,0,1
+Style: Chinese,Microsoft YaHei,38,&H00B8C8D5,&H00FFFFFF,&H4520120A,&H90150D08,0,0,0,0,100,100,0.5,0,1,1.5,1,5,100,100,0,1
+Style: Credit,Segoe UI Semibold,27,&H00CCDEDE,&H00FFFFFF,&H8020150A,&H94100804,0,0,0,0,100,100,0,0,1,1,0,1,150,118,204,1
+Style: CaptionRule,Arial,1,&H005481AE,&H005481AE,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 1,0:00:00.35,0:00:01.90,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:00:00.35,0:00:01.90,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Listen to these two sounds.
+Dialogue: 2,0:00:00.35,0:00:01.90,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}先听这两种声音。
+Dialogue: 1,0:00:20.70,0:00:23.44,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:00:20.70,0:00:23.44,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}A is the sound of waves breaking on shore.
+Dialogue: 2,0:00:20.70,0:00:23.44,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}A 是海浪拍岸的声音。
+Dialogue: 1,0:00:24.00,0:00:27.16,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:00:24.00,0:00:27.16,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}B is a guqin, a seven-string zither.
+Dialogue: 2,0:00:24.00,0:00:27.16,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}B 是古琴，一种七弦乐器。
+Dialogue: 1,0:00:27.55,0:00:29.46,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:00:27.55,0:00:29.46,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Both sounds made the same journey.
+Dialogue: 2,0:00:27.55,0:00:29.46,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}这两种声音有一个共同的去处。
+Dialogue: 1,0:00:31.15,0:00:35.49,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:00:31.15,0:00:35.49,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}In 1977, two Voyager spacecraft left Earth.
+Dialogue: 2,0:00:31.15,0:00:35.49,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}1977 年，两艘旅行者号飞离地球。
+Dialogue: 1,0:00:35.95,0:00:37.62,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:00:35.95,0:00:37.62,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Each carried a Golden Record
+Dialogue: 2,0:00:35.95,0:00:37.62,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}它们各带着一张金唱片。
+Dialogue: 1,0:00:37.62,0:00:39.87,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:00:37.62,0:00:39.87,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}on which you can hear the song of the surf
+Dialogue: 2,0:00:37.62,0:00:39.87,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}唱片里能听见海浪的歌声，
+Dialogue: 1,0:00:39.87,0:00:42.17,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:00:39.87,0:00:42.17,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}and Guan Pinghu playing Flowing Streams.
+Dialogue: 2,0:00:39.87,0:00:42.17,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}还有管平湖弹奏的《流水》。
+Dialogue: 1,0:00:43.85,0:00:46.74,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:00:43.85,0:00:46.74,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Seven minutes, thirty-seven seconds.
+Dialogue: 2,0:00:43.85,0:00:46.74,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}曲长七分三十七秒。
+Dialogue: 1,0:00:48.10,0:00:50.70,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:00:48.10,0:00:50.70,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}The waves carried the sound of water.
+Dialogue: 2,0:00:48.10,0:00:50.70,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}海浪已经带去了水的声音。
+Dialogue: 1,0:00:50.70,0:00:52.62,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:00:50.70,0:00:52.62,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}What else can the music carry?
+Dialogue: 2,0:00:50.70,0:00:52.62,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}这首琴曲又能带去什么？
+Dialogue: 1,0:00:55.55,0:00:59.82,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:00:55.55,0:00:59.82,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}Flowing Streams opens
+Dialogue: 2,0:00:55.55,0:00:59.82,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}with a few soft, widely spaced notes.
+Dialogue: 2,0:00:55.55,0:00:59.82,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}《流水》以几声疏落、轻柔的琴音开篇。
+Dialogue: 1,0:01:00.10,0:01:04.12,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:01:00.10,0:01:04.12,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}Each pluck of the guqin
+Dialogue: 2,0:01:00.10,0:01:04.12,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}leaves a clear tone hanging in the air.
+Dialogue: 2,0:01:00.10,0:01:04.12,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}琴弦轻拨，清亮的余音仍在空中回荡。
+Dialogue: 1,0:01:04.75,0:01:07.72,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:01:04.75,0:01:07.72,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Pick one note. Follow it until it fades.
+Dialogue: 2,0:01:04.75,0:01:07.72,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}挑其中一声，听它怎样慢慢消失。
+Dialogue: 1,0:01:30.45,0:01:31.75,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:01:30.45,0:01:31.75,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Those are harmonics.
+Dialogue: 2,0:01:30.45,0:01:31.75,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}这些清亮的声音叫作泛音。
+Dialogue: 1,0:01:33.30,0:01:36.18,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:01:33.30,0:01:36.18,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}The left hand lightly touches the string.
+Dialogue: 2,0:01:33.30,0:01:36.18,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}左手轻轻触弦，
+Dialogue: 1,0:01:36.18,0:01:37.68,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:01:36.18,0:01:37.68,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}The right hand plucks it.
+Dialogue: 2,0:01:36.18,0:01:37.68,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}右手将弦拨响。
+Dialogue: 1,0:01:38.05,0:01:39.79,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:01:38.05,0:01:39.79,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Now, section six.
+Dialogue: 2,0:01:38.05,0:01:39.79,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}现在听第六段。
+Dialogue: 1,0:01:39.79,0:01:42.59,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:01:39.79,0:01:42.59,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Can you still follow a single note to the end?
+Dialogue: 2,0:01:39.79,0:01:42.59,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}还能把其中一声一直听到尾吗？
+Dialogue: 1,0:02:15.05,0:02:17.50,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:02:15.05,0:02:17.50,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Watch the right hand sweep out, then back.
+Dialogue: 2,0:02:15.05,0:02:17.50,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}看右手怎样向外一扫，再扫回来。
+Dialogue: 1,0:02:20.05,0:02:22.04,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:02:20.05,0:02:22.04,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}The outward stroke is gǔn.
+Dialogue: 2,0:02:20.05,0:02:22.04,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}向外的一扫，叫作“滚”。
+Dialogue: 1,0:02:22.04,0:02:25.01,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:02:22.04,0:02:25.01,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}The ring finger sweeps across several strings.
+Dialogue: 2,0:02:22.04,0:02:25.01,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}无名指依次扫过几根弦。
+Dialogue: 1,0:02:28.10,0:02:30.12,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:02:28.10,0:02:30.12,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}The return stroke is fú.
+Dialogue: 2,0:02:28.10,0:02:30.12,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}扫回来的动作叫作“拂”。
+Dialogue: 1,0:02:30.12,0:02:33.22,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:02:30.12,0:02:33.22,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}The index finger sweeps back across the strings.
+Dialogue: 2,0:02:30.12,0:02:33.22,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}食指沿反方向扫回来。
+Dialogue: 1,0:02:35.05,0:02:36.80,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:02:35.05,0:02:36.80,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}As the strokes alternate,
+Dialogue: 2,0:02:35.05,0:02:36.80,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}这两种指法交替出现，
+Dialogue: 1,0:02:36.80,0:02:39.80,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:02:36.80,0:02:39.80,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}one sweep is still ringing when the next begins.
+Dialogue: 2,0:02:36.80,0:02:39.80,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}前一串余音还在，下一串已经响起。
+Dialogue: 1,0:02:43.75,0:02:47.49,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:02:43.75,0:02:47.49,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Meanwhile, the left hand slides along the string,
+Dialogue: 2,0:02:43.75,0:02:47.49,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}与此同时，左手沿着琴弦滑动，
+Dialogue: 1,0:02:47.49,0:02:50.22,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:02:47.49,0:02:50.22,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}bending the pitch up or down as the note rings.
+Dialogue: 2,0:02:47.49,0:02:50.22,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}让仍在响着的音升高或降低。
+Dialogue: 1,0:02:53.40,0:02:55.02,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:02:53.40,0:02:55.02,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}How do the two figures meet?
+Dialogue: 2,0:02:53.40,0:02:55.02,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}两串拨弦，怎样相接？
+Dialogue: 1,0:03:12.50,0:03:15.24,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:03:12.50,0:03:15.24,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}When B begins, A is still ringing.
+Dialogue: 2,0:03:12.50,0:03:15.24,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}B 进来时，A 的尾音还在响。
+Dialogue: 1,0:03:17.55,0:03:19.44,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:03:17.55,0:03:19.44,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}The new plucks stand out.
+Dialogue: 2,0:03:17.55,0:03:19.44,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}新的拨弦清晰可辨，
+Dialogue: 1,0:03:19.44,0:03:21.66,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:03:19.44,0:03:21.66,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}The ringing strings blend together.
+Dialogue: 2,0:03:19.44,0:03:21.66,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}弦上的余音却交叠在一起。
+Dialogue: 1,0:03:22.35,0:03:25.31,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:03:22.35,0:03:25.31,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}On the guqin, one sweep overtakes the last.
+Dialogue: 2,0:03:22.35,0:03:25.31,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}古琴上一串拨弦追上了前一串。
+Dialogue: 1,0:03:25.31,0:03:27.80,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:03:25.31,0:03:27.80,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}That’s how the rapids take shape.
+Dialogue: 2,0:03:25.31,0:03:27.80,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}急流就这样成形了。
+Dialogue: 1,0:03:35.50,0:03:38.68,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:03:35.50,0:03:38.68,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Picture the scene. Boya plucks a string.
+Dialogue: 2,0:03:35.50,0:03:38.68,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}想象一下。伯牙拨响一根琴弦。
+Dialogue: 1,0:03:38.68,0:03:41.88,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:03:38.68,0:03:41.88,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Across from him, Zhong Ziqi listens.
+Dialogue: 2,0:03:38.68,0:03:41.88,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}对面坐着钟子期，正侧耳听。
+Dialogue: 1,0:03:45.80,0:03:48.85,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:03:45.80,0:03:48.85,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}As the tune turns, Boya pictures a river.
+Dialogue: 2,0:03:45.80,0:03:48.85,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}曲调一转，伯牙心里想到了流水。
+Dialogue: 1,0:03:48.85,0:03:51.20,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:03:48.85,0:03:51.20,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Can the man across from him hear it?
+Dialogue: 2,0:03:48.85,0:03:51.20,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}对面的人，能听出来吗？
+Dialogue: 1,0:03:53.25,0:03:57.36,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:03:53.25,0:03:57.36,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}Then comes the answer:
+Dialogue: 2,0:03:53.25,0:03:57.36,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}“Vast and surging, like flowing water.”
+Dialogue: 2,0:03:53.25,0:03:57.36,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}钟子期开口了：“汤汤乎若流水。”
+Dialogue: 1,0:03:57.36,0:03:58.94,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:03:57.36,0:03:58.94,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}A great rush of water.
+Dialogue: 2,0:03:57.36,0:03:58.94,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}好一股浩荡的水势。
+Dialogue: 1,0:04:02.00,0:04:06.93,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:04:02.00,0:04:06.93,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}For a moment, two men share one river.
+Dialogue: 2,0:04:02.00,0:04:06.93,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}A few notes carried it between them.
+Dialogue: 2,0:04:02.00,0:04:06.93,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}这一刻，两人心里有了同一条河。几声琴音，让两个人心意相通。
+Dialogue: 1,0:04:08.00,0:04:12.33,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:04:08.00,0:04:12.33,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}But look back at those hands.
+Dialogue: 2,0:04:08.00,0:04:12.33,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Which finger set that river moving?
+Dialogue: 2,0:04:08.00,0:04:12.33,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}再看那双手。是哪根手指，让这条河流动起来？
+Dialogue: 1,0:04:14.15,0:04:19.38,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:04:14.15,0:04:19.38,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}The Annals of Lü Buwei keeps the listener’s words.
+Dialogue: 2,0:04:14.15,0:04:19.38,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}The sound itself is gone.
+Dialogue: 2,0:04:14.15,0:04:19.38,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}《吕氏春秋》留下了听者的话。那一刻的琴声已经消散。
+Dialogue: 1,0:04:19.38,0:04:22.71,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:04:19.38,0:04:22.71,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}To follow a player’s fingers, follow the ink.
+Dialogue: 2,0:04:19.38,0:04:22.71,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}想追到琴人的手指，就顺着纸上的墨迹走。
+Dialogue: 1,0:04:31.10,0:04:35.79,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:04:31.10,0:04:35.79,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}1425. Open the pages of Shenqi Mipu.
+Dialogue: 2,0:04:31.10,0:04:35.79,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}一四二五年。翻开《神奇秘谱》。
+Dialogue: 1,0:04:35.79,0:04:37.65,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:04:35.79,0:04:37.65,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}There it is: Flowing Streams.
+Dialogue: 2,0:04:35.79,0:04:37.65,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}《流水》两个字，已经在这里了。
+Dialogue: 1,0:04:39.95,0:04:43.25,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:04:39.95,0:04:43.25,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}A finger lands here. This string answers.
+Dialogue: 2,0:04:39.95,0:04:43.25,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}手指落在这里，这根弦应声而响。
+Dialogue: 1,0:04:43.25,0:04:45.64,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:04:43.25,0:04:45.64,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}The signs tell the hands how to move.
+Dialogue: 2,0:04:43.25,0:04:45.64,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}这些谱字，指给琴人的手下一步怎么走。
+Dialogue: 1,0:04:47.15,0:04:51.01,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:04:47.15,0:04:51.01,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Four centuries later, the trail leads to Sichuan.
+Dialogue: 2,0:04:47.15,0:04:51.01,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}顺着线索走过四百年，到了四川。
+Dialogue: 1,0:04:51.01,0:04:54.72,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:04:51.01,0:04:54.72,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}Zhang Kongshan passes down
+Dialogue: 2,0:04:51.01,0:04:54.72,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}a much longer sixth section.
+Dialogue: 2,0:04:51.01,0:04:54.72,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}张孔山传下的版本里，第六段的急流长得多了。
+Dialogue: 1,0:04:57.00,0:05:02.91,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:04:57.00,0:05:02.91,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}1876. Tianwenge Qinpu
+Dialogue: 2,0:04:57.00,0:05:02.91,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}puts those sweeping strokes on paper.
+Dialogue: 2,0:04:57.00,0:05:02.91,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}一八七六年。《天闻阁琴谱》把这连串滚拂留在纸上。
+Dialogue: 1,0:05:02.91,0:05:05.66,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:05:02.91,0:05:05.66,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}What does all that ink sound like? Listen.
+Dialogue: 2,0:05:02.91,0:05:05.66,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}这么多墨迹，听起来是什么声音？听。
+Dialogue: 1,0:05:25.55,0:05:29.36,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:05:25.55,0:05:29.36,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}The Chinese Music Archive lists a 1956 performance
+Dialogue: 2,0:05:25.55,0:05:29.36,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}中国民族音乐资料馆记录了1956年的一版演奏，
+Dialogue: 1,0:05:29.36,0:05:32.98,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:05:29.36,0:05:32.98,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}based on this score. The player was Guan Pinghu.
+Dialogue: 2,0:05:29.36,0:05:32.98,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}依据的就是这部琴谱。演奏者是管平湖。
+Dialogue: 1,0:05:35.70,0:05:40.66,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:05:35.70,0:05:40.66,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}In 1977, the two Voyagers carried his playing into space.
+Dialogue: 2,0:05:35.70,0:05:40.66,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}1977 年，两艘旅行者号带着他的琴声飞向太空。
+Dialogue: 1,0:05:40.66,0:05:44.54,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:05:40.66,0:05:44.54,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}Find China in NASA's list of music
+Dialogue: 2,0:05:40.66,0:05:44.54,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}and read across the row.
+Dialogue: 2,0:05:40.66,0:05:44.54,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}在 NASA 音乐目录里找到“中国”，沿着这一行读过去。
+Dialogue: 1,0:05:46.10,0:05:50.12,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:05:46.10,0:05:50.12,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}Alongside the title and the length,
+Dialogue: 2,0:05:46.10,0:05:50.12,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}there is the player’s name:
+Dialogue: 2,0:05:46.10,0:05:50.12,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}曲名和时长旁边，还列着演奏者的名字：
+Dialogue: 1,0:05:50.12,0:05:51.13,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:05:50.12,0:05:51.13,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Guan Pinghu.
+Dialogue: 2,0:05:50.12,0:05:51.13,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}管平湖。
+Dialogue: 1,0:05:55.60,0:06:00.02,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:05:55.60,0:06:00.02,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}One account of this passage
+Dialogue: 2,0:05:55.60,0:06:00.02,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}puts the listener in a precarious little boat.
+Dialogue: 2,0:05:55.60,0:06:00.02,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}一份琴评把听者放进了一条险象环生的小船里。
+Dialogue: 1,0:06:04.15,0:06:08.53,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:06:04.15,0:06:08.53,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}“As if sitting in a boat in peril.”
+Dialogue: 2,0:06:04.15,0:06:08.53,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}“宛然坐危舟。”
+Dialogue: 1,0:06:08.53,0:06:11.80,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:06:08.53,0:06:11.80,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Those five characters put the listener right on the water.
+Dialogue: 2,0:06:08.53,0:06:11.80,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}短短五个字，听者已经置身水上。
+Dialogue: 1,0:06:14.10,0:06:17.56,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:06:14.10,0:06:17.56,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}Keep listening as the sweeps
+Dialogue: 2,0:06:14.10,0:06:17.56,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}grow dense and then thin out.
+Dialogue: 2,0:06:14.10,0:06:17.56,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}把这段连着听下去，留意扫弦怎样密起来，又怎样疏开。
+Dialogue: 1,0:06:22.00,0:06:26.52,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:06:22.00,0:06:26.52,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}Once that rush has passed,
+Dialogue: 2,0:06:22.00,0:06:26.52,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}what's the first sound you can pick out again?
+Dialogue: 2,0:06:22.00,0:06:26.52,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}等那阵急流过去，哪种声音最先又能分辨出来？
+Dialogue: 1,0:07:20.45,0:07:23.35,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:07:20.45,0:07:23.35,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Hear the bright harmonics come through again?
+Dialogue: 2,0:07:20.45,0:07:23.35,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}听见重新露出来的清亮泛音了吗？
+Dialogue: 1,0:07:23.35,0:07:26.96,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:07:23.35,0:07:26.96,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}There’s room now for one note to ring
+Dialogue: 2,0:07:23.35,0:07:26.96,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}before the next begins.
+Dialogue: 2,0:07:23.35,0:07:26.96,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}现在，一声响完，还有空隙等下一声。
+Dialogue: 1,0:07:28.70,0:07:32.62,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:07:28.70,0:07:32.62,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}That change gives us a way
+Dialogue: 2,0:07:28.70,0:07:32.62,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}into the Chinese idea of yijing.
+Dialogue: 2,0:07:28.70,0:07:32.62,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}这处变化，让人听见了中国艺术里所说的“意境”。
+Dialogue: 1,0:07:36.75,0:07:40.48,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:07:36.75,0:07:40.48,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}The spacing between the notes
+Dialogue: 2,0:07:36.75,0:07:40.48,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}gives the water its shape.
+Dialogue: 2,0:07:36.75,0:07:40.48,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}琴声的疏密让人听见水势的起落。
+Dialogue: 1,0:07:40.48,0:07:44.69,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:07:40.48,0:07:44.69,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}The danger the writer feels
+Dialogue: 2,0:07:40.48,0:07:44.69,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}belongs to someone riding those waters.
+Dialogue: 2,0:07:40.48,0:07:44.69,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}而琴评里的惊险，属于那个置身其中的人。
+Dialogue: 1,0:07:46.85,0:07:50.72,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:07:46.85,0:07:50.72,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}You might feel the swell, or the relief as it passes.
+Dialogue: 2,0:07:46.85,0:07:50.72,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}听到同一段，有人感到水势逼近，有人听见它退去时的松弛。
+Dialogue: 1,0:07:50.72,0:07:57.15,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:07:50.72,0:07:57.15,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}The old image leaves a question. Listening to
+Dialogue: 2,0:07:50.72,0:07:57.15,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}the same stretch of water, where do you find yourself?
+Dialogue: 2,0:07:50.72,0:07:57.15,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}那条危舟留下一个问题：同样听水，你觉得自己身在何处？
+Dialogue: 1,0:08:00.60,0:08:03.72,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:08:00.60,0:08:03.72,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Try an experiment with a second recording.
+Dialogue: 2,0:08:00.60,0:08:03.72,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}我们用另一份录音做个比较。
+Dialogue: 1,0:08:03.72,0:08:06.23,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:08:03.72,0:08:06.23,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Listen to this short phrase on its own.
+Dialogue: 2,0:08:03.72,0:08:06.23,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}先把这一小句单独听一遍。
+Dialogue: 1,0:08:08.40,0:08:11.88,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:08:08.40,0:08:11.88,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Hold on to one word that describes how it feels to you.
+Dialogue: 2,0:08:08.40,0:08:11.88,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}听的时候，在心里留下一个形容词。
+Dialogue: 1,0:08:35.60,0:08:37.83,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:08:35.60,0:08:37.83,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Now hear the same phrase again.
+Dialogue: 2,0:08:35.60,0:08:37.83,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}再听同一句。
+Dialogue: 1,0:08:37.83,0:08:41.20,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:08:37.83,0:08:41.20,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}This time the recording starts twelve seconds earlier.
+Dialogue: 2,0:08:37.83,0:08:41.20,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}这次把录音的起点往前挪十二秒。
+Dialogue: 1,0:08:43.50,0:08:45.96,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:08:43.50,0:08:45.96,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Listen all the way to the same last note.
+Dialogue: 2,0:08:43.50,0:08:45.96,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}一直听到上一次的那个末音。
+Dialogue: 1,0:09:22.45,0:09:25.73,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:09:22.45,0:09:25.73,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}The last twenty seconds were exactly the same:
+Dialogue: 2,0:09:22.45,0:09:25.73,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}最后二十秒，两遍完全相同。
+Dialogue: 1,0:09:25.73,0:09:28.64,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:09:25.73,0:09:28.64,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}the same performance, at the same speed and volume.
+Dialogue: 2,0:09:25.73,0:09:28.64,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}同一段演奏，速度、音量都一样。
+Dialogue: 1,0:09:30.40,0:09:32.38,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:09:30.40,0:09:32.38,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}On its own: “quiet.”
+Dialogue: 2,0:09:30.40,0:09:32.38,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}单独听，很静。
+Dialogue: 1,0:09:32.38,0:09:34.50,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:09:32.38,0:09:34.50,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}After the rush: “growing quiet.”
+Dialogue: 2,0:09:32.38,0:09:34.50,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}听过那阵急流，静下来了。
+Dialogue: 1,0:09:39.80,0:09:42.19,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:09:39.80,0:09:42.19,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}“Growing” gives quiet a past.
+Dialogue: 2,0:09:39.80,0:09:42.19,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}“下来”说的是一个过程。
+Dialogue: 1,0:09:42.19,0:09:47.21,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:09:42.19,0:09:47.21,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}The dense strokes have already passed,
+Dialogue: 2,0:09:42.19,0:09:47.21,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}but you still carry them into the next sound.
+Dialogue: 2,0:09:42.19,0:09:47.21,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}密集拨弦已经过去，记忆却跟着你进入了下一声。
+Dialogue: 1,0:09:50.00,0:09:52.34,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:09:50.00,0:09:52.34,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Now listen again to Guan Pinghu.
+Dialogue: 2,0:09:50.00,0:09:52.34,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}现在，再听管平湖的演奏。
+Dialogue: 1,0:09:52.34,0:09:56.96,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:09:52.34,0:09:56.96,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}Late in his performance,
+Dialogue: 2,0:09:52.34,0:09:56.96,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}a familiar sound brings that memory back.
+Dialogue: 2,0:09:52.34,0:09:56.96,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}到了曲子后面，熟悉的声音会把先前的记忆带回来。
+Dialogue: 1,0:10:00.55,0:10:05.20,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:10:00.55,0:10:05.20,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}Near the end of the eighth section,
+Dialogue: 2,0:10:00.55,0:10:05.20,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}the sweeping strokes return: gun and fu.
+Dialogue: 2,0:10:00.55,0:10:05.20,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}第八段末尾，滚、拂又回来了。
+Dialogue: 1,0:10:05.20,0:10:07.74,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:10:05.20,0:10:07.74,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Listen for how long they last this time.
+Dialogue: 2,0:10:05.20,0:10:07.74,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}听听这一次，它们持续多久。
+Dialogue: 1,0:10:46.55,0:10:52.45,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:10:46.55,0:10:52.45,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}Just a brief burst. Earlier,
+Dialogue: 2,0:10:46.55,0:10:52.45,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}the long sweeps drove the music to its crest.
+Dialogue: 2,0:10:46.55,0:10:52.45,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}只有短短一阵。先前，连片的扫弦把乐曲推向高潮。
+Dialogue: 1,0:10:54.60,0:10:58.54,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:10:54.60,0:10:58.54,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}Just a handful of strokes
+Dialogue: 2,0:10:54.60,0:10:58.54,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}brings that whole current back to mind.
+Dialogue: 2,0:10:54.60,0:10:58.54,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}只需几下扫弦，就足以把先前那股水势带回耳边。
+Dialogue: 1,0:10:58.54,0:11:02.28,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:10:58.54,0:11:02.28,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Think of them as yubo, the ripples left in its wake.
+Dialogue: 2,0:10:58.54,0:11:02.28,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}可以把它们听作“余波”，急流退去后留下的涟漪。
+Dialogue: 1,0:11:05.05,0:11:07.60,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:11:05.05,0:11:07.60,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}Back to the Golden Record. Listen.
+Dialogue: 2,0:11:05.05,0:11:07.60,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}再回到金唱片。听。
+Dialogue: 1,0:11:17.35,0:11:20.84,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:11:17.35,0:11:20.84,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}One track keeps the sound
+Dialogue: 2,0:11:17.35,0:11:20.84,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}of surf breaking on the shore.
+Dialogue: 2,0:11:17.35,0:11:20.84,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}一项录音保存了海浪在岸边破碎的声音。
+Dialogue: 1,0:11:28.45,0:11:32.25,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:11:28.45,0:11:32.25,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}The other keeps the way one player
+Dialogue: 2,0:11:28.45,0:11:32.25,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}made seven strings rise and fall,
+Dialogue: 2,0:11:28.45,0:11:32.25,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}另一项保存了一个人怎样拨动七弦、弹出起伏，
+Dialogue: 1,0:11:32.25,0:11:34.00,CaptionRule,,0,0,0,,{\an7\pos(104,917)\fad(55,70)\p1}m 0 0 l 3 0 3 105 0 105
+Dialogue: 2,0:11:32.25,0:11:34.00,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}so someone else could hear water.
+Dialogue: 2,0:11:32.25,0:11:34.00,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}让另一个人也能从中听见水。
+Dialogue: 1,0:11:34.35,0:11:39.24,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:11:34.35,0:11:39.24,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}Both sounds went into space.
+Dialogue: 2,0:11:34.35,0:11:39.24,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}For someone who's never seen this instrument,
+Dialogue: 2,0:11:34.35,0:11:39.24,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}两种声音都被送往太空。对一个从没见过古琴的听者来说，
+Dialogue: 1,0:11:39.24,0:11:44.04,CaptionRule,,0,0,0,,{\an7\pos(104,861)\fad(55,70)\p1}m 0 0 l 3 0 3 161 0 161
+Dialogue: 2,0:11:39.24,0:11:44.04,English,,0,0,0,,{\an4\pos(128,888)\fad(55,70)}which note in seven minutes and thirty-seven seconds
+Dialogue: 2,0:11:39.24,0:11:44.04,English,,0,0,0,,{\an4\pos(128,944)\fad(55,70)}might first bring water to mind?
+Dialogue: 2,0:11:39.24,0:11:44.04,Chinese,,0,0,0,,{\an4\pos(128,998)\fad(55,70)}这七分三十七秒里，哪一声会最先让他想到水？
+Dialogue: 1,0:00:21.05,0:00:28.00,Credit,,0,0,0,,{\fad(300,400)}{\fnMicrosoft YaHei}海浪录音{\rCredit}  /  Surf recording   ·   NASA   ·   Wind, Rain, Surf   ·   CC BY-NC

@@ -1,8 +1,8 @@
 # Two Waters on the Golden Record · 金唱片上的两种水
 
-UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名与引文由同一声线讲述。[下载完整审片](review.mp4) · [中英双语字幕](captions.srt)
+UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名与引文由同一声线讲述。**[下载金线字幕版全片（1080p60 MP4）](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-pr11-gold-cfc945f/two-waters-pr11-gold.mp4)** · [金线字幕 ASS](captions-gold.ass) · [中英双语字幕 SRT](captions.srt)
 
-完整审片采用 960×540、24 fps，便于组员整片检查叙事、语音及转场。下载或克隆仓库后，可用 VLC 打开 [1080p60 顺序播放清单](review-1080.m3u)。各段也可直接单独观看。
+[PR #11 原始审片](review.mp4)采用 960×540、24 fps。下表和 [1080p60 顺序播放清单](review-1080.m3u)收录该版原始分节，供组员与金线字幕版对照。
 
 | 成片位置 | 内容 | 1080p60 审片 |
 | --- | --- | --- |
@@ -72,6 +72,8 @@ python prepare_directed.py --raw "$fullBuild/directed/raw" --out "$fullBuild/dir
 ## PR #11 金线字幕与转场版
 
 此版从 [PR #11 的旁白精修版](https://github.com/LookO-666/liushui-voyager-film/pull/11) 派生，底片提交为 `1a1912a`。95 组字幕沿用该版的台词和时码，英文在上、中文在下，两种文字都排在铜金色竖线右侧。03:35 的波形轴接入伯牙的琴弦，10:00 的金线从第五章接入第六章。
+
+金线字幕版 MP4 共 43,200 帧，文件大小为 708,610,384 字节，SHA-256 为 `4e77a47d69408fb101c793dd47ef38a175102208ab944d9d29a18f7d5ad6176e`。成片中的 33,751 个 AAC 音频包及解码后的完整音频均与 PR #11 原始审片相同。
 
 在本目录执行下列命令。用上文的 `render_english.py --full-cut` 和 `render_tail.py` 生成 `opening-picture.mp4` 与 `picture.mp4`，分别为 215 秒和 505 秒的无字幕画面。声音和六章标记直接取自本目录中 PR #11 的连续审片。该审片的 SHA-256 为 `5850bcbac5e735aabb20f2e4e319b6cf00e36e27b1d5a23f88a08b2df68da00f`。
 
