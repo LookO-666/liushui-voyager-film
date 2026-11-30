@@ -1,6 +1,10 @@
 # Two Waters on the Golden Record · 金唱片上的两种水
 
-UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名与引文由同一声线讲述。**[下载金线字幕版全片（1080p60 MP4）](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-pr11-gold-cfc945f/two-waters-pr11-gold.mp4)** · [金线字幕 ASS](captions-gold.ass) · [中英双语字幕 SRT](captions.srt)
+UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名与引文由同一声线讲述。
+
+**[下载剪影版全片（12 分钟，1080p60）](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/two-waters-gold-silhouettes.mp4)** · [下载剪影镜头预览（17 秒，720p60）](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/silhouette-scenes.mp4)
+
+[此前的金线字幕版](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-pr11-gold-cfc945f/two-waters-pr11-gold.mp4) · [金线字幕 ASS](captions-gold.ass) · [中英双语字幕 SRT](captions.srt)
 
 [PR #11 原始审片](review.mp4)采用 960×540、24 fps。下表和 [1080p60 顺序播放清单](review-1080.m3u)收录该版原始分节，供组员与金线字幕版对照。
 
