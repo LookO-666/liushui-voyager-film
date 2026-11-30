@@ -89,3 +89,16 @@ Push-Location $fullBuild
     -c:a copy -avoid_negative_ts disabled -movflags +faststart two-waters-pr11-gold.mp4
 Pop-Location
 ```
+
+## 古琴演示淡出版
+
+以 [PR #12 的金线字幕成片](https://github.com/LookO-666/liushui-voyager-film/releases/tag/review-pr11-gold-cfc945f) 为输入，在下列十二段古琴演示末尾逐渐收声。短句 A 的淡出为 0.30 秒，短句 B 和连奏结尾同为 0.50 秒。第五章的两次试听在相同的原曲位置使用同一条 0.75 秒曲线。
+
+| 演示 | 全片收尾时码 |
+| --- | --- |
+| 泛音、滚拂、短句 A、短句 B、连奏、章末 | 01:30、02:14、02:59.320、03:03.990、03:11.010、03:35 |
+| 琴谱示范、危舟试听、两次课堂对照、滚拂回返、琴声回答 | 05:25、07:20、08:35、09:22、10:46、11:28.100 |
+
+下载金线字幕版 MP4 后，在本目录运行 `python fade_listening.py two-waters-pr11-gold.mp4 two-waters-pr12-fades.mp4`。输出沿用原片的视频、章节和英文旁白。
+
+淡出版的 SHA-256 为 `e3ebf6645906ee00dfd34b8f1e6ac4d4550efbc89a4a0771ef2dbb1bd0eb2d34`。已核对全部 43,200 帧画面与六章时码，并逐样本核对 59 句旁白、海浪、片尾自然余韵和十二处收尾以外的音频。
