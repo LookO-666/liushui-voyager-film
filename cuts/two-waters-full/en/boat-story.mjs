@@ -1,4 +1,4 @@
-import { silhouette } from './silhouette.mjs';
+import {drawSkiff,drawRail} from './boat-3d.mjs';
 
 // An imagined listener's boat, after the image in Qin Xue Cong Shu.
 // Both onboard shots share the same hull, shore and hand. Times use the film clock.
@@ -29,13 +29,13 @@ function oval(c,x,y,rx,ry,color,angle=0){
 function line(c,x1,y1,x2,y2,col,width){
   c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=col;c.lineWidth=width;c.lineCap='round';c.stroke();
 }
-function ridgeShape(c,points,floor,color){
+function silhouette(c,points,floor,color){
   c.beginPath();c.moveTo(points[0][0],floor);
   for(const [x,y] of points)c.lineTo(x,y);
   c.lineTo(points.at(-1)[0],floor);c.closePath();c.fillStyle=color;c.fill();
 }
 function ridge(c,points,floor,color,light,seed){
-  ridgeShape(c,points,floor,color);
+  silhouette(c,points,floor,color);
   const r=random(seed);
   for(let i=1;i<points.length-1;i++){
     const [x,y]=points[i],[nx,ny]=points[i+1];
@@ -69,7 +69,8 @@ function pine(c,x,y,h){
 }
 function backdrop(){
   // The screen crops this wider painting while the hull rocks beneath the viewer.
-  const bg=canvas(2420,1000),c=bg.getContext('2d');
+  const bg=canvas(2420,1000),banks=canvas(2420,640),islands=canvas(2420,580);
+  let c=bg.getContext('2d');
   c.fillStyle=grad(c,0,0,0,725,[[0,'#729189'],[.48,'#c6c4a4'],[.91,'#e0cba2'],[1,'#9caa94']]);c.fillRect(0,0,bg.width,bg.height);
   const glow=c.createRadialGradient(896,267,20,896,267,382);
   glow.addColorStop(0,'rgba(255,223,163,.38)');glow.addColorStop(1,'rgba(255,223,163,0)');
@@ -77,12 +78,14 @@ function backdrop(){
   ridge(c,[[-80,485],[112,340],[224,368],[365,248],[418,289],[490,244],[634,336],[743,299],[841,335],[925,296],[1015,317],[1100,240],[1218,308],[1270,285],[1354,322],[1466,258],[1553,307],[1633,264],[1767,317],[1881,232],[1990,314],[2057,286],[2180,345],[2390,211],[2500,250]],580,'#98a99a','#adba9f',11);
   ridge(c,[[-60,413],[72,281],[124,308],[249,146],[308,197],[360,180],[455,260],[501,240],[622,337],[683,323],[801,394],[902,375],[1040,405],[1170,344],[1236,355],[1331,291],[1422,361],[1535,299],[1617,311],[1731,232],[1794,246],[1940,137],[2019,196],[2125,146],[2207,190],[2374,111],[2490,147]],642,'#607f77','#849b86',9);
   c.fillStyle=grad(c,0,370,0,628,[[0,'rgba(195,202,174,0)'],[.62,'rgba(195,206,180,.67)'],[1,'#a2b5a0']]);c.fillRect(0,370,bg.width,258);
+  c=banks.getContext('2d');
   ridge(c,[[-55,480],[46,448],[135,467],[230,417],[293,436],[357,406],[410,423],[502,399],[606,448],[692,431],[756,459],[853,451],[951,480],[1091,459],[1177,469],[1313,437],[1389,446],[1493,414],[1590,438],[1700,396],[1824,411],[1883,378],[2037,402],[2100,367],[2200,392],[2293,334],[2458,358]],609,'#628579','#759481',19);
+  c=islands.getContext('2d');
   // Long low islands define one legible, oblique shoreline when the boat pitches.
   shape(c,'M-20 489 Q113 466 200 481 L272 469 L322 473 L363 465 Q393 463 449 481 Q558 480 637 504 Q728 504 807 522 L878 529 L798 536 L688 539 Q571 534 464 533 L251 534 L54 524 L-20 526Z','#41675e');
   shape(c,'M1246 503 Q1325 478 1372 485 L1417 473 L1478 480 L1541 468 L1636 479 Q1695 473 1743 479 L1871 459 L2010 438 L2282 430 L2470 405 L2460 518 Q2145 503 1870 518 Q1667 521 1490 532 L1208 532Z','#4c7265');
   for(const [x,h] of [[250,52],[272,78],[302,57],[330,38],[378,50],[508,29],[577,26],[1530,41],[1580,49],[1634,38],[2003,60],[2050,96],[2081,77],[2120,48],[2154,56]])pine(c,x,x<800?488:482,h);
-  return bg;
+  return {mountains:bg,banks,islands};
 }
 function setup(){
   if(art.shore)return;
@@ -96,6 +99,17 @@ function setup(){
 }
 function water(c,t,force){
   c.fillStyle=grad(c,0,529,0,1010,[[0,'#a4b7a1'],[.18,'#77a494'],[.53,'#427b77'],[.83,'#336561'],[1,'#254f50']]);c.fillRect(-340,529,2620,610);
+  // Sunlight breaks into smaller slivers at the distant shore. Their envelope
+  // widens towards the lens and bends as each wave face turns to the low light.
+  const glints=random(8284);
+  for(let row=0;row<54;row++){
+    const depth=glints()**1.5,width=12+117*depth;
+    const x=893+Math.sin(t*.43+depth*8)*depth*23+(glints()+glints()-1)*width*2.8;
+    const y=535+depth*252+depth*4*Math.sin(t*.93+row*2);
+    const light=(.3+.7*(.5+.5*Math.sin(t*1.4+row)))*(.32-.12*depth);
+    c.fillStyle='rgba(251,218,153,'+light+')';
+    c.beginPath();c.ellipse(x-250,y,(2+12*glints())*(.55+2.8*depth),.65+1.2*depth,-.03,0,TAU);c.fill();
+  }
   // The broad current travels diagonally under the boat. Breaking strokes
   // bunch in the first shot and spread out when the same shore is seen again.
   for(let k=0;k<8;k++){
@@ -134,7 +148,12 @@ function breakingWave(c,x,y,k,opacity){
 }
 function riverWorld(c,t,force,angle,heave,zoom){
   c.save();c.translate(960,473+heave);c.rotate(angle);c.scale(zoom,zoom);c.translate(-960,-473);
-  c.drawImage(art.shore,-250,-32); // water begins at the visible shore line, with room to roll at frame edges
+  // The visible banks slide past one another as the camera aboard the boat
+  // moves sideways. Roll belongs to the viewer and therefore remains shared.
+  const drift=26*Math.sin(t*.37)+140*angle;
+  c.drawImage(art.shore.mountains,-250-drift*.15,-32-heave*.35);
+  c.drawImage(art.shore.banks,-250-drift*.58,-32-heave*.18);
+  c.drawImage(art.shore.islands,-250-drift,-32);
   c.save();c.translate(0,-32);water(c,t,force);c.restore();
   const push=(t*.055)%1;
   for(let j=0;j<3;j++){
@@ -145,83 +164,48 @@ function riverWorld(c,t,force,angle,heave,zoom){
   }
   c.restore();
 }
-function skiff(c){
-  // A shallow open river skiff. The near planks overlap the thwarts and anonymous passenger.
-  shape(c,'M-408 -52 Q-349 -34 -306 -28 Q-122 12 95 -5 Q252 -13 349 -76 L391 -107 Q404 -115 409 -108 L392 -72 Q357 -4 280 36 Q133 100 -70 91 Q-272 82 -353 34 Q-385 9 -408 -52Z','#5b4c3b','#263d3c',5);
-  shape(c,'M-397 -44 Q-300 2 -75 15 Q208 25 384 -83 Q307 8 88 39 Q-213 54 -348 7Z','#293c39');
-  shape(c,'M-277 -1 Q-131 31 8 26 L126 10 L151 17 Q-47 56 -324 15Z','#a58b62');
-  for(let i=0;i<5;i++){
-    const x=-266+i*110,y=13-((i-2)*9)**2*.020;
-    c.save();c.translate(x,y);shape(c,'M-22 -49 Q-2 -4 26 8 L39 6 Q11 -8 -8 -46Z','#8d7655');c.restore();
-    // Individual light edges on the actual thwarts.
-    c.save();c.translate(x,y);shape(c,'M-31 -13 L7 -26 L63 -17 L20 -3Z','#ad9470','#4b5344',2);c.restore();
-  }
-  // The passenger sits behind the nearer gunwale, including in the reflected view.
-  silhouette(c,m=>{
-    m.translate(44,-47);
-    shape(m,'M-37 57 Q-39 20 -29 3 Q-26 -4 -19 -7 L-13 -10 L-12 -19 Q-27 -29 -24 -43 Q-23 -54 -13 -56 Q-23 -62 -17 -69 Q-11 -75 -4 -70 Q2 -65 -3 -59 Q12 -58 15 -44 L15 -38 Q16 -34 20 -30 L16 -28 L15 -22 Q13 -17 6 -17 L5 -9 Q19 -3 24 15 L31 32 Q46 47 67 51 L71 59Z',ink);
-  });
-  shape(c,'M-403 -43 Q-207 48 78 29 Q282 13 401 -94 L387 -63 Q278 62 43 70 Q-254 82 -370 13Z','#866747','#31443b',3);
-  shape(c,'M-396 -41 Q-192 49 76 26 Q264 17 402 -98 L394 -84 Q251 43 49 43 Q-201 61 -389 -27Z','#c6aa79');
-  shape(c,'M-345 16 Q-203 75 26 68 Q257 60 366 -35 Q294 40 162 70 Q-144 121 -326 41Z','#6c5840');
-  shape(c,'M-307 45 Q-96 94 116 65 Q266 41 333 -6 Q234 72 83 83 Q-159 104 -307 45Z','#434e40');
-  for(let i=0;i<5;i++){
-    c.beginPath();c.moveTo(-314+i*24,24+i*7);c.bezierCurveTo(-132,71+i*4,133,75+i*2,288-i*10,15+i*6);c.strokeStyle=i%2?'#9c8058':'#525642';c.lineWidth=1.6;c.stroke();
-  }
-  for(let i=0;i<12;i++){const x=-318+i*58,y=38-((x+9)/80)**2*2.8;oval(c,x,y,2.6,2,'#44483b');}
-  shape(c,'M310 -45 Q374 -133 385 -156 L393 -156 Q390 -144 324 -45Z','#7c6848','#3c4c40',2);
+function paintPassenger(c){
+  shape(c,'M-38 57 Q-41 24 -31 3 L-18 -10 L6 -6 Q23 12 28 35 L45 48 L68 54 L72 62Z',
+    grad(c,-34,7,22,37,[[0,'#91a393'],[.32,'#66847a'],[.62,'#45645c'],[1,'#314c48']]),'#2b4946',2.2);
+  shape(c,'M-27 6 Q-15 10 -7 26 L14 43 Q-12 39 -20 29Z','#55786c');
+  shape(c,'M-13 -6 L-10 -28 L8 -28 L7 -5 L1 1Z','#af8664');
+  shape(c,'M-22 -32 Q-20 -51 -4 -53 Q10 -54 16 -39 L21 -31 L15 -27 L17 -19 L12 -13 Q-5 -8 -14 -17Z',
+    grad(c,-17,-38,15,-22,[[0,'#b28b66'],[.5,'#e4c298'],[.83,'#d9b48a'],[1,'#b69877']]),'#3b4c42',1.7);
+  shape(c,'M-23 -32 Q-30 -49 -13 -57 Q-2 -67 8 -58 Q18 -57 20 -47 L15 -42 Q-4 -49 -14 -27Z','#354741');
+  oval(c,-9,-59,8,7,'#354741');shape(c,'M-17 -55 Q-4 -64 10 -54 M-19 -46 Q-13 -53 -4 -54',null,'#718275',1.5);
+  shape(c,'M2 -37 Q8 -40 13 -37 M7 -33 Q11 -35 14 -33 M12 -24 Q15 -23 16 -24',null,'#594d3e',1.45);
+  shape(c,'M-14 -22 Q-19 -34 -12 -37 Q-8 -37 -8 -31 L-10 -26Z','#be9672');
+  shape(c,'M-14 -6 L-3 5 L8 -5 L5 -9 L-3 -1 L-10 -10Z','#b9ab85');
+  // Stable bracing hand, with the sleeve between the face and the gunwale.
+  shape(c,'M-18 0 Q-4 -1 3 9 L17 24 Q26 28 43 31 L41 40 Q21 44 7 37 L-16 20Z',
+    grad(c,-12,8,28,37,[[0,'#a1ad98'],[.48,'#708d7f'],[1,'#42665e']]),'#3c5750',1.9);
+  shape(c,'M37 30 L44 31 L42 41 L36 40Z','#d6bc8e');
+  shape(c,'M43 31 Q48 31 54 34 L61 37 Q64 39 61 40 L57 39 L61 42 L59 43 L50 39 L43 40Z','#d4b188','#665b49',1.2);
 }
 function wide(c,t){
   const d=t-355,move=smooth(d,.5,9);
   riverWorld(c,t*.76,.30+.32*move,.006*Math.sin(d*.55),0,1);
-  c.save();c.translate(915+63*move,573+Math.sin(d*1.27)*4);c.rotate(.022*Math.sin(d*1.13)-.034);
-  const z=.74+.35*move;c.scale(z,z);
-  c.save();c.translate(4,131);c.scale(.94,-.31);c.globalAlpha*=.22;skiff(c);c.restore();
-  skiff(c);c.restore();
-  // Glancing light and small wake along the near side of the boat.
-  for(let j=0;j<10;j++){
-    const u=(d*.11+j*.101)%1,x=631+u*621,y=660+5*Math.sin(u*13+d*1.3)+j%3*4;
-    line(c,x,y,x+27+u*38,y-2,'rgba(215,210,165,'+(.55*Math.sin(u*Math.PI))+')',2);
-  }
+  c.save();c.translate(915+63*move,574+Math.sin(d*1.27)*4);
+  const zoom=.97+.37*move;c.scale(zoom,zoom);
+  drawSkiff(c,d,move,paintPassenger);c.restore();
   const reeds=[[0,870,172,-.49],[18,844,216,-.26],[29,849,178,.04],[68,877,168,-.18],[88,856,115,.19],[1726,882,139,-.29],[1744,877,182,.18],[1780,933,270,.32],[1820,960,302,.36],[1908,905,267,.43]];
   for(const [x,y,h,a] of reeds){
-    c.save();c.translate(x,y);c.rotate(a+.017*Math.sin(d*1.8+x));
+    c.save();c.translate(x-55*move+(x<900?-10:10)*Math.sin(d*.4),y+12*move);c.rotate(a+.024*Math.sin(d*1.8+x));
     c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-15,-h*.58,2,-h);c.strokeStyle='#274d47';c.lineWidth=4;c.stroke();
     c.beginPath();c.moveTo(1,-h*.31);c.quadraticCurveTo(-51,-h*.63,-33,-h*.8);c.quadraticCurveTo(-34,-h*.56,1,-h*.32);c.fillStyle='#365f51';c.fill();
     oval(c,3,-h,4,h*.13,'#4b5c47',.12);c.restore();
   }
 }
-function plank(c){
-  // The gunwale is the fixed reference in both first-person shots.
-  c.fillStyle=grad(c,0,0,0,185,[[0,'#785b43'],[.46,'#846a4e'],[1,'#51473b']]);
-  c.fillRect(-1560,-4,3200,217);
-  shape(c,'M-1600 -48 L1600 -49 L1600 0 Q269 9 -137 4 L-1600 2Z','#c8a575','#344b43',3);
-  shape(c,'M-1600 -39 Q-930 -48 -210 -38 T1600 -39 L1600 -32 Q530 -30 41 -32 T-1600 -28Z','#dcbd8e');
-  line(c,-1590,6,1600,3,'#e0bb83',5);
-  for(let j=0;j<13;j++){
-    const y=14+j*12;
-    c.beginPath();c.moveTo(-1200,y+4);c.bezierCurveTo(-801,y-11,-484,y-6,-181,y);c.bezierCurveTo(170,y+8,278,y-9,628,y-1);c.bezierCurveTo(1000,y+10,1200,y-7,1490,y+8);
-    c.lineWidth=j%3?1.6:2.7;c.strokeStyle=j%3?'rgba(221,186,127,.42)':'rgba(46,56,44,.43)';c.stroke();
-  }
-  // Small filled pegs and tight annual rings allow the eye to identify the same rail.
-  for(const x of [-720,-260,9,333,788]){
-    oval(c,x,71,11,8.5,'#564c39');oval(c,x-1,69,6.5,4.6,'#a28a64');line(c,x-4,69,x+3,68,'#6a664d',1);
-    if(x===9){c.beginPath();c.ellipse(x+1,71,18,11,-.08,0,TAU);c.strokeStyle='#ac8f66';c.lineWidth=2.2;c.stroke();}
-  }
-  for(let j=0;j<4;j++){
-    c.beginPath();c.ellipse(-437,36,21+j*12,2.8+j*2.8,-.025,0,TAU);c.strokeStyle='rgba(69,66,46,.49)';c.lineWidth=1.5;c.stroke();
-  }
-  shape(c,'M-1600 191 Q-700 181 -413 187 T1600 186 L1600 205 L-1600 214Z','#4a4d3e');
-}
 // Open and curled poses, from the knuckle to the pad. The proximal joint
 // takes weight on the edge before the last two joints close against the wood.
 const graspDigits=[
-  {open:[[-56,-55],[-105,-64],[-137,-63],[-153,-55]],held:[[-56,-55],[-94,-32],[-112,-3],[-108,17]],r:[18,15,11,8.3]},
-  {open:[[-23,-61],[-76,-61],[-115,-53],[-141,-38]],held:[[-23,-61],[-61,-30],[-77,6],[-69,34]],r:[19.5,17,13,9.8]},
-  {open:[[8,-54],[-38,-42],[-78,-30],[-103,-15]],held:[[8,-54],[-20,-25],[-31,13],[-24,39]],r:[20,17,13,9.7]},
-  {open:[[36,-43],[2,-32],[-29,-13],[-44,1]],held:[[36,-43],[12,-17],[9,10],[16,27]],r:[16.5,14.2,11.5,7.9]}
+  {open:[[-56,-55],[-105,-64],[-137,-63],[-153,-55]],held:[[-56,-55],[-88,-30],[-99,0],[-93,23]],r:[19,16.5,13.1,10.3]},
+  {open:[[-23,-61],[-76,-61],[-115,-53],[-141,-38]],held:[[-23,-61],[-57,-28],[-70,9],[-60,39]],r:[20,18,15,11.8]},
+  {open:[[8,-54],[-38,-42],[-78,-30],[-103,-15]],held:[[8,-54],[-20,-24],[-30,16],[-20,44]],r:[20,17.7,14.4,11.6]},
+  {open:[[36,-43],[2,-32],[-29,-13],[-44,1]],held:[[36,-43],[12,-15],[7,15],[17,34]],r:[16.5,14.5,12.1,9.4]}
 ];
-function curledDigit(c,points,widths){
+const nailTone='#dbb590';
+function curledDigit(c,points,widths,skin,thumb=false){
   // A single tapered contour over all three phalanges. Round caps keep the
   // foreshortened fingertip readable as its direction turns towards us.
   const spine=[];
@@ -249,26 +233,87 @@ function curledDigit(c,points,widths){
   const tip=edge[end],{x,y,r,nx,ny,dx,dy}=tip;
   c.bezierCurveTo(x+r*nx+r*dx,y+r*ny+r*dy,x-r*nx+r*dx,y-r*ny+r*dy,x-r*nx,y-r*ny);
   for(let i=end-1;i>=0;i--){const p=edge[i];c.lineTo(p.x-p.r*p.nx,p.y-p.r*p.ny);}
-  c.fillStyle=ink;c.fill();
+  const knuckle=edge[10],ribbon=c.createLinearGradient(
+    knuckle.x-knuckle.nx*knuckle.r,knuckle.y-knuckle.ny*knuckle.r,
+    knuckle.x+knuckle.nx*knuckle.r,knuckle.y+knuckle.ny*knuckle.r);
+  for(const [where,tone] of [[0,'#9b7659'],[.22,skin],[.51,'#e7c49d'],[.81,skin],[1,'#b18968']])ribbon.addColorStop(where,tone);
+  c.fillStyle=ribbon;c.fill();c.strokeStyle='#795d46';c.lineWidth=2.6;c.lineJoin='round';c.stroke();
+  for(const idx of thumb?[11]:[8,16]){
+    const p=edge[idx],w=p.r*(idx===16?.41:.63);
+    c.beginPath();c.moveTo(p.x+p.nx*w,p.y+p.ny*w);
+    c.quadraticCurveTo(p.x+p.dx*2.7,p.y+p.dy*2.7,p.x-p.nx*w*.85,p.y-p.ny*w*.85);
+    c.strokeStyle='#ad8666';c.lineWidth=idx===16?1.15:1.65;c.stroke();
+  }
+  const n=edge[end-2];c.save();c.translate(n.x,n.y);c.transform(n.nx,n.ny,n.dx,n.dy,0,0);
+  c.beginPath();c.moveTo(-r*.54,2);c.quadraticCurveTo(-r*.6,-r*.62,-r*.11,-r*.73);
+  c.quadraticCurveTo(r*.61,-r*.68,r*.57,r*.04);c.quadraticCurveTo(r*.42,r*.58,0,r*.64);
+  c.quadraticCurveTo(-r*.39,r*.62,-r*.54,2);c.fillStyle=nailTone;c.fill();c.lineWidth=1.05;c.strokeStyle='#b28e70';c.stroke();c.restore();
 }
 function grip(c,closed,load){
   c.save();c.translate(0,-3*(1-closed));
   const squeeze=closed*load;
   const poses=graspDigits.map((digit,i)=>digit.open.map((p,j)=>{
-    const curl=smooth(closed,.022*i+j*.022,.76+.035*i+j*.029);
+    const curl=smooth(closed,.037*i+j*.042,.63+.050*i+j*.066);
     // Keep the rail contact stationary under load; only the knuckle rolls.
     return [lerp(p[0],digit.held[j][0],curl),
       lerp(p[1],digit.held[j][1],curl)+(j===1||j===2?1.3*squeeze:0)];
   }));
-  shape(c,'M163 -96 C211 -107 277 -81 340 -46 Q466 33 608 101 L1115 272 L1026 649 L537 355 Q345 237 255 134 Q191 53 145 -5Z',ink);
-  shape(c,'M153 -90 Q185 -113 217 -91 Q248 -80 269 -60 Q238 -20 226 31 Q195 39 169 18 L133 -6Z',ink);
-  for(let i=0;i<poses.length;i++)curledDigit(c,poses[i],graspDigits[i].r);
-  shape(c,'M229 -62 Q208 -76 166 -90 C140 -101 123 -105 97 -104 Q57 -105 20 -97 Q-17 -90 -47 -78 Q-65 -73 -75 -60 Q-82 -53 -81 -45 Q-77 -45 -69 -48 Q-47 -53 -36 -40 Q-24 -48 -9 -38 Q4 -40 12 -28 Q27 -32 36 -25 Q51 -22 66 -26 Q94 -27 114 -23 Q153 -18 191 -7 Q205 -2 211 -10 Q226 -34 229 -62Z',ink);
-  const thumbOpen=[[127,-63],[95,-59],[72,-47],[59,-40]];
-  const thumbHeld=[[127,-63],[101,-45],[86,-18],[65,1]];
-  const thumb=thumbOpen.map((p,j)=>p.map((v,i)=>lerp(v,thumbHeld[j][i],smooth(closed,.06+j*.015,.91))));
-  curledDigit(c,thumb,[24,22,17.5,12]);
-  shape(c,'M141 -85 Q159 -60 139 -41 Q118 -31 99 -33 Q89 -38 94 -47 Q107 -66 110 -80Z',ink);
+  // A continuous soft cast shadow under the palm is separated from the tight
+  // contact at each pad. Clip it to the top and near side of the wooden rail.
+  c.save();c.beginPath();c.rect(-210,-43,660,196);c.clip();
+  c.translate(44,-8);c.rotate(.08);c.scale(1,.37);
+  const shade=c.createRadialGradient(0,0,20,0,0,171);
+  shade.addColorStop(0,'rgba(66,47,32,'+(.16+.25*closed)+')');
+  shade.addColorStop(.6,'rgba(70,50,33,'+(.12+.14*closed)+')');
+  shade.addColorStop(1,'rgba(66,47,32,0)');
+  c.fillStyle=shade;c.fillRect(-174,-174,348,348);c.restore();
+  if(closed>.05){
+    c.save();c.globalAlpha*=closed*.49;
+    for(let i=0;i<poses.length;i++){
+      const [px,py]=poses[i][3];
+      oval(c,px+3.7,py+5.5,graspDigits[i].r[3]*1.16,graspDigits[i].r[3]*.85,'#5a493d',-.18);
+    }
+    c.restore();
+  }
+  shape(c,'M163 -96 C211 -107 277 -81 340 -46 Q466 33 608 101 L1115 272 L1026 649 L537 355 Q345 237 255 134 Q191 53 145 -5Z',grad(c,250,-87,172,124,[[0,'#91a094'],[.25,'#66857a'],[.58,'#45695f'],[1,'#254a49']]),'#203e3e',6);
+  shape(c,'M177 -80 Q254 -72 338 -26 Q456 58 557 102 Q447 83 342 16 Q242 -44 177 -48Z','#769083');
+  shape(c,'M248 54 Q361 153 519 228 L807 358 Q567 306 427 227 Q325 168 248 54Z','#345852');
+  shape(c,'M153 -90 Q185 -113 217 -91 Q248 -80 269 -60 Q238 -20 226 31 Q195 39 169 18 L133 -6Z','#bea16e','#304c45',4);
+  shape(c,'M257 -32 Q310 -10 349 25 Q416 94 509 134 M267 -4 Q327 33 366 75 M308 53 Q382 140 508 191',null,'rgba(164,181,154,.35)',2.7);
+  shape(c,'M166 -76 Q184 -92 207 -86 L243 -71 Q231 -58 224 -37 L203 -43 Q183 -55 163 -58Z','#cbb586');
+  // Fingers overlap in the same order in both shots. The shadow side of each
+  // curl is a little warmer than the ridge of the hand in the sunset.
+  const skins=['#caa37b','#d3ac83','#d6b087','#d5af85'];
+  for(let i=0;i<poses.length;i++)curledDigit(c,poses[i],graspDigits[i].r,skins[i]);
+  const back='M229 -62 Q208 -76 166 -90 C140 -101 123 -105 97 -104 Q57 -105 20 -97 Q-17 -90 -47 -78 Q-65 -73 -75 -60 Q-82 -53 -81 -45 Q-77 -45 -69 -48 Q-47 -53 -36 -40 Q-24 -48 -9 -38 Q4 -40 12 -28 Q27 -32 36 -25 Q51 -22 66 -26 Q94 -27 114 -23 Q153 -18 191 -7 Q205 -2 211 -10 Q226 -34 229 -62Z';
+  shape(c,back,grad(c,41,-103,58,-18,[[0,'#eed3a7'],[.30,'#dec098'],[.65,'#d2a87f'],[1,'#ad8664']]));
+  shape(c,'M229 -62 Q207 -77 167 -91 Q134 -106 97 -104 Q56 -105 20 -97 Q-18 -89 -48 -77 Q-65 -72 -76 -59',null,'#534c3e',3.9);
+  shape(c,'M207 -8 Q199 -5 189 -8 L148 -19',null,'#705941',2.5);
+  shape(c,'M-60 -65 Q-14 -92 52 -97 Q95 -103 133 -96 Q85 -96 49 -87 Q-4 -82 -60 -61Z','#e4c59e');
+  shape(c,'M-48 -62 Q-30 -67 -13 -65 M-14 -70 Q6 -73 22 -70 M19 -68 Q38 -69 51 -63 M61 -65 Q96 -66 126 -73',null,'#be9771',1.7);
+  // The thumb opposes the four fingers. Its pad settles next to the near lip
+  // while the fingers turn over the edge; the thumb saddle blends into the palm.
+  const thumbCurl=smooth(closed,.08,.92),tx=lerp(55,68,thumbCurl),ty=lerp(-44,-27,thumbCurl);
+  // The thumb saddle shares the same gradient as the back of the hand.
+  // Only its free edges are inked; the web stays visibly joined to the palm.
+  const thumbSkin=c.createLinearGradient(85,-79,105,-32);
+  thumbSkin.addColorStop(0,'rgba(218,183,142,0)');
+  thumbSkin.addColorStop(.52,'#d8b38a');thumbSkin.addColorStop(1,'#d2a781');
+  c.beginPath();c.moveTo(155,-85);c.bezierCurveTo(119,-86,104,-70,91,-59);
+  c.bezierCurveTo(80,-50,tx-5,ty-12,tx-7,ty-5);
+  c.bezierCurveTo(tx-12,ty+4,tx-5,ty+13,tx+4,ty+11);
+  c.bezierCurveTo(tx+17,ty+11,98,-34,118,-40);c.bezierCurveTo(139,-44,152,-59,157,-72);c.closePath();
+  c.fillStyle=thumbSkin;c.fill();
+  c.beginPath();c.moveTo(107,-70);c.bezierCurveTo(96,-65,94,-54,81,-48);
+  c.quadraticCurveTo(tx-9,ty-11,tx-8,ty-1);c.quadraticCurveTo(tx-7,ty+14,tx+6,ty+11);
+  c.bezierCurveTo(tx+20,ty+9,97,-30,110,-34);c.strokeStyle='#87684e';c.lineWidth=2.1;c.stroke();
+  oval(c,tx+1,ty+2,7,5,nailTone,-.56);
+  shape(c,'M88 -51 Q93 -54 96 -57 M115 -42 Q128 -45 134 -52',null,'#b18d68',1.4);
+  // The cuff opening curves around the outside of the wrist.
+  const cuffShade=grad(c,182,-84,239,20,[[0,'#d6bd8a'],[.44,'#ae905f'],[.84,'#ccb27f'],[1,'#917b56']]);
+  shape(c,'M175 -90 Q199 -98 214 -88 Q247 -79 269 -60 Q244 -26 225 31 Q207 32 180 18 L163 8 Q190 1 199 -22 Q217 -58 204 -73 Q194 -86 175 -90Z',cuffShade);
+  shape(c,'M176 -89 Q195 -89 204 -73 Q219 -54 198 -19 Q185 2 164 8',null,'#6d654e',2.7);
+  shape(c,'M185 -90 Q210 -88 217 -71 M208 -13 Q203 -2 193 8 M220 22 Q238 -18 258 -51',null,'#dec79a',1.5);
   c.restore();
 }
 function onboard(c,t,returning){
@@ -292,13 +337,13 @@ function onboard(c,t,returning){
   c.save();c.translate(1045,596);c.rotate(-.117);
   const tighten=returning?0:smooth(u,.2,3.0);
   c.translate(0,3*Math.sin(u*.9)*force);
-  plank(c);
+  drawRail(c,u,force);
   const open=1-pull;
   // First the grip unloads finger by finger. The whole arm then retreats,
   // exposing the same flush peg that lay beneath the middle finger.
   const retreat=returning ? smooth(u,6.05,10.7) : 1-smooth(u,.0,2.7);
   c.save();c.translate(1+178*retreat,-49*retreat-5*open);c.rotate(-.045*retreat);
-  c.scale(1.37,1.37);silhouette(c,m=>grip(m,pull,force*Math.sin(u*.83+.7)));c.restore();
+  c.scale(1.37,1.37);grip(c,pull,force*Math.sin(u*.83+.7));c.restore();
   c.restore();
   // A few wet beads cling to the near edge; no bubbles follow the calm return.
   if(!returning&&tighten>0){

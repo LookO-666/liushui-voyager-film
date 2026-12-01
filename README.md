@@ -2,11 +2,11 @@
 
 UCUG 2500 *Music of China* 课堂短片，全长 12:00，六节，英语旁白配中英双语字幕。look 已独立完成整片制作。其他组员现在可以审片、核实细节，并和自己的 AI 助手一起提交局部修改。
 
-**[下载三处镜头优化后的完整成片（12 分钟，1080p60 MP4）](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-three-scene-focus-3109dbe/two-waters-three-scene-focus.mp4)**
+**[观看本版完整成片（12 分钟，720p 审片）](cuts/two-waters-full/en/painted-film.mp4)** · [同镜头并排对照](cuts/two-waters-full/en/painted-comparison.mp4)
 
-本版从 PR #13 的剪影成片修订了 02:44 的左手滑音、03:35 的伯牙与钟子期和 05:25 的管平湖演奏，保留金线字幕与完整原声。[成片与制作说明](cuts/two-waters-full/en/README.md) · [金线字幕 ASS](cuts/two-waters-full/en/captions-gold.ass) · [双语字幕 SRT](cuts/two-waters-full/en/captions.srt)
+本版从 PR #14 的最终剪辑出发，恢复原彩绘人物，重做拨弦、拓印、危舟与金唱片等镜头。人物表情、服饰和三维器物沿用同一套青绿与赭色。[成片与制作说明](cuts/two-waters-full/en/README.md) · [金线字幕 ASS](cuts/two-waters-full/en/captions-gold.ass) · [双语字幕 SRT](cuts/two-waters-full/en/captions.srt)
 
-历史版本可供对照。[PR #13 剪影底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/two-waters-gold-silhouettes.mp4) · [底片的 17 秒预览](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/silhouette-scenes.mp4) · [此前的金线字幕版](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-pr11-gold-cfc945f/two-waters-pr11-gold.mp4) · [PR #11 原始审片](cuts/two-waters-full/en/review.mp4) · [原版交付清单](cuts/two-waters-full/en/delivery.json)
+历史版本可供对照。[PR #14 完整底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-three-scene-focus-3109dbe/two-waters-three-scene-focus.mp4) · [PR #13 剪影底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/two-waters-gold-silhouettes.mp4) · [底片的 17 秒预览](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/silhouette-scenes.mp4) · [此前的金线字幕版](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-pr11-gold-cfc945f/two-waters-pr11-gold.mp4) · [PR #11 原始审片](cuts/two-waters-full/en/review.mp4) · [原版交付清单](cuts/two-waters-full/en/delivery.json)
 
 ## 参与微调
 

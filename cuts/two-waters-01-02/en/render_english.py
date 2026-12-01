@@ -34,7 +34,6 @@ def main():
         if opts.full_cut:
             shutil.copyfile(HERE/'qin_en.mjs',engine/'qin-base.mjs')
             shutil.copyfile(full_opening/'listening-picture.mjs',engine/'qin.mjs')
-            shutil.copyfile(full_opening.parent/'silhouette.mjs',engine/'silhouette.mjs')
         else:
             shutil.copyfile(HERE/'qin_en.mjs',engine/'qin.mjs')
         cues=opts.cues or (full_opening/'cues.json' if opts.full_cut else HERE/'cues_en.json')

@@ -21,6 +21,56 @@ function memoryCanvas() {
   return drawing;
 }
 
+// The three expanding wakes become cut grooves in one oblique plane. Only a
+// shallow band of brass is revealed, catching the same low light as the river.
+let metalLayer;
+function recordSurface(out,t) {
+  const reveal=ease(4.42,6.52,t);
+  if (!reveal) return;
+  if(!metalLayer){
+    metalLayer=document.createElement('canvas');metalLayer.width=W;metalLayer.height=H;
+  }
+  const c=metalLayer.getContext('2d');c.clearRect(0,0,W,H);
+  const groove=ease(4.22,7.04,t);
+  const life=t-2.18, reach=1-Math.exp(-life*.64);
+  const rx=lerp(66+920*reach,934,groove), ry=lerp(8+86*reach,350,groove);
+  c.save();
+  c.globalAlpha*=reveal;
+  c.translate(lerp(731,1490,groove),lerp(677,395,groove));
+  c.rotate(lerp(-.045,-.29,groove));
+  c.scale(1,ry/rx);
+  // One broad, softened specular reflection changes with the viewing angle.
+  const light=-.17+.29*ease(4.5,7.5,t);
+  const foil=c.createLinearGradient(-rx,0,rx,0);
+  const bands=[[0,'#1c2e30'],[.17,'#414032'],[.33,'#5e5038'],[.45+light,'#9b7142'],
+    [.52+light,'#c2a266'],[.63+light,'#746345'],[.84,'#514333'],[1,'#273326']];
+  for(const [at,tone] of bands)foil.addColorStop(at,tone);
+  // Soft edges let the field develop out of the water, then indicate disc thickness.
+  for(const [inner,outer,alpha] of [[.69,1.04,.33],[.75,1.03,.43],[.81,1.012,.50]]){
+    c.beginPath();c.arc(0,0,rx*outer,0,tau);
+    c.arc(0,0,rx*inner,tau,0,true);c.closePath();c.fillStyle=foil;
+    c.save();c.globalAlpha*=alpha;c.fill();c.restore();
+  }
+  const sheen=c.createLinearGradient(-rx,0,rx,0);
+  sheen.addColorStop(0,'rgba(94,84,58,0)');sheen.addColorStop(.24,'rgba(177,142,86,.20)');
+  sheen.addColorStop(.50+light,'rgba(245,215,151,.82)');sheen.addColorStop(.69+light,'rgba(181,147,89,.35)');
+  sheen.addColorStop(1,'rgba(103,83,51,0)');
+  for(let i=0;i<22;i++){
+    const r=rx*(.772+i*.0102);
+    c.beginPath();c.arc(0,0,r,0,tau);c.lineWidth=i%5===0?2.3:1.1;
+    c.strokeStyle=i%3===0?'rgba(33,44,40,.46)':sheen;c.stroke();
+  }
+  c.restore();
+  // Only the front crescent catches light. Fade the far surface in screen
+  // space so its outer edge dissolves into the same mist as the riverbank.
+  c.save();c.globalCompositeOperation='destination-in';
+  const haze=c.createLinearGradient(0,300,0,725);
+  haze.addColorStop(0,'rgba(0,0,0,0)');haze.addColorStop(.36,'rgba(0,0,0,.10)');
+  haze.addColorStop(.73,'rgba(0,0,0,.78)');haze.addColorStop(1,'#000');
+  c.fillStyle=haze;c.fillRect(0,0,W,H);c.restore();
+  out.drawImage(metalLayer,0,0);
+}
+
 // At first each contour follows the water curling round the toe of the same rock
 // seen in chapter three. As the camera loses the bank, the ripples take on a
 // common centre, tilt and spacing, anticipating the record's engraved surface.
@@ -61,9 +111,16 @@ function wake(c, index, t) {
     const taper = Math.sin(Math.PI * (u0 + u1) * 0.5) ** 0.58;
     const thickness = lerp(3.9, 2.4, groove) * (0.4 + 0.6 * taper);
     c.beginPath(); c.moveTo(ax, ay + 2.4); c.lineTo(bx, by + 2.4);
-    c.lineWidth = thickness * 1.4; c.strokeStyle = 'rgba(7,37,35,' + (alpha * taper * 0.6) + ')'; c.stroke();
+    c.lineWidth = thickness * 1.7; c.strokeStyle = 'rgba(7,37,35,' + (alpha * taper * 0.6) + ')'; c.stroke();
     c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by);
     c.lineWidth = thickness; c.strokeStyle = 'rgba(' + light + ',' + (alpha * taper * 0.96) + ')'; c.stroke();
+    // The crest nearest the light flashes briefly while its trough stays cool.
+    const gleam = Math.exp(-(((u0 - .27 - .24*spread + .07*Math.sin(t*.80))/ .105)**2));
+    if(gleam>.035){
+      c.beginPath();c.moveTo(ax,ay-.8);c.lineTo(bx,by-.8);
+      c.strokeStyle='rgba(255,228,170,'+(.82*alpha*taper*gleam)+')';
+      c.lineWidth=thickness*.62;c.stroke();
+    }
   }
 }
 
@@ -94,6 +151,7 @@ export function rippleStory(c, filmTime) {
     image.fillRect(0, 0, W, H);
   }
 
+  recordSurface(image,t);
   image.lineCap = 'round';
   for (let i = 0; i < 3; i++) wake(image, i, t);
   // Keep every bit of the new imagery above the film's burnt-in subtitles.
