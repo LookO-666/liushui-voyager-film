@@ -1,7 +1,8 @@
+import {clipRiver,sourceRiver} from './pitch-playback.mjs';
 import {boatStory} from './boat-story.mjs';
 // Chapters 4 and 5. Coordinates and times refer to the 1080p full-film master.
 // All signal traces are built once from the decoded recordings. Both comparison
-// passes read one envelope on a fixed source clock at exactly 45 screen pixels/s.
+// passes read one pitch track on a fixed source clock at exactly 45 screen pixels/s.
 const W=1920, H=1080, TAU=2*Math.PI;
 const paper='#eee8da', soft='#c5d2ca', dim='#a3b5b1', gold='#e0bd82', jade='#93cfc1';
 const roman='Georgia, "Times New Roman", serif', song='"SimSun", "Songti SC", serif';
@@ -119,50 +120,25 @@ function splitQuote(c,t){
   });
 }
 function lerpColor(a,b,s){return 'rgb('+[1,3,5].map(k=>Math.round(lerp(parseInt(a.slice(k,k+2),16),parseInt(b.slice(k,k+2),16),s))).join(',')+')'}
-function signalPath(samples,from,to,w,height,peak){
-  const shape=new Path2D(),n=Math.min(Math.min(1960,Math.ceil(w*1.45)),Math.max(2,to-from));
-  const levels=new Float32Array(n+1);for(let i=0;i<=n;i++){const j=Math.min(samples.length-1,Math.max(0,Math.round(from+(to-from)*i/n)));
-    levels[i]=height*(.69*Math.sqrt(Math.min(1,Math.max(0,samples[j]||0)))+.31*Math.min(1,peak?.[j]??samples[j]??0));}
-  shape.moveTo(0,0);for(let i=0;i<=n;i++)shape.lineTo(i*w/n,-levels[i]);for(let i=n;i>=0;i--)shape.lineTo(i*w/n,levels[i]*.63);
-  shape.closePath();return shape;
-}
-function paintPath(c,shape,x,y,color,lo=0,hi=2000){
-  if(hi<=lo)return;c.save();c.translate(x,y);c.beginPath();c.rect(lo,-245,hi-lo,520);c.clip();c.fillStyle=color;c.fill(shape);c.restore();
-}
-function spectrumSheet(spec){
-  if(!spec?.columns?.length)return null;
-  const width=spec.columns.length,bands=spec.bands, out=layer(width,bands);
-  const c=out.getContext('2d'),data=c.createImageData(width,bands);
-  for(let i=0;i<width;i++)for(let k=0;k<bands;k++){
-    const v=spec.columns[i][k]/255,index=((bands-k-1)*width+i)*4;
-    data.data[index]=Math.floor(80+143*v);data.data[index+1]=Math.floor(140+73*v);
-    data.data[index+2]=Math.floor(141+46*v);data.data[index+3]=Math.floor(210*(v**2.15));
-  }c.putImageData(data,0,0);return out;
-}
 const SX=152,SW=1616, BOOKY=528;
 function rail(c,x,y,w,n){line(c,x,y,x+w,y,'rgba(183,201,183,.32)',1);for(let i=0;i<=n;i++){const xx=x+w*i/n;
   line(c,xx,y,xx,y+(i%5?6:15),i%5?'rgba(177,194,187,.28)':'rgba(196,202,177,.62)',i%5?1:1.3);}}
 function cursor(c,x,y1,y2,color){line(c,x,y1,x,y2,color,1.7);dot(c,x,y1,4,color)}
 function soundBook(c,t,clip){
   const elapsed=Math.max(0,Math.min(50,t-390)),u=elapsed/50;
-  const w=SW*u,xp=SX+w;
+  const xp=SX+SW*u;
   const evidence=smooth(t,439.8,442);
   const listenOpacity=lerp(1,.60,smooth(t,396.5,401))+.27*evidence;
   const y=BOOKY+56*smooth(t,441,452);
   atAlpha(c,listenOpacity,()=>{
-    if(scene.spectrum&&w>.2){c.save();c.beginPath();c.rect(SX,y-176,w,154);c.clip();c.imageSmoothingEnabled=true;
-      c.drawImage(scene.spectrum,SX,y-176,SW,154);c.restore()}
-    line(c,SX,y,SX+SW,y,'rgba(174,196,174,.22)',1);
-    paintPath(c,scene.longWave,SX,y,jade,0,w);
-    if(w>1){paintPath(c,scene.longWave,SX,y,'#e8ddba',Math.max(0,w-13),w)}
+    clipRiver(c,t,clip,{x:SX,y:y-176,w:SW,h:217});
     const axis=y+62;rail(c,SX,axis,SW,50);
     text(c,clock(clip.sourceStart,true),SX,axis+52,22,mono,dim);
     text(c,clock(clip.sourceEnd,true),SX+SW,axis+52,22,mono,dim,'right');
     if(elapsed>.025&&elapsed<49.999){
-      cursor(c,xp,y-196,y+40,gold);
       text(c,clock(clip.sourceStart+elapsed,true),Math.max(SX+58,Math.min(SX+SW-58,xp)),y-215,26,mono,gold,'center');
     }
-    if(t<441){atAlpha(c,1-smooth(t,395,400),()=>{pair(c,'Time in the recording','原录时码',SX,axis+104,23,21)})}
+    if(t<441){atAlpha(c,1-smooth(t,395,400),()=>{pair(c,'Water height follows pitch','水线随琴音高低起伏',SX,axis+104,23,21)})}
   });
 }
 function fourth(c,t,clip){
@@ -209,7 +185,7 @@ function fourth(c,t,clip){
       line(c,x+width,y+78,x+width,y+87,col,1.3);
       pair(c,en,zh,x,y+133,25,23,col);
       if(t>=filmTime&&t<filmTime+6.8){const pos=x+width*a;
-        cursor(c,pos,y-159,y+48,col);paintPath(c,scene.longWave,SX,y,col,x-SX,pos-SX);}
+        cursor(c,pos,y-159,y+48,col);}
     };
     marker(267,448.70,'Sweeping strokes','连续扫弦',gold);
     marker(295,456.75,'Harmonics','泛音',jade);
@@ -229,14 +205,15 @@ function compareTracks(c,t,clip){
   const two=smooth(t,515.5,520.5),rewind=smooth(t,516.7,525.2),done=smooth(t,561.8,565);
   const yA=lerp(479,408,two),yB=604,cutY=773;
   const inA=clamp((t-495)/20),inB=clamp((t-530)/32);
-  const pxA=cutX+tailWidth*inA,pxB=trackX+trackWidth*inB;
+  const pxB=trackX+trackWidth*inB;
   text(c,'A',147,yA+13,62,roman,gold);
   atAlpha(c,1-two,()=>{pair(c,'One phrase','一句',237,yA+8,30,26)});
   line(c,cutX,yA,endX,yA,'rgba(193,202,178,.39)',1);
-  // Both tails reuse the exact same cached path and the exact same screen scale.
-  paintPath(c,scene.tail,cutX,yA,'rgba(157,178,162,.27)',0,tailWidth);
-  paintPath(c,scene.tail,cutX,yA,t>=530&&t<542?'#a9ad97':gold,0,Math.max(0,pxA-cutX));
-  if(t>=495&&t<515)cursor(c,pxA,yA-77,yA+42,gold);
+  // A crops the same 32-second source canvas as B, on the same pitch and time axes.
+  c.save();c.beginPath();c.rect(cutX,yA-84,tailWidth,130);c.clip();
+  sourceRiver(c,clip.asset,clip.sourceStart,clip.sourceEnd,
+    t<495?clip.sourceStart:clip.sourceStart+12+20*inA,{x:trackX,y:yA-84,w:trackWidth,h:130});
+  c.restore();
   const activeSplit=smooth(t,489,494.9)*(1-smooth(t,560,563.5));
   atAlpha(c,activeSplit,()=>cutMark(c,cutX,yA-91,lerp(yA+59,yB+67,two),'rgba(227,194,133,.72)'));
   atAlpha(c,1-two,()=>{rulerTime(c,cutX,clip.sourceStart+12,yA+121);rulerTime(c,endX,clip.sourceEnd,yA+121,'right')});
@@ -244,17 +221,8 @@ function compareTracks(c,t,clip){
     text(c,'B',147,yB+13,62,roman,jade);
     const leadX=cutX-rewind*540;
     line(c,leadX,yB,endX,yB,'rgba(179,203,192,.38)',1);
-    paintPath(c,scene.lead,trackX,yB,'rgba(137,170,161,.40)',leadX-trackX,540);
-    paintPath(c,scene.tail,cutX,yB,'rgba(166,180,167,.30)',0,tailWidth);
-    if(t>=530){
-      paintPath(c,scene.lead,trackX,yB,jade,0,Math.min(540,pxB-trackX));
-      paintPath(c,scene.tail,cutX,yB,gold,0,Math.max(0,pxB-cutX));
-    }
-    if(t>=530&&t<562){
-      const synced=smooth(t,541.85,542.18);
-      if(synced>.005)paintPath(c,scene.tail,cutX,yA,'#f5dab0',0,Math.max(0,pxB-cutX));
-      cursor(c,pxB,lerp(yB-78,yA-79,synced),yB+43,synced>.5?gold:jade);
-    }
+    clipRiver(c,t,clip,{x:trackX,y:yB-84,w:trackWidth,h:130});
+    if(t>=542 && t<562)cursor(c,pxB,yA-83,yB+46,'rgba(235,211,154,.72)');
     atAlpha(c,smooth(t,519,523),()=>{
       bracket(c,trackX,yB+76,540,'12 s earlier','提前 12 秒','rgba(141,197,181,.67)');
       if(t>=542){atAlpha(c,smooth(t,542,544),()=>bracket(c,cutX,yB+76,tailWidth,'Same 20 seconds','同一段 20 秒','rgba(215,187,134,.69)'))}
@@ -288,12 +256,7 @@ function initialize(shared){
   const clips=shared?.peaks?.clips;if(!clips?.transition?.rms||!clips?.comparison?.rms)throw Error('Missing transition or comparison envelopes for listening chapters');
   scene.bg=background();scene.hull=makeHull();scene.wave=waveTile();
   scene.waterMask=featheredWater();scene.boatField=layer(scene.waterMask.width,scene.waterMask.height);
-  const tr=clips.transition, cmp=clips.comparison;
-  scene.spectrum=spectrumSheet(tr.spectrum);
-  scene.longWave=signalPath(tr.rms,0,tr.rms.length-1,SW,70,tr.peak);
-  const cut=Math.round(12*cmp.hz);
-  scene.lead=signalPath(cmp.rms,0,cut,540,83,cmp.peak);
-  scene.tail=signalPath(cmp.rms,cut,cmp.rms.length-1,tailWidth,83,cmp.peak);
+
 }
 export function prepareListening(shared){initialize(shared)}
 export function listening(c,t,shared){

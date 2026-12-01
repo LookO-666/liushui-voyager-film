@@ -2,15 +2,15 @@
 
 UCUG 2500 *Music of China* 课堂短片，全长 12:00，六节，英语旁白配中英双语字幕。look 已独立完成整片制作。其他组员现在可以审片、核实细节，并和自己的 AI 助手一起提交局部修改。
 
-**[观看本版完整成片（12 分钟，720p 审片）](cuts/two-waters-full/en/painted-film.mp4)** · [同镜头并排对照](cuts/two-waters-full/en/painted-comparison.mp4)
+**[观看本版完整成片（12 分钟，720p）](cuts/two-waters-full/en/pitch-film.mp4)** · [先看握船动作与琴声流水的高清节选](cuts/two-waters-full/en/pitch-preview.mp4)
 
-本版从 PR #14 的最终剪辑出发，恢复原彩绘人物，重做拨弦、拓印、危舟与金唱片等镜头。人物表情、服饰和三维器物沿用同一套青绿与赭色。[成片与制作说明](cuts/two-waters-full/en/README.md) · [金线字幕 ASS](cuts/two-waters-full/en/captions-gold.ass) · [双语字幕 SRT](cuts/two-waters-full/en/captions.srt)
+本版沿用 PR #15 的彩绘人物与 1080p60 底片（`2aff86c`）。抓紧船舷时，手背随着手指弯曲，腕部也牵动袖口。听琴时，可以顺着水面上的金色曲线听高低音，低处的水纹和浪花则随三个频段的强弱变化。第五节两次试听可对照同一段演奏的水纹。[成片与制作说明](cuts/two-waters-full/en/README.md) · [金线字幕 ASS](cuts/two-waters-full/en/captions-gold.ass) · [双语字幕 SRT](cuts/two-waters-full/en/captions.srt)
 
-历史版本可供对照。[PR #14 完整底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-three-scene-focus-3109dbe/two-waters-three-scene-focus.mp4) · [PR #13 剪影底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/two-waters-gold-silhouettes.mp4) · [底片的 17 秒预览](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/silhouette-scenes.mp4) · [此前的金线字幕版](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-pr11-gold-cfc945f/two-waters-pr11-gold.mp4) · [PR #11 原始审片](cuts/two-waters-full/en/review.mp4) · [原版交付清单](cuts/two-waters-full/en/delivery.json)
+历史版本可供对照。[PR #15 彩绘三维版](https://github.com/LookO-666/liushui-voyager-film/pull/15) · [该版全片](cuts/two-waters-full/en/painted-film.mp4) · [该版同镜头对照](cuts/two-waters-full/en/painted-comparison.mp4) · [PR #14 完整底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-three-scene-focus-3109dbe/two-waters-three-scene-focus.mp4) · [PR #13 剪影底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/two-waters-gold-silhouettes.mp4) · [底片的 17 秒预览](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/silhouette-scenes.mp4) · [此前的金线字幕版](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-pr11-gold-cfc945f/two-waters-pr11-gold.mp4) · [PR #11 原始审片](cuts/two-waters-full/en/review.mp4) · [原版交付清单](cuts/two-waters-full/en/delivery.json)
 
 ## 参与微调
 
-1. 从当前 `main` 的审片版开始，用全片时码标出问题。例如，听到某个人名时字幕是否太早消失，或某个动作是否遮住了英文术语。组员可以只交审片意见。
+1. 从上方审片版开始，用全片时码标出问题。例如，听到某个人名时字幕是否太早消失，或某个动作是否遮住了英文术语。组员可以只交审片意见。
 2. 要动文件时，先查看[现有 Issues](https://github.com/LookO-666/liushui-voyager-film/issues) 和[开放的 PR](https://github.com/LookO-666/liushui-voyager-film/pulls)，从最新 `origin/main` 为这一项修改开分支。把时码、目标和允许调整的范围交给 agent。
 3. 提交 PR 时写清改动前后、实际检查结果，并附相关截图或短片。由 look 复核合并，组员在自己的分支继续补改。[团队 Git 工作流](docs/team-workflow.md) · [Agent 开工说明](AGENTS.md)
 

@@ -2,6 +2,8 @@ import {history, prepareHistory} from './history.mjs';
 import {listening, prepareListening} from './listening.mjs';
 import {closing, prepareClosing} from './closing.mjs';
 
+import {preparePitch} from './pitch-playback.mjs';
+
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d', {alpha:false});
 const fps = 60;
@@ -19,7 +21,7 @@ const picture = (type,quality) => new Promise((done,fail) =>
 
 async function run() {
   const first=Number(search.get('first')), last=Number(search.get('last'));
-  const [peaks,cues]=await Promise.all([read('/peaks.json'),read('/cues.json')]);
+  const [peaks,cues]=await Promise.all([read('/peaks.json'),read('/cues.json'),preparePitch()]);
   const shared={peaks,cues};
   await document.fonts.ready;
   if(first<355*fps) await prepareHistory(shared);

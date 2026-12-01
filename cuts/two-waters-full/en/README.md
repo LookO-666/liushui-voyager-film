@@ -2,7 +2,9 @@
 
 UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名与引文由同一声线讲述。
 
-**[观看本版完整成片（12 分钟，720p 审片）](painted-film.mp4)** · [同镜头并排对照](painted-comparison.mp4)
+**[观看本版完整成片（12 分钟，720p）](pitch-film.mp4)** · [握船动作与琴声流水的高清节选](pitch-preview.mp4)
+
+[PR #15 彩绘人物与三维场景](https://github.com/LookO-666/liushui-voyager-film/pull/15) · [该版完整审片](painted-film.mp4) · [该版同镜头对照](painted-comparison.mp4)
 
 [PR #14 完整底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-three-scene-focus-3109dbe/two-waters-three-scene-focus.mp4) · [PR #13 剪影底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/two-waters-gold-silhouettes.mp4) · [底片的 17 秒预览](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/silhouette-scenes.mp4)
 
@@ -18,11 +20,36 @@ UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名
 | 8:00–10:00 | 把剪点提前十二秒，再听同一段安静的琴声 | [第五节](chapters/05-edit.mp4) |
 | 10:00–12:00 | 第八段末的短暂回返，与金唱片上两种“水”的收束 | [第六节及片尾](chapters/06-return.mp4) |
 
-本版课堂母版为 1920×1080、60 fps、48 kHz 立体声，整片审片和对照片的规格及 SHA-256 见[交付清单](delivery.json)。
+本版课堂母版为 1920×1080、60 fps、48 kHz 立体声。仓库中的本版连续审片为 1280×720、30 fps，握船与琴声节选为 1920×1080。[交付清单](delivery.json)
 
-## 重建彩绘人物与三维场景版
+## 本版的听琴与握船画面
 
-以 PR #14 已发布的连续成片为底片。七组局部画面沿用原剪点和同一份金线字幕，整条 AAC 音轨直接复制。运行以下命令需要 Python 3.11+、支持 WebGL 的 Chromium、支持 libass 和 h264_nvenc 的 FFmpeg，以及 Segoe UI Semibold 和 Microsoft YaHei 字体。Three.js 0.160.1 与 MIT 许可证随工程提供，渲染时可离线工作。
+“危舟”的两个握船镜头共用一套动作。指尖依次扣住船舷，手背随指根弯曲，掌根受力时带动腕部和袖口。回到同一视角时，观众能看到手指逐渐松开。[握船动作](boat-story.mjs)
+
+听琴图从左向右读。金色水脊的位置取自古琴录音的基频，音越高，水脊越高，两个演奏版本使用相同的对数音高刻度。流水的粗细随响度变化。画面底部，低频（38–180 Hz）撑起水体，中频（180–700 Hz）带动交错水纹，高频（700–5500 Hz）化成浪花。滚拂时多弦同时发声，测不出清楚的单音就收起金色水脊，仍能看见三个频段的强弱变化。[流水绘制](pitch-river.mjs) · [水纹数据](pitch-tracks.json)
+
+01:44 的滚拂特写把时间轴放大到八秒。水纹向左流过，露出的新水面就是此刻听到的拨弦。第五节 08:15–08:35 与 09:02–09:22 对应课堂比较录音的同一段（06:40.900–07:00.900）。两次都按原曲时点取样，因此同一音落在水流上的起伏一致。提审片意见时，用上述全片时码标明指的是哪一次播放。[剪辑表](music_plan.json) · [画面与原曲的对时](pitch-playback.mjs)
+
+### 重建本版
+
+在本目录运行以下命令。输入使用 PR #15 的 1080p60 母版 `two-waters-cinematic-3d.mp4`（SHA-256 `a3e3b9ba7c26698a8ca7eeac30c8341011a05901d9920343fa1eb2805ad89307`）。可从上一版工程取得该文件，或在独立的 `2aff86c` 工作树中按该提交的说明从 PR #14 底片重建。将生成的母版交给当前版本的脚本。运行环境沿用 Python 3.11+、支持 WebGL 的 Chromium、支持 libass 和 h264_nvenc 的 FFmpeg，以及 Segoe UI Semibold、Microsoft YaHei 字体。[PR #15 重建说明](https://github.com/LookO-666/liushui-voyager-film/blob/2aff86c5070c891b246bbc00641d4b7064a92df0/cuts/two-waters-full/en/README.md#重建彩绘人物与三维场景版) · [本版合片脚本](finish_pitch.py)
+
+```powershell
+$env:FFMPEG = (Get-Command ffmpeg).Source
+python finish_pitch.py two-waters-cinematic-3d.mp4 two-waters-pitch-1080p60.mp4 --work ../../../local/pitch-render
+```
+
+仓库已含两份录音的全长分析结果。若要重新测量，将工程原始主录音及课堂比较录音放入下列位置，再执行下面的命令。脚本先核对两份原始文件的 SHA-256，再每隔 0.05 秒分析一个以该时点为中心的 0.1 秒窗口。`hz` 为零表示未检测到可信的单音。`level` 与 `low`、`mid`、`high` 共用一套响度标度。[音高分析脚本](build_pitch.py) · [音源校验值](music_plan.json)
+
+```powershell
+python -m pip install numpy scipy praat-parselmouth==0.4.7
+$mediaDir = "../../../local/sections-01-02"
+python build_pitch.py --principal "$mediaDir/liushui-original.m4a" --comparison "$mediaDir/comparison.m4a" --out pitch-tracks.json
+```
+
+## PR #15 彩绘人物与三维场景版
+
+在 `2aff86c` 版本中，以 PR #14 已发布的连续成片为底片。七组局部画面沿用原剪点和同一份金线字幕，整条 AAC 音轨直接复制。运行以下命令需要 Python 3.11+、支持 WebGL 的 Chromium、支持 libass 和 h264_nvenc 的 FFmpeg，以及 Segoe UI Semibold 和 Microsoft YaHei 字体。Three.js 0.160.1 与 MIT 许可证随工程提供，渲染时可离线工作。
 
 ```powershell
 python finish_painted.py two-waters-three-scene-focus.mp4 two-waters-cinematic-3d.mp4 --work ../../../local/painted-render
@@ -32,7 +59,7 @@ python finish_painted.py two-waters-three-scene-focus.mp4 two-waters-cinematic-3
 
 ## 供组员和制作助手使用
 
-全片由项目维护者独立完成。组员和制作助手目前按成片时码提交细节微调，使用独立分支和 PR 交给维护者审阅、合并。[协作流程](../../../docs/team-workflow.md) · [Agent 工作约定](../../../AGENTS.md)
+look 独立完成了全片。组员和制作助手目前按成片时码提交细节微调，使用独立分支和 PR 交给 look 审阅、合并。[协作流程](../../../docs/team-workflow.md) · [Agent 工作约定](../../../AGENTS.md)
 
 [中文工作脚本](storyboard-zh.md)收录六节分镜和聆听问题。跨语言的句子整句合成，中文姓名、引文和前后的英语共享一次朗读的气口。六节采用同一位多语讲述者 `en-US-BrianMultilingualNeural`。[第三至六节的配音计划](narration_plan.json)列出分句、台词和双语译文，[声音时间表](narration_cues.json)给出实际入片时码。完整影片以 0:00 为起点，第三至六节的工作母带从 3:35 起算。早先独立审定的[前两节样片](../../two-waters-01-02/en/README.md)仍可在原目录查阅。
 
@@ -40,6 +67,7 @@ python finish_painted.py two-waters-three-scene-focus.mp4 two-waters-cinematic-3
 | --- | --- |
 | 历史叙述、题名及引文 | [伯牙与钟子期](boya-story.mjs) · [两部琴谱](score-story.mjs) · [管平湖与金唱片](record-story.mjs) · [张孔山与管平湖镜头的按弦、拨弦手势](performance-hands.mjs) · [实录与目录](history.mjs) · [出处](history_sources.md) |
 | 景与情、剪点对照 | [听辨画面](listening.mjs) · [“危舟”的两次船中视角](boat-story.mjs) · [录音与原曲时点](music_plan.json) |
+| 听琴时的音高与分频水纹 | [两份原始录音的分析](build_pitch.py) · [测量结果](pitch-tracks.json) · [源时间取样](pitch-playback.mjs) · [水面的绘制](pitch-river.mjs) |
 | 滚拂回返、金唱片与片尾 | [回返与片尾](closing.mjs) · [“余波”回闪](ripple-story.mjs) |
 | 前两节的声音、指法和标题 | [台词与琴尾淡出](opening/prefix_changes.json) · [实际字幕时点](opening/cues.json) · [声音重建](opening/build_prefix.py) · [急流、双手与听辨提问的画面](opening/listening-picture.mjs) |
 | 后四节的旁白、字幕与琴声时点 | [逐句计划](narration_plan.json) · [实际时点](narration_cues.json) · [历史动画的动作拟音](history_sound.py) · [实录波形](music_evidence.json) |

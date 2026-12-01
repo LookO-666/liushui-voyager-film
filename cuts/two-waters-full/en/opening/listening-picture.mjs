@@ -1,134 +1,50 @@
 // Visual revision for the full film. Times are absolute, including the uncut A/B examples.
 // The independent two-chapter edition continues to use its own original scene selection.
-import {prepareQin, drawQinGround, sceneHarm, sceneTechnique, sceneFigures, diagram,
-  textHeader, strip, qinBody, sy, grad, circ, line, ease, sat, lerp, withAlpha,
+import {preparePitch,sourceRiver} from './pitch-playback.mjs';
+import {prepareQin as prepareBaseQin, drawQinGround, sceneHarm, sceneTechnique, sceneFigures, diagram,
+  textHeader, qinBody, sy, grad, circ, line, ease, sat, lerp, withAlpha,
   speechTime} from './qin-base.mjs';
-export {prepareQin};
+export async function prepareQin(shared){await Promise.all([prepareBaseQin(shared),preparePitch()]);}
 
 const tau=Math.PI*2;
-const ink=['#24444b','#396765','#51877d','#6eaa99','#9ecbb4','#e8e0b5'];
-const mod=(value,n)=>((value%n)+n)%n;
 const windowAt=(t,start,open,close,end)=>ease(t,start,open)*(1-ease(t,close,end));
 const noHeader=()=>{};
 
-// A widening current crosses the frame in three planes. The main wave travels
-// in the same direction as the short, breaking brushstrokes on its surface.
-const planes=[
-  {y:416,span:530,speed:126,height:56,phase:.61},
-  {y:483,span:654,speed:170,height:80,phase:.22},
-  {y:550,span:805,speed:211,height:102,phase:.83}
-];
-function sampleEnergy(shared,t) {
-  const levels=shared.peaks.sections.rush;
-  const index=sat((t-104)/30)*(levels.length-1),lo=Math.floor(index);
-  return lerp(levels[lo],levels[Math.min(lo+1,levels.length-1)],index-lo);
-}
-function swell(x,p,clock) {
-  const phase=mod((x-clock*p.speed)/p.span+p.phase,1);
-  const crest=Math.exp(-Math.pow((phase-.50)/.112,2))+.43*Math.exp(-Math.pow((phase-.412)/.22,2));
-  return p.y-crest*p.height+13*Math.sin(x*.0032+clock*.38+p.phase*8)
-    +11*Math.sin(phase*tau+.6);
-}
-let accentTimes;
-function playAccents(c,t,shared){
-  if(t<104 || t>134)return;
-  if(!accentTimes){
-    const values=shared.peaks.sections.rush;
-    accentTimes=[];
-    // Local energy maxima are illustrative accents, not transcribed fingerings.
-    for(let i=4;i<values.length-2;i++){
-      if(values[i]<.43 || values[i]<=values[i-1] || values[i]<=values[i+1] ||
-        values[i]-Math.min(...values.slice(i-4,i))<.14)continue;
-      const at=104+30*i/values.length;
-      if(!accentTimes.length || at-accentTimes.at(-1).at>.35)
-        accentTimes.push({at,amplitude:values[i]});
-    }
-  }
-  for(const accent of accentTimes){
-    const age=t-accent.at;
-    if(age<=0 || age>=3.25)continue;
-    const x=145+age*505;
-    const yAt=xx=>swell(xx,planes[2],t-100)+22+accent.amplitude*25;
-    const fade=windowAt(age,0,.16,1.1,3.25)*(1-.43*age/3.25);
-    withAlpha(c,fade,()=>{
-      const trail=c.createLinearGradient(x-120,0,x,0);
-      trail.addColorStop(0,'rgba(227,213,156,0)');trail.addColorStop(1,'#f5dd99');
-      c.beginPath();
-      for(let i=0;i<=12;i++){
-        const xx=x-120+i*10;
-        if(i===0)c.moveTo(xx,yAt(xx));else c.lineTo(xx,yAt(xx));
-      }
-      c.strokeStyle=trail;c.lineWidth=2.8;c.stroke();
-      circ(c,x,yAt(x),2.8,'#fff0be');
-    });
-  }
-}
-function current(c,t,shared) {
-  const clock=t-100;
-  c.save();
-  c.beginPath();c.rect(0,273,1920,397);c.clip();
-  for(const [depth,p] of planes.entries()) {
-    const ridge=x=>swell(x,p,clock);
-    const path=new Path2D();
-    path.moveTo(-12,ridge(-12));
-    for(let x=0;x<=1944;x+=12)path.lineTo(x,ridge(x));
-    path.lineTo(1944,p.y+112);path.lineTo(-12,p.y+112);path.closePath();
-    c.fillStyle=grad(c,0,p.y-p.height*1.3,0,p.y+100,[
-      [0,['#3a6768','#548b83','#74a897'][depth]],
-      [.45,['#223e48','#325757','#395e5d'][depth]],
-      [1,'rgba(22,41,48,0)']]);
-    c.fill(path);
-    // Broken tapered ridges slide against the larger swells, like dry brush on paper.
-    for(let row=0;row<8;row++) {
-      const count=4+row%3, spacing=2020/count;
-      for(let k=0;k<count;k++) {
-        const head=mod(k*spacing+row*131+depth*139+clock*(p.speed+20+row*7),2200)-125;
-        const width=85+mod(61*k+row*57,140);
-        const trail=new Path2D();
-        for(let part=0;part<=16;part++){
-          const f=part/16,x=head-width+f*width;
-          const y=ridge(x+row*6)+row*(4.5+depth)+3*Math.sin(x*.018+row*1.4);
-          if(!part)trail.moveTo(x,y);else trail.lineTo(x,y);
-        }
-        for(let part=16;part>=0;part--){
-          const f=part/16,x=head-width+f*width,thick=(1+depth*.55)*Math.sin(Math.PI*f);
-          trail.lineTo(x,ridge(x+row*6)+row*(4.5+depth)+3*Math.sin(x*.018+row*1.4)+thick);
-        }
-        trail.closePath();c.fillStyle=ink[Math.min(5,2+depth+(row===0?1:0))];c.fill(trail);
-      }
-    }
-    // A few separate flecks curl over each moving crest. Their lift follows the
-    // recent loudness of the music at their emergence on the left.
-    for(let k=-2;k<=4;k++){
-      const cx=(k+.5-p.phase)*p.span+mod(clock*p.speed,p.span);
-      if(cx < -120 || cx > 2010)continue;
-      const loud=sampleEnergy(shared,t-Math.max(0,cx)/p.speed);
-      for(let j=0;j<9;j++){
-        const life=mod(clock*(.48+.05*depth)+j/9+depth*.16,1);
-        const x=cx-12+life*(48+depth*13)+Math.sin(j*7)*7;
-        const y=ridge(cx)-Math.sin(Math.PI*life)*(13+depth*8+26*loud)-4+Math.cos(j*11)*6;
-        withAlpha(c,Math.sin(Math.PI*life)*(.42+depth*.13),()=>{
-          c.beginPath();c.ellipse(x,y,2+depth*.6+j%3,1.1+j%2,-.45,0,tau);
-          c.fillStyle='#e5e0c5';c.fill();
-        });
-      }
-    }
-  }
-  playAccents(c,t,shared);
-  // Let the current enter and leave the page; no rectangular illustration border.
-  for(const [left,right,reverse] of [[0,150,false],[1770,1920,true]]){
-    const g=grad(c,left,0,right,0,reverse?[[0,'rgba(12,20,28,0)'],[1,'#0c141c']]:
-      [[0,'#0c141c'],[1,'rgba(12,20,28,0)']]);
-    c.fillStyle=g;c.fillRect(left,273,right-left,397);
+function listeningRiver(c,shared,t,config) {
+  const cue=shared.cues.music.find(entry=>entry.id===(config.key==='harm'?'harmonics':'rolls'));
+  const rush=config.key==='rush';
+  const x=150,w=1620,y=rush?300:710,h=rush?395:98;
+  const now=cue.source_start+t-cue.start;
+  const duration=cue.end-cue.start;
+  // In the sweep close-up the last few seconds of water drift past the ear.
+  // Move one source-locked painting so a crest keeps its shape as it travels.
+  const span=rush?8:duration,scale=w/span;
+  const offset=rush?Math.min(duration-span,Math.max(0,t-cue.start-7)):0;
+  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
+  sourceRiver(c,'principal',cue.source_start,cue.source_end,now,
+    {x:x-offset*scale,y,w:duration*scale,h});
+  c.restore();
+  c.textBaseline='alphabetic';c.textAlign='left';
+  const legendY=rush?747:696;
+  c.font='26px "Segoe UI", "Microsoft YaHei", sans-serif';
+  line(c,x,legendY-9,x+37,legendY-9,'#e7d4a6',3);
+  c.fillStyle='#e7d8b3';c.fillText('Pitch  /  金线越高，琴音越高',x+51,legendY);
+  const next=x+51+c.measureText('Pitch  /  金线越高，琴音越高').width+62;
+  line(c,next,legendY-9,next+37,legendY-9,'#95c9bc',3);
+  c.fillStyle='#b2cfc5';c.fillText('Intensity  /  琴声越强，水纹越密',next+51,legendY);
+  const axis=rush?780:815;
+  line(c,x,axis,x+w,axis,'rgba(174,199,181,.35)',1);
+  c.font='20px Consolas, monospace';c.fillStyle='#aabcb7';
+  const major=rush?2:5;
+  c.save();c.beginPath();c.rect(x-1,axis-2,w+2,42);c.clip();
+  for(let second=Math.ceil(offset);second<=Math.min(duration,offset+span);second++){
+    const xx=x+scale*(second-offset);
+    line(c,xx,axis,xx,axis+(second%major?5:11),'rgba(174,199,181,.45)',1);
+    if(second%major===0){c.textAlign=xx>x+w-38?'right':'left';c.fillText(second+'s',xx,axis+32);}
   }
   c.restore();
 }
-
-function rushStudy(c,t,shared){
-  current(c,t,shared);
-  strip(c,shared,t,{title:['Successive plucks','连续拨弦选段'],source:247,
-    duration:30,key:'rush',start:104,end:134,absolute:1});
-}
+function rushStudy(c,t,shared){listeningRiver(c,shared,t,{key:'rush'});}
 
 // The four fingers turn out of the same metacarpal arch. The contact switches
 // from the ring finger to the index while the wrist turns above the last string.
@@ -308,7 +224,7 @@ export function qin(c,t,shared){
   const slide=speechTime(shared,'slide',163.75),question=speechTime(shared,'replay',173.4);
   const seam=shared.cues.music.find(item=>item.id==='figures_joined')?.end??191.01;
   const handoff=ease(t,214.2,215);
-  withAlpha(c,1-ease(t,99.5,100.8),()=>sceneHarm(c,t,shared,noHeader));
+  withAlpha(c,1-ease(t,99.5,100.8),()=>sceneHarm(c,t,shared,noHeader,listeningRiver));
   withAlpha(c,windowAt(t,100.55,101.75,133.9,134.95),()=>rushStudy(c,t,shared));
   withAlpha(c,windowAt(t,134.7,135.95,question-.30,question+1.13),()=>{
     linkedHands(c,t,shared);

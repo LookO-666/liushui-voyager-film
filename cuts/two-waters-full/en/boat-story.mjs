@@ -205,7 +205,7 @@ const graspDigits=[
   {open:[[36,-43],[2,-32],[-29,-13],[-44,1]],held:[[36,-43],[12,-15],[7,15],[17,34]],r:[16.5,14.5,12.1,9.4]}
 ];
 const nailTone='#dbb590';
-function curledDigit(c,points,widths,skin,thumb=false){
+function curledDigit(c,points,widths,skin,pressure){
   // A single tapered contour over all three phalanges. Round caps keep the
   // foreshortened fingertip readable as its direction turns towards us.
   const spine=[];
@@ -238,25 +238,53 @@ function curledDigit(c,points,widths,skin,thumb=false){
     knuckle.x+knuckle.nx*knuckle.r,knuckle.y+knuckle.ny*knuckle.r);
   for(const [where,tone] of [[0,'#9b7659'],[.22,skin],[.51,'#e7c49d'],[.81,skin],[1,'#b18968']])ribbon.addColorStop(where,tone);
   c.fillStyle=ribbon;c.fill();c.strokeStyle='#795d46';c.lineWidth=2.6;c.lineJoin='round';c.stroke();
-  for(const idx of thumb?[11]:[8,16]){
+  for(const idx of [8,16]){
     const p=edge[idx],w=p.r*(idx===16?.41:.63);
     c.beginPath();c.moveTo(p.x+p.nx*w,p.y+p.ny*w);
     c.quadraticCurveTo(p.x+p.dx*2.7,p.y+p.dy*2.7,p.x-p.nx*w*.85,p.y-p.ny*w*.85);
-    c.strokeStyle='#ad8666';c.lineWidth=idx===16?1.15:1.65;c.stroke();
+    c.strokeStyle='rgba(128,91,64,'+(.36+.30*pressure)+')';c.lineWidth=idx===16?1.05:1.45;c.stroke();
   }
   const n=edge[end-2];c.save();c.translate(n.x,n.y);c.transform(n.nx,n.ny,n.dx,n.dy,0,0);
   c.beginPath();c.moveTo(-r*.54,2);c.quadraticCurveTo(-r*.6,-r*.62,-r*.11,-r*.73);
   c.quadraticCurveTo(r*.61,-r*.68,r*.57,r*.04);c.quadraticCurveTo(r*.42,r*.58,0,r*.64);
   c.quadraticCurveTo(-r*.39,r*.62,-r*.54,2);c.fillStyle=nailTone;c.fill();c.lineWidth=1.05;c.strokeStyle='#b28e70';c.stroke();c.restore();
 }
+// The same deformation field carries the painted back, the finger roots and
+// the thumb web. The cuff follows the wrist; the pads can stay on the gunwale.
+function handSurface(closed,load){
+  const curl=smooth(closed,.04,.92);
+  const brace=curl*load;
+  const wristX=lerp(5,-15,curl)+brace*6.5;
+  const wristY=lerp(5,-11,curl)-brace*7.5;
+  const angle=lerp(.042,-.046,curl)+brace*.021;
+  const co=Math.cos(angle),si=Math.sin(angle);
+  function point(x,y){
+    const wrist=smooth(x,22,173);
+    const u=(x-194)*co-(y+45)*si+194+wristX;
+    const v=(x-194)*si+(y+45)*co-45+wristY;
+    const flex=1-wrist;
+    const dorsal=clamp((-39-y)/61);
+    const knuckle=Math.sin((x+80)/191*Math.PI);
+    const arch=(-9*curl-4.5*brace)*knuckle;
+    return [lerp(x-5+4*curl + flex*brace*2.4,u,wrist),
+            lerp(y+arch*dorsal+(3.8*curl+1.6*brace)*(1-dorsal),v,wrist)];
+  }
+  return {point,wristX,wristY,angle};
+}
+function cuffSpace(c,surface){
+  c.translate(194+surface.wristX,-45+surface.wristY);
+  c.rotate(surface.angle);c.translate(-194,45);
+}
 function grip(c,closed,load){
   c.save();c.translate(0,-3*(1-closed));
-  const squeeze=closed*load;
-  const poses=graspDigits.map((digit,i)=>digit.open.map((p,j)=>{
+  const surface=handSurface(closed,load), p=surface.point;
+  const poses=graspDigits.map((digit,i)=>digit.open.map((rest,j)=>{
     const curl=smooth(closed,.037*i+j*.042,.63+.050*i+j*.066);
-    // Keep the rail contact stationary under load; only the knuckle rolls.
-    return [lerp(p[0],digit.held[j][0],curl),
-      lerp(p[1],digit.held[j][1],curl)+(j===1||j===2?1.3*squeeze:0)];
+    const rx=lerp(rest[0],digit.held[j][0],curl);
+    const ry=lerp(rest[1],digit.held[j][1],curl);
+    const [skinX,skinY]=p(rx,ry);
+    const weight=[1,.66,.20,0][j];
+    return [lerp(rx,skinX,weight),lerp(ry,skinY,weight)];
   }));
   // A continuous soft cast shadow under the palm is separated from the tight
   // contact at each pad. Clip it to the top and near side of the wooden rail.
@@ -275,46 +303,106 @@ function grip(c,closed,load){
     }
     c.restore();
   }
+  c.save();cuffSpace(c,surface);
   shape(c,'M163 -96 C211 -107 277 -81 340 -46 Q466 33 608 101 L1115 272 L1026 649 L537 355 Q345 237 255 134 Q191 53 145 -5Z',grad(c,250,-87,172,124,[[0,'#91a094'],[.25,'#66857a'],[.58,'#45695f'],[1,'#254a49']]),'#203e3e',6);
   shape(c,'M177 -80 Q254 -72 338 -26 Q456 58 557 102 Q447 83 342 16 Q242 -44 177 -48Z','#769083');
   shape(c,'M248 54 Q361 153 519 228 L807 358 Q567 306 427 227 Q325 168 248 54Z','#345852');
   shape(c,'M153 -90 Q185 -113 217 -91 Q248 -80 269 -60 Q238 -20 226 31 Q195 39 169 18 L133 -6Z','#bea16e','#304c45',4);
   shape(c,'M257 -32 Q310 -10 349 25 Q416 94 509 134 M267 -4 Q327 33 366 75 M308 53 Q382 140 508 191',null,'rgba(164,181,154,.35)',2.7);
   shape(c,'M166 -76 Q184 -92 207 -86 L243 -71 Q231 -58 224 -37 L203 -43 Q183 -55 163 -58Z','#cbb586');
-  // Fingers overlap in the same order in both shots. The shadow side of each
-  // curl is a little warmer than the ridge of the hand in the sunset.
+  c.restore();
   const skins=['#caa37b','#d3ac83','#d6b087','#d5af85'];
-  for(let i=0;i<poses.length;i++)curledDigit(c,poses[i],graspDigits[i].r,skins[i]);
-  const back='M229 -62 Q208 -76 166 -90 C140 -101 123 -105 97 -104 Q57 -105 20 -97 Q-17 -90 -47 -78 Q-65 -73 -75 -60 Q-82 -53 -81 -45 Q-77 -45 -69 -48 Q-47 -53 -36 -40 Q-24 -48 -9 -38 Q4 -40 12 -28 Q27 -32 36 -25 Q51 -22 66 -26 Q94 -27 114 -23 Q153 -18 191 -7 Q205 -2 211 -10 Q226 -34 229 -62Z';
-  shape(c,back,grad(c,41,-103,58,-18,[[0,'#eed3a7'],[.30,'#dec098'],[.65,'#d2a87f'],[1,'#ad8664']]));
-  shape(c,'M229 -62 Q207 -77 167 -91 Q134 -106 97 -104 Q56 -105 20 -97 Q-18 -89 -48 -77 Q-65 -72 -76 -59',null,'#534c3e',3.9);
-  shape(c,'M207 -8 Q199 -5 189 -8 L148 -19',null,'#705941',2.5);
-  shape(c,'M-60 -65 Q-14 -92 52 -97 Q95 -103 133 -96 Q85 -96 49 -87 Q-4 -82 -60 -61Z','#e4c59e');
-  shape(c,'M-48 -62 Q-30 -67 -13 -65 M-14 -70 Q6 -73 22 -70 M19 -68 Q38 -69 51 -63 M61 -65 Q96 -66 126 -73',null,'#be9771',1.7);
-  // The thumb opposes the four fingers. Its pad settles next to the near lip
-  // while the fingers turn over the edge; the thumb saddle blends into the palm.
-  const thumbCurl=smooth(closed,.08,.92),tx=lerp(55,68,thumbCurl),ty=lerp(-44,-27,thumbCurl);
-  // The thumb saddle shares the same gradient as the back of the hand.
-  // Only its free edges are inked; the web stays visibly joined to the palm.
-  const thumbSkin=c.createLinearGradient(85,-79,105,-32);
-  thumbSkin.addColorStop(0,'rgba(218,183,142,0)');
-  thumbSkin.addColorStop(.52,'#d8b38a');thumbSkin.addColorStop(1,'#d2a781');
-  c.beginPath();c.moveTo(155,-85);c.bezierCurveTo(119,-86,104,-70,91,-59);
-  c.bezierCurveTo(80,-50,tx-5,ty-12,tx-7,ty-5);
-  c.bezierCurveTo(tx-12,ty+4,tx-5,ty+13,tx+4,ty+11);
-  c.bezierCurveTo(tx+17,ty+11,98,-34,118,-40);c.bezierCurveTo(139,-44,152,-59,157,-72);c.closePath();
-  c.fillStyle=thumbSkin;c.fill();
-  c.beginPath();c.moveTo(107,-70);c.bezierCurveTo(96,-65,94,-54,81,-48);
-  c.quadraticCurveTo(tx-9,ty-11,tx-8,ty-1);c.quadraticCurveTo(tx-7,ty+14,tx+6,ty+11);
-  c.bezierCurveTo(tx+20,ty+9,97,-30,110,-34);c.strokeStyle='#87684e';c.lineWidth=2.1;c.stroke();
-  oval(c,tx+1,ty+2,7,5,nailTone,-.56);
-  shape(c,'M88 -51 Q93 -54 96 -57 M115 -42 Q128 -45 134 -52',null,'#b18d68',1.4);
+  for(let i=0;i<poses.length;i++)curledDigit(c,poses[i],graspDigits[i].r,skins[i],closed);
+
+  // Trace one contour from the wrist, around the moving thumb and back to the
+  // finger roots. The thumb is part of the palm; there is no pasted-on cap.
+  const opposition=smooth(closed,.08,.90);
+  const thumbX=lerp(38,70,opposition),thumbY=lerp(-47,-13,opposition);
+  const palm=new Path2D();
+  palm.moveTo(...p(205,-76));
+  palm.bezierCurveTo(...p(159,-96),...p(134,-103),...p(104,-100));
+  palm.bezierCurveTo(...p(68,-99),...p(53,-90),...p(25,-85));
+  palm.bezierCurveTo(...p(3,-81),...p(-13,-86),...p(-38,-77));
+  palm.quadraticCurveTo(...p(-67,-73),...p(-76,-57));
+  palm.quadraticCurveTo(...p(-77,-53),...p(-76,-49));
+  palm.quadraticCurveTo(...p(-61,-56),...p(-52,-51));
+  palm.quadraticCurveTo(...p(-44,-48),...p(-36,-42));
+  palm.quadraticCurveTo(...p(-23,-47),...p(-10,-39));
+  palm.quadraticCurveTo(...p(-1,-39),...p(12,-29));
+  palm.quadraticCurveTo(...p(23,-34),...p(35,-28));
+  palm.quadraticCurveTo(...p(47,-25),...p(57,-34));
+  // The web narrows during opposition; the blunt pad rolls onto the upper lip.
+  palm.quadraticCurveTo(...p(72,-43-7*opposition),...p(thumbX+15,thumbY-19));
+  palm.bezierCurveTo(...p(thumbX+5,thumbY-11),...p(thumbX-12,thumbY-4),...p(thumbX-8,thumbY+3));
+  palm.bezierCurveTo(...p(thumbX-4,thumbY+11),...p(thumbX+9,thumbY+10),...p(thumbX+18,thumbY+4));
+  palm.quadraticCurveTo(...p(111,-23+5*opposition),...p(126,-28));
+  palm.quadraticCurveTo(...p(150,-27),...p(167,-20));
+  palm.quadraticCurveTo(...p(188,-15),...p(202,-8));
+  palm.bezierCurveTo(...p(218,-20),...p(224,-55),...p(205,-76));
+  palm.closePath();
+  const wash=c.createLinearGradient(...p(51,-104),...p(67,-14));
+  for(const [stop,tone] of [[0,'#edcca2'],[.32,'#e3be94'],[.69,'#d5ad83'],[1,'#c09671']])wash.addColorStop(stop,tone);
+  c.fillStyle=wash;c.fill(palm);
+
+  c.save();c.clip(palm);
+  // Tendons separate when the four knuckles take weight. Each wash fades
+  // into the surrounding skin before reaching the wrist or the finger.
+  for(let i=0;i<3;i++){
+    const [rootX,rootY]=graspDigits[i].open[0];
+    const start=p(143-i*8,-73+i*9),end=p(rootX-3,rootY-9);
+    const tendon=c.createLinearGradient(...start,...end);
+    tendon.addColorStop(0,'rgba(242,213,170,0)');
+    tendon.addColorStop(.53,'rgba(245,215,176,'+(.14+.27*closed)+')');
+    tendon.addColorStop(1,'rgba(245,215,176,.05)');
+    c.beginPath();c.moveTo(...start);
+    c.bezierCurveTo(...p(103,-77+i*8),...p(23+i*5,-81+i*6),...end);
+    c.quadraticCurveTo(...p(35,-72+i*8),...start);
+    c.fillStyle=tendon;c.fill();
+  }
+  // A short fold over each metacarpal head changes direction and gains
+  // contrast during flexion. Its ends disappear into the skin wash.
+  for(const [x,y,span] of [[-53,-65,18],[-26,-70,21],[4,-65,20]]){
+    const a=p(x,y+5), b=p(x+span,y-1-2.5*opposition);
+    const fold=c.createLinearGradient(...a,...b);
+    fold.addColorStop(0,'rgba(145,106,73,0)');
+    fold.addColorStop(.48,'rgba(145,106,73,'+(.21+.28*opposition)+')');
+    fold.addColorStop(1,'rgba(145,106,73,0)');
+    c.beginPath();c.moveTo(...a);
+    c.quadraticCurveTo(...p(x+span*.43,y+.4-3*opposition),...b);
+    c.strokeStyle=fold;c.lineWidth=1.55;c.stroke();
+  }
+  const heel=p(112,-36);
+  const mound=c.createRadialGradient(...heel,2,...heel,37);
+  mound.addColorStop(0,'rgba(244,205,158,'+(.07+.19*opposition)+')');
+  mound.addColorStop(1,'rgba(244,205,158,0)');
+  c.fillStyle=mound;c.fill(palm);c.restore();
+
+  // Only the free edges receive ink. Soft short joints at the origins of the
+  // fingers replace the straight dividing line between the palm and digits.
+  c.lineCap='round';c.strokeStyle='#62533f';c.lineWidth=2.9;
+  c.beginPath();c.moveTo(...p(205,-76));
+  c.bezierCurveTo(...p(159,-96),...p(134,-103),...p(104,-100));
+  c.bezierCurveTo(...p(68,-99),...p(53,-90),...p(25,-85));
+  c.bezierCurveTo(...p(3,-81),...p(-13,-86),...p(-38,-77));
+  c.quadraticCurveTo(...p(-67,-73),...p(-76,-57));c.stroke();
+  c.lineWidth=1.85;c.strokeStyle='#947152';c.beginPath();
+  c.moveTo(...p(106,-64+6*opposition));c.quadraticCurveTo(...p(90,-57),...p(thumbX+15,thumbY-19));
+  c.bezierCurveTo(...p(thumbX+5,thumbY-11),...p(thumbX-12,thumbY-4),...p(thumbX-8,thumbY+3));
+  c.bezierCurveTo(...p(thumbX-4,thumbY+11),...p(thumbX+9,thumbY+10),...p(thumbX+18,thumbY+4));
+  c.quadraticCurveTo(...p(108,-19+5*opposition),...p(124,-27));c.stroke();
+  c.beginPath();c.moveTo(...p(155,-24));c.quadraticCurveTo(...p(186,-16),...p(202,-8));c.stroke();
+  const nail=p(thumbX+1,thumbY+1);
+  oval(c,...nail,6.2,3.7,'#e1c2a0',-.36-.27*opposition);
+  c.beginPath();c.moveTo(...p(143,-40));
+  c.quadraticCurveTo(...p(134,-37+4*opposition),...p(128,-37+5*opposition));
+  c.strokeStyle='rgba(139,105,74,'+(.23+.30*opposition)+')';c.lineWidth=1.4;c.stroke();
+  c.save();cuffSpace(c,surface);
   // The cuff opening curves around the outside of the wrist.
   const cuffShade=grad(c,182,-84,239,20,[[0,'#d6bd8a'],[.44,'#ae905f'],[.84,'#ccb27f'],[1,'#917b56']]);
   shape(c,'M175 -90 Q199 -98 214 -88 Q247 -79 269 -60 Q244 -26 225 31 Q207 32 180 18 L163 8 Q190 1 199 -22 Q217 -58 204 -73 Q194 -86 175 -90Z',cuffShade);
   shape(c,'M176 -89 Q195 -89 204 -73 Q219 -54 198 -19 Q185 2 164 8',null,'#6d654e',2.7);
   shape(c,'M185 -90 Q210 -88 217 -71 M208 -13 Q203 -2 193 8 M220 22 Q238 -18 258 -51',null,'#dec79a',1.5);
-  c.restore();
+  c.restore();c.restore();
 }
 function onboard(c,t,returning){
   const u=t-(returning?456:364);

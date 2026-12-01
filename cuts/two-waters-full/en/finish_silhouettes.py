@@ -96,7 +96,8 @@ def finish(ffmpeg, source, clean, output, windows=WINDOWS):
                 "-map_chapters", "-1", replacement)
             timeline.append((replacement, end-start))
             previous = end
-        timeline.append((work / f"piece-{len(boundaries):02}.mp4", 720-previous))
+        if previous < 720:
+            timeline.append((work / f"piece-{len(boundaries):02}.mp4", 720-previous))
         playlist(work / "timeline.ffconcat", timeline)
         output.parent.mkdir(parents=True, exist_ok=True)
         with NamedTemporaryFile(dir=output.parent, prefix=".silhouettes-", suffix=".mp4", delete=False) as f:

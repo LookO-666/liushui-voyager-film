@@ -9,11 +9,11 @@
   "voiceTakes": 59,
   "narrator": "en-US-BrianMultilingualNeural",
   "classroomMaster": {
-    "file": "two-waters-cinematic-3d.mp4",
-    "bytes": 694875142,
-    "sha256": "a3e3b9ba7c26698a8ca7eeac30c8341011a05901d9920343fa1eb2805ad89307",
-    "baseCommit": "06edc2b65e803283d7527ca93d45623827ded196",
-    "baseMasterSha256": "743a5deef8ce735807bcec358dcc9f9ee85d934728ef009c0dfdbe95505a8c52"
+    "file": "two-waters-pitch-river.mp4",
+    "bytes": 648726983,
+    "sha256": "3cebbd9b94d3708ae3c502cb80f61d63432c4d411da1178aac4ce517d11578f7",
+    "baseCommit": "2aff86c5070c891b246bbc00641d4b7064a92df0",
+    "baseMasterSha256": "a3e3b9ba7c26698a8ca7eeac30c8341011a05901d9920343fa1eb2805ad89307"
   },
   "approvedStandaloneOpening": {
     "seconds": 215,
@@ -91,5 +91,23 @@
     "height": 620,
     "fps": 30,
     "seconds": 44
+  },
+  "pitchReview": {
+    "file": "pitch-film.mp4",
+    "bytes": 85839714,
+    "sha256": "b7a5d0dcf029e0357ac9ff9d4dbe65da82acd6006f6b3c2a82dec4ffe8751422",
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "seconds": 720
+  },
+  "pitchPreview": {
+    "file": "pitch-preview.mp4",
+    "bytes": 17920853,
+    "sha256": "6e4c2bd027f047c7da8fb7a09c53c3ea98bf27346d507530ce2f0d45941911fc",
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "seconds": 40
   }
 }
