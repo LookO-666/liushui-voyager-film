@@ -54,13 +54,11 @@ def run_piece(opt, first, last, scratch, samples=None):
             assets={'/stage.mjs':ROOT/'stage.mjs','/opening.mjs':ROOT/'opening.mjs','/qin.mjs':ROOT/'qin.mjs','/peaks.json':opt.peaks,'/cues.json':opt.cues}
             if (ROOT/'qin-base.mjs').is_file():
                 assets['/qin-base.mjs']=ROOT/'qin-base.mjs'
-            if (ROOT/'silhouette.mjs').is_file():
-                assets['/silhouette.mjs']=ROOT/'silhouette.mjs'
             assets.update(getattr(opt,'scene_files',{}))
             if path=='/':
                 self.answer(200,PAGE,'text/html; charset=utf-8');return
             if path in assets:
-                self.answer(200,assets[path].read_bytes(),'application/javascript; charset=utf-8' if path.endswith('mjs') else 'application/json; charset=utf-8');return
+                self.answer(200,assets[path].read_bytes(),'application/javascript; charset=utf-8' if path.endswith(('.mjs','.js')) else 'application/json; charset=utf-8');return
             self.answer(404)
         def do_POST(self):
             data=self.rfile.read(int(self.headers.get('Content-Length','0')))
@@ -117,7 +115,10 @@ def run_piece(opt, first, last, scratch, samples=None):
     if state['mode']=='avc':
         # Annex B from the low-latency WebCodecs encoder has one access unit per
         # frame and no MP4 timestamps. Restore the canvas clock before joining shots.
-        clock = f'setts=ts=N/({FPS}*TB):duration=1/({FPS}*TB)'
+        # Fix the output time base too. Some FFmpeg versions otherwise interpret
+        # the raw H.264 demuxer's ticks as MP4 ticks and stretch the shot 20-fold.
+        ticks = 60000 // FPS
+        clock = f'setts=time_base=1/60000:pts=N*{ticks}:dts=N*{ticks}:duration={ticks}'
         subprocess.run([opt.ffmpeg,'-y','-loglevel','error','-framerate',str(FPS),'-i',str(raw),
                         '-c:v','copy','-bsf:v',clock,'-video_track_timescale','60000',str(target)],check=True)
     marker.write_text(stamp)

@@ -2,9 +2,9 @@
 
 UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名与引文由同一声线讲述。
 
-**[下载三处镜头优化后的完整成片（12 分钟，1080p60 MP4）](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-three-scene-focus-3109dbe/two-waters-three-scene-focus.mp4)**
+**[观看本版完整成片（12 分钟，720p 审片）](painted-film.mp4)** · [同镜头并排对照](painted-comparison.mp4)
 
-[PR #13 剪影底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/two-waters-gold-silhouettes.mp4) · [底片的 17 秒预览](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/silhouette-scenes.mp4)
+[PR #14 完整底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-three-scene-focus-3109dbe/two-waters-three-scene-focus.mp4) · [PR #13 剪影底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/two-waters-gold-silhouettes.mp4) · [底片的 17 秒预览](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/silhouette-scenes.mp4)
 
 [此前的金线字幕版](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-pr11-gold-cfc945f/two-waters-pr11-gold.mp4) · [金线字幕 ASS](captions-gold.ass) · [中英双语字幕 SRT](captions.srt)
 
@@ -18,7 +18,17 @@ UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名
 | 8:00–10:00 | 把剪点提前十二秒，再听同一段安静的琴声 | [第五节](chapters/05-edit.mp4) |
 | 10:00–12:00 | 第八段末的短暂回返，与金唱片上两种“水”的收束 | [第六节及片尾](chapters/06-return.mp4) |
 
-高清母版为 1920×1080、60 fps、48 kHz 立体声。文件大小与 SHA-256 见 [交付清单](delivery.json)。
+本版课堂母版为 1920×1080、60 fps、48 kHz 立体声，整片审片和对照片的规格及 SHA-256 见[交付清单](delivery.json)。
+
+## 重建彩绘人物与三维场景版
+
+以 PR #14 已发布的连续成片为底片。七组局部画面沿用原剪点和同一份金线字幕，整条 AAC 音轨直接复制。运行以下命令需要 Python 3.11+、支持 WebGL 的 Chromium、支持 libass 和 h264_nvenc 的 FFmpeg，以及 Segoe UI Semibold 和 Microsoft YaHei 字体。Three.js 0.160.1 与 MIT 许可证随工程提供，渲染时可离线工作。
+
+```powershell
+python finish_painted.py two-waters-three-scene-focus.mp4 two-waters-cinematic-3d.mp4 --work ../../../local/painted-render
+```
+
+角色造型参照剪影处理之前的版本。伯牙在拨弦落点后切到子期，目光先于头部转动。古琴的琴体和弦、伯牙特写中的分节手指、拓印工具、金唱片、旅行者号、木船和河中岩石使用真实三维网格。伯牙心中的河流和片尾“余波”共用一个河谷和同一块前景石。沿河掠过的光、木面受压时的遮挡以及衣袖跟随手腕的迟滞，分别在邻近画帧中检查。制作参考了 Papermotion 的关节与接触方法、PDoomVideo 的逐镜时间控制，以及 Three.js 的色阶着色示例。[Papermotion 实作笔记](https://github.com/francozanardi/papermotion/blob/main/docs/field-notes.md) · [PDoomVideo 动画指南](https://github.com/JohnHeibel/PDoomVideo/blob/main/ANIMATION_GUIDE.md) · [Three.js 官方例程](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_materials_toon.html)
 
 ## 供组员和制作助手使用
 
@@ -44,7 +54,9 @@ UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名
 
 开场问句把重音放在 *else*，邀请听众找出海浪和琴声之间的关系。03:35 伯牙和钟子期一拨一听，两个动作各有落点。09:30 第一次 *quiet* 描述安静的声音，第二次让 *growing* 承担转折。11:34 的问句在 *which note* 稍停，留给观众自己回答。逐句指令中的 `text` 保留实际发音用字，`focus` 提示重音，`landing` 指示句尾如何收住或留有余意。这套读法参考了广播教学中按意思分句、让关键词承担重音和把听众带入下一段原声的方法。[伯克利新闻学院配音示范](https://multimedia.journalism.berkeley.edu/tutorials/standups/) · [BBC Academy 声音教练讲稿](https://downloads.bbc.co.uk/academy/academyfiles/Presenting_Finding_Your_Voice_BBC_Academy_Podcast_Transcript__201016.pdf)
 
-## 重建整片
+## 重建 PR #11 原始成片
+
+有关下列历史版本，请切换到对应 PR 的提交再运行其命令。PR #11 的提交为 `1a1912a`，PR #14 的提交为 `06edc2b`。
 
 在本目录执行下列 PowerShell 命令。需要 Python、NumPy、SciPy、Pillow、Chromium 和含 libass 的 FFmpeg。将 FFmpeg 加入 PATH，或将其绝对路径填入 `FFMPEG`。排版使用 Segoe UI Semibold 和 Microsoft YaHei。其它系统可给 `finish_full.py` 指定等效字体文件及字体名。
 

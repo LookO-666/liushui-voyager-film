@@ -3,7 +3,6 @@
 import {prepareQin, drawQinGround, sceneHarm, sceneTechnique, sceneFigures, diagram,
   textHeader, strip, qinBody, sy, grad, circ, line, ease, sat, lerp, withAlpha,
   speechTime} from './qin-base.mjs';
-import {silhouette} from './silhouette.mjs';
 export {prepareQin};
 
 const tau=Math.PI*2;
@@ -133,9 +132,14 @@ function rushStudy(c,t,shared){
 
 // The four fingers turn out of the same metacarpal arch. The contact switches
 // from the ring finger to the index while the wrist turns above the last string.
+const handTones={
+  left:{edge:'#604e40',skin:'#c4a481',light:'#eed1a8',fold:'#a27c5c',deep:'#866f59',sleeve:'#4e726b',clothLight:'#88a494',clothDark:'#294c4b',nail:'#e8cab2'},
+  right:{edge:'#634938',skin:'#cea27d',light:'#f1cda3',fold:'#a47a59',deep:'#8b654d',sleeve:'#765942',clothLight:'#b18c63',clothDark:'#4b4539',nail:'#efcdb0'}
+};
 const palm=new Path2D('M -30 2 Q -29 -6 -21 -7 Q -13 -12 -4 -11 Q 7 -13 15 -8 Q 24 -7 29 2 C 34 15 31 28 27 41 Q 24 54 24 69 L -13 77 Q -13 61 -20 50 C -27 39 -34 28 -34 17 Q -35 9 -30 2 Z');
 const thumb=new Path2D('M -11 54 C -22 54 -27 44 -31 36 Q -34 29 -43 24 L -53 17 Q -62 10 -60 5 C -58 0 -52 2 -46 6 L -33 12 Q -27 15 -23 18 Q -18 22 -12 22 L -6 32 Z');
-const sleeve=new Path2D('M -19 63 Q 2 68 26 57 Q 30 89 51 130 Q 97 223 131 354 L 213 646 L 99 689 L 19 362 Q -8 235 -17 126 Q -23 95 -19 63 Z');
+const sleeve=new Path2D('M -19 63 Q 2 68 26 57 Q 30 93 65 158 Q 116 250 183 425 L 82 470 Q 41 322 7 215 Q -9 163 -17 126 Q -23 95 -19 63 Z');
+const cuff=new Path2D('M -19 63 Q 2 68 26 57 L 29 69 Q 4 81 -18 75 Z');
 const bases=[-22,-6,10,24], roots=[3,-2,0,7], widths=[7.2,7.6,7.2,5.8];
 const lengths=[54,59,53,41];
 function fingersPose(indexMix,pressure,left){
@@ -143,16 +147,17 @@ function fingersPose(indexMix,pressure,left){
     const reach=(i===2?1-indexMix:i===0?indexMix:0);
     // The unused digits fold at the last joint. A little space still separates
     // the middle and little fingers, even in the foreshortened return pose.
-    const extend=.45+reach*.55+(i===1?.13:0);
+    const carried=pressure*(1-reach)*[.12,.09,.07,.05][i];
+    const extend=.54+reach*.46+(i===1?.12:0)-carried;
     const spread=[-12,-5,1,6][i],len=lengths[i]*extend,y=roots[i];
-    const bend=pressure*reach*(left?2.3:4.7);
-    return {x:root,y,pipX:root+spread*.65+(1-extend)*4,pipY:y-len*.48,
-      dipX:root+spread+(1-extend)*4,dipY:y-len*.82+bend*.28,
-      tipX:root+spread+bend*.5-(1-extend)*1.5,
-      tipY:y-len+bend, w:widths[i]};
+    const bend=pressure*reach*(left?3.2:8.4);
+    return {x:root,y,pipX:root+spread*.58+(1-extend)*2,pipY:y-len*.57,
+      dipX:root+spread+(1-extend)*5+bend*.11,dipY:y-len*.90+bend*.30,
+      tipX:root+spread+bend*.5+(1-extend)*13,
+      tipY:y-len+bend+(1-extend)*5, w:widths[i]};
   });
 }
-function finger(c,f){
+function finger(c,f,p){
   const {x,y,pipX:a,pipY:b,dipX:d,dipY:e,tipX:u,tipY:v,w}=f;
   c.beginPath();c.moveTo(x-w,y+7);
   c.bezierCurveTo(x-w-1,y-4,a-w,b+6,a-w,b);
@@ -161,17 +166,62 @@ function finger(c,f){
   c.bezierCurveTo(u-w*.02,v-4.4,u+w*.64,v-2.9,u+w*.69,v+2);
   c.quadraticCurveTo(d+w*.86,e+2,a+w*.92,b+2);
   c.quadraticCurveTo(x+w,y-2,x+w,y+7);
-  c.fill();
+  c.fillStyle=grad(c,a-w,b,a+w,b,[[0,p.deep],[.24,p.skin],[.60,p.light],[1,p.skin]]);
+  c.fill();c.lineWidth=1.45;c.strokeStyle=p.edge;c.stroke();
+  c.beginPath();c.moveTo(d-w*.47,e+1.8);c.quadraticCurveTo(d,e+.2,d+w*.40,e+.7);
+  c.lineWidth=.8;c.strokeStyle=p.fold;c.stroke();
+  c.beginPath();c.moveTo(a-w*.64,b+1);c.quadraticCurveTo(a,b-1,a+w*.47,b);
+  c.lineWidth=1.1;c.strokeStyle=p.fold;c.stroke();
+  c.beginPath();c.moveTo(u-w*.41,v+3);c.quadraticCurveTo(u-w*.33,v-1,u,v-1);
+  c.quadraticCurveTo(u+w*.34,v-1,u+w*.38,v+3);c.quadraticCurveTo(u,v+5,u-w*.41,v+3);
+  c.fillStyle=p.nail;c.fill();
 }
 function contactHand(c,x,y,side,indexMix,pressure,turn){
-  const left=side==='left';
+  const left=side==='left',p=handTones[side];
   const pose=fingersPose(indexMix,pressure,left);
   const tipX=lerp(pose[2].tipX,pose[0].tipX,indexMix);
   const tipY=lerp(pose[2].tipY,pose[0].tipY,indexMix)-3;
   c.save();c.translate(x,y);c.rotate((left?.47:-.52)+turn);
   c.scale(left?-1.05:1.12,left?1.05:1.12);c.translate(-tipX,-tipY);
-  c.fillStyle='#000';c.fill(sleeve);c.fill(palm);c.fill(thumb);
-  for(const f of pose)finger(c,f);
+  c.lineJoin='round';c.lineCap='round';
+  // The cast shadow shortens where the working digit lands; the other fingers
+  // remain above the soundboard even when one pad is firmly stopped.
+  c.save();c.translate(left?-4:4,5+(1-pressure)*5);
+  c.globalAlpha*=.39;c.fillStyle='#271b16';c.fill(palm);c.fill(thumb);c.fill(sleeve);
+  for(const f of pose){
+    c.beginPath();c.moveTo(f.x,f.y+2);c.quadraticCurveTo(f.pipX,f.pipY,f.tipX,f.tipY);
+    c.lineWidth=1.8*f.w;c.strokeStyle='#271b16';c.stroke();
+  }
+  c.restore();
+  c.fillStyle=grad(c,-20,110,82,102,[[0,p.clothDark],[.23,p.sleeve],[.41,p.clothLight],[.54,p.sleeve],[1,p.clothDark]]);
+  c.fill(sleeve);
+  c.save();c.clip(sleeve);
+  c.fillStyle=p.sleeve;c.beginPath();c.moveTo(-10,75);c.bezierCurveTo(3,124,4,180,52,259);
+  c.bezierCurveTo(21,165,34,134,10,77);c.fill();c.restore();
+  const skin=grad(c,-30,-4,30,47,[[0,p.light],[.40,p.skin],[.82,p.skin],[1,p.deep]]);
+  c.fillStyle=skin;c.fill(palm);c.strokeStyle=p.edge;c.lineWidth=1.65;c.stroke(palm);
+  for(const f of pose)finger(c,f,p);
+  // A single continuous plane joins the finger roots to the metacarpals.
+  c.fillStyle=skin;c.beginPath();c.moveTo(-30,8);
+  c.bezierCurveTo(-22,4,-10,3,0,1);c.quadraticCurveTo(14,2,26,10);
+  c.lineTo(27,28);c.lineTo(-25,31);c.closePath();c.fill();
+  c.save();c.globalAlpha*=.60;
+  for(const i of [0,1,2]){
+    const f=pose[i];
+    c.beginPath();c.moveTo(f.x-2,f.y+6);
+    c.quadraticCurveTo(f.x*.75-6,22,4+f.x*.45,47+.16*f.x);
+    c.strokeStyle=p.fold;c.lineWidth=1.5;c.stroke();
+    c.beginPath();c.moveTo(f.x,f.y+8);c.quadraticCurveTo(f.x*.75-3,21,2+f.x*.45,41);
+    c.strokeStyle=p.light;c.lineWidth=1.05;c.stroke();
+  }
+  c.restore();
+  c.fillStyle=grad(c,-41,14,-13,43,[[0,p.light],[.5,p.skin],[1,p.deep]]);
+  c.strokeStyle=p.edge;c.lineWidth=1.6;c.fill(thumb);c.stroke(thumb);
+  c.fillStyle=skin;c.beginPath();c.ellipse(-14,36,11,17,-.30,0,tau);c.fill();
+  c.fillStyle=p.nail;c.beginPath();c.ellipse(-55.5,7.1,3.9,2.4,.60,0,tau);c.fill();
+  c.fillStyle=grad(c,-18,60,27,74,[[0,p.clothDark],[.54,p.clothLight],[1,p.sleeve]]);
+  c.fill(cuff);c.lineWidth=1.3;c.strokeStyle=p.edge;c.stroke(cuff);
+  c.beginPath();c.moveTo(-17,69);c.quadraticCurveTo(2,74,27,63);c.strokeStyle=p.clothLight;c.lineWidth=1.45;c.stroke();
   c.restore();
 }
 function linkedHands(c,t,shared) {
@@ -202,7 +252,8 @@ function linkedHands(c,t,shared) {
   // Match the previous close-up before easing out to show both wrists.
   const top=lerp(207,251,settle),bottom=lerp(743,737,settle);
   c.save();c.beginPath();c.rect(414,top,1506,bottom-top);c.clip();
-  qinBody(c,ox,oy,scale,0,events);c.restore();
+  qinBody(c,ox,oy,scale,0,events);
+  c.restore();
   c.fillStyle=grad(c,411,0,780,0,[[0,'#111b23'],[.5,'rgba(16,26,34,.73)'],[1,'rgba(16,26,34,0)']]);
   c.fillRect(411,top,370,bottom-top);
 
@@ -224,10 +275,10 @@ function linkedHands(c,t,shared) {
   const rightX=lerp(onceX,xOnBoard(position)+10*lift,ready);
   const rightY=lerp(onceY,yOnBoard(position)-4.2*scale*touch-16*lift,ready);
   c.save();c.beginPath();c.rect(413,top,1506,bottom-top);c.clip();
-  withAlpha(c,ease(elapsed,-.15,.16),()=>silhouette(c,layer=>{
-    contactHand(layer,leftX,leftY,'left',0,.64,leftTurn);
-    contactHand(layer,rightX,rightY,'right',0,lerp(bend*(1-loss),touch,ready),-.055+.045*loss);
-  }));
+  withAlpha(c,ease(elapsed,-.15,.16),()=>{
+    contactHand(c,leftX,leftY,'left',0,.73+.12*Math.sin(Math.PI*forward),leftTurn);
+    contactHand(c,rightX,rightY,'right',0,lerp(bend*(1-loss),touch,ready),-.055+.045*loss);
+  });
   c.restore();
   // The flash at the pluck comes from the string renderer. Once it clears,
   // one warm point stays on the pressing fingertip until the whole gesture returns.
