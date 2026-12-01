@@ -4,6 +4,8 @@ UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名
 
 **[观看本版完整成片（12 分钟，720p）](pitch-film.mp4)** · [两处“危舟”镜头（28 秒，全幅原声）](grip-free-boat.mp4) · [船舷与听琴节选（40 秒）](pitch-preview.mp4)
 
+[10:54–11:10 片尾定稿节选：涟漪接入金唱片](reviews/ending-clean-disc/README.md) · [全幅原声](reviews/ending-clean-disc/clean-disc.mp4) · [左右同步对照](reviews/ending-clean-disc/comparison.mp4)。此节选单独交付，尚未替换上方的十二分钟成片。
+
 [PR #15 彩绘人物与三维场景](https://github.com/LookO-666/liushui-voyager-film/pull/15) · [该版完整审片](painted-film.mp4) · [该版同镜头对照](painted-comparison.mp4)
 
 [PR #14 完整底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-three-scene-focus-3109dbe/two-waters-three-scene-focus.mp4) · [PR #13 剪影底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/two-waters-gold-silhouettes.mp4) · [底片的 17 秒预览](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/silhouette-scenes.mp4)
