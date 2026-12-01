@@ -2,7 +2,7 @@
 
 UCUG 2500 *Music of China* 课堂短片，全长 12:00，六节，英语旁白配中英双语字幕。look 已独立完成整片制作。其他组员现在可以审片、核实细节，并和自己的 AI 助手一起提交局部修改。
 
-**[观看本版完整成片（12 分钟，720p）](cuts/two-waters-full/en/pitch-film.mp4)** · [先看握船动作与琴声流水的高清节选](cuts/two-waters-full/en/pitch-preview.mp4)
+**[观看本版完整成片（12 分钟，720p）](cuts/two-waters-full/en/pitch-film.mp4)** · [握船新旧同镜对照（28 秒）](cuts/two-waters-full/en/grip-comparison.mp4) · [握船与听琴节选](cuts/two-waters-full/en/pitch-preview.mp4)
 
 本版沿用 PR #15 的彩绘人物与 1080p60 底片（`2aff86c`）。抓紧船舷时，手背随着手指弯曲，腕部也牵动袖口。听琴时，可以顺着水面上的金色曲线听高低音，低处的水纹和浪花则随三个频段的强弱变化。第五节两次试听可对照同一段演奏的水纹。[成片与制作说明](cuts/two-waters-full/en/README.md) · [金线字幕 ASS](cuts/two-waters-full/en/captions-gold.ass) · [双语字幕 SRT](cuts/two-waters-full/en/captions.srt)
 

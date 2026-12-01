@@ -2,7 +2,7 @@
 
 UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名与引文由同一声线讲述。
 
-**[观看本版完整成片（12 分钟，720p）](pitch-film.mp4)** · [握船动作与琴声流水的高清节选](pitch-preview.mp4)
+**[观看本版完整成片（12 分钟，720p）](pitch-film.mp4)** · [握船新旧同镜对照（28 秒）](grip-comparison.mp4) · [握船与听琴节选](pitch-preview.mp4)
 
 [PR #15 彩绘人物与三维场景](https://github.com/LookO-666/liushui-voyager-film/pull/15) · [该版完整审片](painted-film.mp4) · [该版同镜头对照](painted-comparison.mp4)
 
@@ -24,7 +24,7 @@ UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名
 
 ## 本版的听琴与握船画面
 
-“危舟”的两个握船镜头共用一套动作。指尖依次扣住船舷，手背随指根弯曲，掌根受力时带动腕部和袖口。回到同一视角时，观众能看到手指逐渐松开。[握船动作](boat-story.mjs)
+“危舟”两次切到同一侧船舷。06:04–06:18 可以沿木钉看指尖如何扣住、换握，手腕怎样压向木沿。07:36–07:50 给出松手的完整动作，从手指卸力一直看到手离开画面。[握船动作](boat-story.mjs)
 
 听琴图从左向右读。金色水脊的位置取自古琴录音的基频，音越高，水脊越高，两个演奏版本使用相同的对数音高刻度。流水的粗细随响度变化。画面底部，低频（38–180 Hz）撑起水体，中频（180–700 Hz）带动交错水纹，高频（700–5500 Hz）化成浪花。滚拂时多弦同时发声，测不出清楚的单音就收起金色水脊，仍能看见三个频段的强弱变化。[流水绘制](pitch-river.mjs) · [水纹数据](pitch-tracks.json)
 
@@ -32,7 +32,14 @@ UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名
 
 ### 重建本版
 
-在本目录运行以下命令。输入使用 PR #15 的 1080p60 母版 `two-waters-cinematic-3d.mp4`（SHA-256 `a3e3b9ba7c26698a8ca7eeac30c8341011a05901d9920343fa1eb2805ad89307`）。可从上一版工程取得该文件，或在独立的 `2aff86c` 工作树中按该提交的说明从 PR #14 底片重建。将生成的母版交给当前版本的脚本。运行环境沿用 Python 3.11+、支持 WebGL 的 Chromium、支持 libass 和 h264_nvenc 的 FFmpeg，以及 Segoe UI Semibold、Microsoft YaHei 字体。[PR #15 重建说明](https://github.com/LookO-666/liushui-voyager-film/blob/2aff86c5070c891b246bbc00641d4b7064a92df0/cuts/two-waters-full/en/README.md#重建彩绘人物与三维场景版) · [本版合片脚本](finish_pitch.py)
+手上已有 PR #16 首版（`9bf41b4`）的 1080p60 母版时，运行下列命令。脚本按输入文件的 SHA-256（`3cebbd9b94d3708ae3c502cb80f61d63432c4d411da1178aac4ce517d11578f7`）选择 06:02–06:18 与 07:36–07:50 两个关键帧区间，合成后逐包核对原音轨和区间外的视频。[首版提交](https://github.com/LookO-666/liushui-voyager-film/commit/9bf41b446880a15a0dfae92b8af1b0fda9be4aaa)
+
+```powershell
+$env:FFMPEG = (Get-Command ffmpeg).Source
+python finish_pitch.py two-waters-pitch-river.mp4 two-waters-grip-1080p60.mp4 --work ../../../local/grip-render
+```
+
+从彩绘三维版重建音高流水和本轮握舷动作时，输入使用 PR #15 的 1080p60 母版 `two-waters-cinematic-3d.mp4`（SHA-256 `a3e3b9ba7c26698a8ca7eeac30c8341011a05901d9920343fa1eb2805ad89307`）。可从上一版工程取得该文件，或在独立的 `2aff86c` 工作树中按该提交的说明从 PR #14 底片重建。将生成的母版交给当前版本的脚本。运行环境沿用 Python 3.11+、支持 WebGL 的 Chromium、支持 libass 和 h264_nvenc 的 FFmpeg，以及 Segoe UI Semibold、Microsoft YaHei 字体。[PR #15 重建说明](https://github.com/LookO-666/liushui-voyager-film/blob/2aff86c5070c891b246bbc00641d4b7064a92df0/cuts/two-waters-full/en/README.md#重建彩绘人物与三维场景版) · [本版合片脚本](finish_pitch.py)
 
 ```powershell
 $env:FFMPEG = (Get-Command ffmpeg).Source

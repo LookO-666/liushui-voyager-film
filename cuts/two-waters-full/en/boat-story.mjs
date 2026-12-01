@@ -245,61 +245,120 @@ function curledDigit(c,points,widths,skin,pressure){
     c.strokeStyle='rgba(128,91,64,'+(.36+.30*pressure)+')';c.lineWidth=idx===16?1.05:1.45;c.stroke();
   }
   const n=edge[end-2];c.save();c.translate(n.x,n.y);c.transform(n.nx,n.ny,n.dx,n.dy,0,0);
+  c.scale(1-.09*pressure,1.10-.32*pressure);
   c.beginPath();c.moveTo(-r*.54,2);c.quadraticCurveTo(-r*.6,-r*.62,-r*.11,-r*.73);
   c.quadraticCurveTo(r*.61,-r*.68,r*.57,r*.04);c.quadraticCurveTo(r*.42,r*.58,0,r*.64);
   c.quadraticCurveTo(-r*.39,r*.62,-r*.54,2);c.fillStyle=nailTone;c.fill();c.lineWidth=1.05;c.strokeStyle='#b28e70';c.stroke();c.restore();
 }
-// The same deformation field carries the painted back, the finger roots and
-// the thumb web. The cuff follows the wrist; the pads can stay on the gunwale.
-function handSurface(closed,load){
-  const curl=smooth(closed,.04,.92);
-  const brace=curl*load;
-  const wristX=lerp(5,-15,curl)+brace*6.5;
-  const wristY=lerp(5,-11,curl)-brace*7.5;
-  const angle=lerp(.042,-.046,curl)+brace*.021;
+// Two fingertips keep their purchase while the other pair finds a new spot
+// further along the gunwale. All displacements here are relative to the timber.
+function handAction(u,returning){
+  const phase=(a,b)=>smooth(u,a,b);
+  if(returning){
+    // The weight starts on the near side. The thumb opens, then the fingers
+    // peel off, with the middle finger carrying the load until the end.
+    const release=[[3.15,4.95],[5.25,7.45],[4.15,6.20],[2.35,4.30]];
+    const curl=release.map(([a,b],i)=>1-phase(a,b)-
+      [0.12,0.06,0.10,0.23][i]*(1-phase(.05,1.40)));
+    const lift=phase(7.30,10.20),exit=phase(8.55,13.47);
+    const seat=[-49,-47,-42,-38];
+    const carry=phase(7.50,12.00);
+    const shape=curl.map((amount,i)=>amount+carry*(1-exit*.44)*[.23,.35,.41,.49][i]);
+    return {curl:shape,seat,pressure:curl,thumb:.94-.86*phase(1.58,4.68)+.21*carry,
+      roll:-.45+.98*phase(.14,2.18)-1.19*phase(2.36,5.67)+.46*phase(5.75,7.73)+.60*lift,
+      lean:.16-.53*phase(.1,2.05)+.79*phase(3.57,6.63)+.45*lift,
+      dx:154*lift+1090*exit,dy:-125*lift-118*exit,turn:-.20*lift+.105*exit};
+  }
+  // Reach, catch, walk the grip left across the rail, then take a second load.
+  const settle=[[.76,2.04],[.92,2.20],[1.22,2.57],[1.47,2.95]];
+  const changes=[[3.66,4.59,5.14,6.12],[4.26,5.15,5.76,6.58],
+                 [6.10,6.95,7.48,8.38],[6.69,7.46,8.08,8.98]];
+  const distance=[-49,-47,-42,-38];
+  const seat=[],curl=[];
+  for(let i=0;i<4;i++){
+    const [a,b,c,d]=changes[i];
+    const lift=phase(a,b)*(1-phase(c,d));
+    seat.push(distance[i]*phase(b-.23,c+.20));
+    curl.push(phase(...settle[i])*(1-[.76,.66,.59,.67][i]*lift)
+      -[.02,.01,.11,.32][i]*phase(10.05+i*.15,11.12+i*.19)*(1-phase(11.80+i*.10,13.16+i*.12)));
+  }
+  const back=1-phase(0,2.08);
+  return {curl,seat,pressure:curl,
+    thumb:.08+.87*phase(1.15,2.80)-.51*phase(3.11,4.49)+.52*phase(5.15,6.25)
+      -.20*phase(6.70,7.45)+.23*phase(8.00,9.05)-.30*phase(11.70,13.73),
+    roll:-.32+1.20*phase(.84,2.87)-1.38*phase(3.18,5.28)+1.26*phase(5.67,7.97)
+      -.92*phase(8.00,9.70)+1.02*phase(9.75,11.26)-1.39*phase(11.41,13.95),
+    lean:.7-.99*phase(.54,3.09)-.40*phase(3.55,5.60)+.94*phase(6.12,8.45)
+      -.94*phase(9.00,11.17)+.98*phase(11.38,13.97),
+    dx:174*back,dy:-61*back,turn:-.07*back};
+}
+
+// Rotate and flex the heel around the bearing fingers. Each knuckle's dorsal
+// skin follows its own finger; the moving finger roots ease the palm forward.
+function handSurface(action){
+  const {curl,seat,roll,lean}=action;
+  const mean=a=>a.reduce((sum,v)=>sum+v,0)/a.length;
+  const closed=mean(curl),shift=mean(seat);
+  const angle=.030-.055*closed+.145*roll;
   const co=Math.cos(angle),si=Math.sin(angle);
+  const wristX=shift+9-15*closed+11*lean;
+  const wristY=-4-9*closed+22*roll;
   function point(x,y){
-    const wrist=smooth(x,22,173);
+    const wrist=smooth(x,12,179);
+    // Blend the nearest two knuckles rather than moving a single skin plate.
+    let local=0,spread=0,total=0;
+    for(let i=0;i<4;i++){
+      const delta=(x-graspDigits[i].held[0][0])/32;
+      const weight=1/(1+delta*delta*delta*delta);
+      local+=weight*curl[i];spread+=weight*seat[i];total+=weight;
+    }
+    local/=total;spread/=total;
+    const dorsal=clamp((-32-y)/64);
+    const knuckle=1-smooth(x,21,127);
+    const twist=roll*(.43+.57*wrist);
+    const bow=knuckle*((1-local)*9-11*local)*dorsal;
+    const knuckleX=x+lerp(spread,shift,.40)+lean*(4+9*dorsal)+2*local;
+    const knuckleY=y+bow+twist*(13+12*dorsal)+4.5*local*(1-dorsal);
     const u=(x-194)*co-(y+45)*si+194+wristX;
     const v=(x-194)*si+(y+45)*co-45+wristY;
-    const flex=1-wrist;
-    const dorsal=clamp((-39-y)/61);
-    const knuckle=Math.sin((x+80)/191*Math.PI);
-    const arch=(-9*curl-4.5*brace)*knuckle;
-    return [lerp(x-5+4*curl + flex*brace*2.4,u,wrist),
-            lerp(y+arch*dorsal+(3.8*curl+1.6*brace)*(1-dorsal),v,wrist)];
+    return [lerp(knuckleX,u,wrist),lerp(knuckleY,v,wrist)];
   }
-  return {point,wristX,wristY,angle};
+  return {point,wristX,wristY,angle,closed};
 }
 function cuffSpace(c,surface){
   c.translate(194+surface.wristX,-45+surface.wristY);
   c.rotate(surface.angle);c.translate(-194,45);
 }
-function grip(c,closed,load){
-  c.save();c.translate(0,-3*(1-closed));
-  const surface=handSurface(closed,load), p=surface.point;
+function grip(c,action){
+  const surface=handSurface(action),p=surface.point,closed=surface.closed;
+  c.save();
   const poses=graspDigits.map((digit,i)=>digit.open.map((rest,j)=>{
-    const curl=smooth(closed,.037*i+j*.042,.63+.050*i+j*.066);
-    const rx=lerp(rest[0],digit.held[j][0],curl);
-    const ry=lerp(rest[1],digit.held[j][1],curl);
+    const amount=action.curl[i],curl=smooth(amount,.035*j,.82+.06*j);
+    const rx=lerp(rest[0],digit.held[j][0],curl),ry=lerp(rest[1],digit.held[j][1],curl);
     const [skinX,skinY]=p(rx,ry);
-    const weight=[1,.66,.20,0][j];
-    return [lerp(rx,skinX,weight),lerp(ry,skinY,weight)];
+    // The two middle phalanges transmit the moving root into a planted pad.
+    const weight=[1,.68,.26,0][j];
+    const x=lerp(rx+action.seat[i],skinX,weight);
+    const y=lerp(ry,skinY,weight)-[0,2.4,1.2,0][j]*action.roll;
+    return [x,y];
   }));
   // A continuous soft cast shadow under the palm is separated from the tight
   // contact at each pad. Clip it to the top and near side of the wooden rail.
-  c.save();c.beginPath();c.rect(-210,-43,660,196);c.clip();
-  c.translate(44,-8);c.rotate(.08);c.scale(1,.37);
+  const nearRail=clamp(1+action.dy/72);
+  c.save();c.globalAlpha*=nearRail;c.beginPath();c.rect(-210,-43,660,196);c.clip();
+  c.translate(44+surface.wristX*.55,-8+surface.wristY*.28);c.rotate(.08);c.scale(1,.37);
   const shade=c.createRadialGradient(0,0,20,0,0,171);
   shade.addColorStop(0,'rgba(66,47,32,'+(.16+.25*closed)+')');
   shade.addColorStop(.6,'rgba(70,50,33,'+(.12+.14*closed)+')');
   shade.addColorStop(1,'rgba(66,47,32,0)');
   c.fillStyle=shade;c.fillRect(-174,-174,348,348);c.restore();
   if(closed>.05){
-    c.save();c.globalAlpha*=closed*.49;
+    c.save();c.globalAlpha*=closed*.49*nearRail;
     for(let i=0;i<poses.length;i++){
       const [px,py]=poses[i][3];
+      c.save();c.globalAlpha*=smooth(action.pressure[i],.53,.94);
       oval(c,px+3.7,py+5.5,graspDigits[i].r[3]*1.16,graspDigits[i].r[3]*.85,'#5a493d',-.18);
+      c.restore();
     }
     c.restore();
   }
@@ -312,12 +371,12 @@ function grip(c,closed,load){
   shape(c,'M166 -76 Q184 -92 207 -86 L243 -71 Q231 -58 224 -37 L203 -43 Q183 -55 163 -58Z','#cbb586');
   c.restore();
   const skins=['#caa37b','#d3ac83','#d6b087','#d5af85'];
-  for(let i=0;i<poses.length;i++)curledDigit(c,poses[i],graspDigits[i].r,skins[i],closed);
+  for(let i=0;i<poses.length;i++)curledDigit(c,poses[i],graspDigits[i].r,skins[i],action.pressure[i]);
 
   // Trace one contour from the wrist, around the moving thumb and back to the
   // finger roots. The thumb is part of the palm; there is no pasted-on cap.
-  const opposition=smooth(closed,.08,.90);
-  const thumbX=lerp(38,70,opposition),thumbY=lerp(-47,-13,opposition);
+  const opposition=clamp(action.thumb);
+  const thumbX=lerp(35,71,opposition),thumbY=lerp(-55,-13,opposition);
   const palm=new Path2D();
   palm.moveTo(...p(205,-76));
   palm.bezierCurveTo(...p(159,-96),...p(134,-103),...p(104,-100));
@@ -347,17 +406,25 @@ function grip(c,closed,load){
   c.save();c.clip(palm);
   // Tendons separate when the four knuckles take weight. Each wash fades
   // into the surrounding skin before reaching the wrist or the finger.
-  for(let i=0;i<3;i++){
+  for(let i=0;i<4;i++){
     const [rootX,rootY]=graspDigits[i].open[0];
-    const start=p(143-i*8,-73+i*9),end=p(rootX-3,rootY-9);
+    const flex=action.curl[i];
+    const start=p(143-i*8,-73+i*9),end=p(rootX-5,rootY-9-3*flex);
     const tendon=c.createLinearGradient(...start,...end);
     tendon.addColorStop(0,'rgba(242,213,170,0)');
-    tendon.addColorStop(.53,'rgba(245,215,176,'+(.14+.27*closed)+')');
+    tendon.addColorStop(.53,'rgba(245,215,176,'+(.21+.27*flex)+')');
     tendon.addColorStop(1,'rgba(245,215,176,.05)');
     c.beginPath();c.moveTo(...start);
     c.bezierCurveTo(...p(103,-77+i*8),...p(23+i*5,-81+i*6),...end);
     c.quadraticCurveTo(...p(35,-72+i*8),...start);
     c.fillStyle=tendon;c.fill();
+    // Skin draws up over a bent knuckle and flattens out as that finger reaches.
+    c.save();c.translate(...end);c.rotate(-.32-.25*flex);c.scale(1,.52+.24*flex);
+    const relief=c.createRadialGradient(-4,-4,1,0,0,24);
+    relief.addColorStop(0,'rgba(255,228,186,'+(.10+.25*flex)+')');
+    relief.addColorStop(.62,'rgba(218,174,130,.05)');
+    relief.addColorStop(1,'rgba(186,143,102,0)');
+    c.fillStyle=relief;c.fillRect(-25,-25,50,50);c.restore();
   }
   // A short fold over each metacarpal head changes direction and gains
   // contrast during flexion. Its ends disappear into the skin wash.
@@ -384,6 +451,13 @@ function grip(c,closed,load){
   c.bezierCurveTo(...p(159,-96),...p(134,-103),...p(104,-100));
   c.bezierCurveTo(...p(68,-99),...p(53,-90),...p(25,-85));
   c.bezierCurveTo(...p(3,-81),...p(-13,-86),...p(-38,-77));
+  c.stroke();
+  // When the outside finger reaches, its own contour becomes the free edge.
+  // Fade the dorsal ink into it instead of leaving a stroke across the finger.
+  const seam=c.createLinearGradient(...p(-38,-77),...p(-76,-57));
+  seam.addColorStop(0,'#62533f');
+  seam.addColorStop(1,'rgba(98,83,63,'+(.07+.77*action.curl[0])+')');
+  c.strokeStyle=seam;c.beginPath();c.moveTo(...p(-38,-77));
   c.quadraticCurveTo(...p(-67,-73),...p(-76,-57));c.stroke();
   c.lineWidth=1.85;c.strokeStyle='#947152';c.beginPath();
   c.moveTo(...p(106,-64+6*opposition));c.quadraticCurveTo(...p(90,-57),...p(thumbX+15,thumbY-19));
@@ -406,7 +480,7 @@ function grip(c,closed,load){
 }
 function onboard(c,t,returning){
   const u=t-(returning?456:364);
-  const pull=returning ? 1-smooth(u,2.8,9.25) : smooth(u,.6,3.35);
+  const action=handAction(u,returning);
   const force=returning ? lerp(.83,.095,smooth(u,.55,8.55)) : .4+.58*smooth(u,.4,2.9)-.23*smooth(u,9.0,13.7);
   const roll=returning ? (.065*Math.cos(u*.79)-.019*Math.sin(u*1.2))*(1-smooth(u,.8,9.5))+.002*Math.sin(u*.58) :
     .046*Math.sin(u*.83+.7)+.014*Math.sin(u*1.93)+.067*Math.exp(-((u-2.2)**2)/2)-.020;
@@ -426,12 +500,8 @@ function onboard(c,t,returning){
   const tighten=returning?0:smooth(u,.2,3.0);
   c.translate(0,3*Math.sin(u*.9)*force);
   drawRail(c,u,force);
-  const open=1-pull;
-  // First the grip unloads finger by finger. The whole arm then retreats,
-  // exposing the same flush peg that lay beneath the middle finger.
-  const retreat=returning ? smooth(u,6.05,10.7) : 1-smooth(u,.0,2.7);
-  c.save();c.translate(1+178*retreat,-49*retreat-5*open);c.rotate(-.045*retreat);
-  c.scale(1.37,1.37);grip(c,pull,force*Math.sin(u*.83+.7));c.restore();
+  c.save();c.translate(1+action.dx,action.dy);c.rotate(action.turn);
+  c.scale(1.37,1.37);grip(c,action);c.restore();
   c.restore();
   // A few wet beads cling to the near edge; no bubbles follow the calm return.
   if(!returning&&tighten>0){
