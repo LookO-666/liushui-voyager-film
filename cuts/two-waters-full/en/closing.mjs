@@ -1,3 +1,4 @@
+import {clipRiver} from './pitch-playback.mjs';
 import {rippleStory} from './ripple-story.mjs';
 // The closing disc uses the very same two material layers as the approved opening.
 // The assembly script exposes them on its temporary copy of the original module.
@@ -118,7 +119,7 @@ function guide(c,x,y,w,clip){
   type(c,numberTime(clip.sourceEnd),x+w,y+47,27,smoke,digits,'','right');
 }
 function sweepListen(c,t,clip) {
-  const x=154,y=563,w=1604;
+  const x=154,w=1604;
   const inward=reveal(t,600,601),leave=1-reveal(t,645.0,647.4);
   alpha(c,leave,()=>rule(c,x,113,x+48,113,gold,2.1));
   alpha(c,inward*leave,()=>{
@@ -136,11 +137,10 @@ function sweepListen(c,t,clip) {
     });
     bilingual(c,'Sections VIII–IX','第八至第九段',x,433,31,smoke,26);
     const progress=clip01((t-clip.filmStart)/(clip.filmEnd-clip.filmStart));
-    trace(c,clip,x,y,w,124,progress,'gold',true);
+    clipRiver(c,t,clip,{x,y:452,w,h:190});
     guide(c,x,654,w,clip);
     if(t>=clip.filmStart&&t<=clip.filmEnd){
       const px=x+w*progress,source=lerp(clip.sourceStart,clip.sourceEnd,progress);
-      rule(c,px,463,px,645,'rgba(244,220,173,.83)',1.7);dot(c,px,458,4.4,gold);
       const labelX=Math.max(x+38,Math.min(x+w-38,px));
       type(c,numberTime(source),labelX,749,27,gold,digits,'','center');
     }
@@ -227,8 +227,7 @@ function onRecord(c,t,clips){
       type(c,'流水',x+51,607,50,ivory,song);
       type(c,'Flowing Streams',x+181,606,43,ivory,serif,'italic');
       type(c,numberTime(qin.filmEnd-qin.filmStart),x+660,606,29,gold,digits,'','right');
-      trace(c,qin,x+53,684,608,68,progress(qin),'gold');
-      cursor(qin,684);
+      clipRiver(c,t,qin,{x:x+53,y:627,w:608,h:91});
     });
   });
 }
@@ -270,10 +269,7 @@ function credits(c,t,coda){
     bilingual(c,'Music of China · UCUG 2500','中国音乐 · 第 2、5 讲',lx,655,31,smoke,26);
     type(c,'NASA / JPL  ·  Voyager Golden Record',rx,654,29,smoke,digits);
     type(c,'旅行者号金唱片 · 声音与音乐目录',rx,692,25,smoke,sans);
-    const f=clip01((t-coda.filmStart)/(coda.filmEnd-coda.filmStart));
-    trace(c,coda,lx,786,1618,44,f,'gold',false);
-    const xx=lx+1618*f;
-    alpha(c,1-reveal(t,717.9,719.8),()=>dot(c,xx,786,3.2,gold));
+    clipRiver(c,t,coda,{x:lx,y:726,w:1618,h:101});
   });
 }
 export function closing(c,t,shared){

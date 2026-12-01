@@ -1,7 +1,7 @@
 import {drawSkiff,drawRail} from './boat-3d.mjs';
 
 // An imagined listener's boat, after the image in Qin Xue Cong Shu.
-// Both onboard shots share the same hull, shore and hand. Times use the film clock.
+// Both onboard shots share the same hull and shore. Times use the film clock.
 const W = 1920, H = 1080;
 const TAU = Math.PI * 2;
 const ink = '#1d3239', skyGold = '#e7d4a6', blue = '#10222c';
@@ -176,11 +176,7 @@ function paintPassenger(c){
   shape(c,'M2 -37 Q8 -40 13 -37 M7 -33 Q11 -35 14 -33 M12 -24 Q15 -23 16 -24',null,'#594d3e',1.45);
   shape(c,'M-14 -22 Q-19 -34 -12 -37 Q-8 -37 -8 -31 L-10 -26Z','#be9672');
   shape(c,'M-14 -6 L-3 5 L8 -5 L5 -9 L-3 -1 L-10 -10Z','#b9ab85');
-  // Stable bracing hand, with the sleeve between the face and the gunwale.
-  shape(c,'M-18 0 Q-4 -1 3 9 L17 24 Q26 28 43 31 L41 40 Q21 44 7 37 L-16 20Z',
-    grad(c,-12,8,28,37,[[0,'#a1ad98'],[.48,'#708d7f'],[1,'#42665e']]),'#3c5750',1.9);
-  shape(c,'M37 30 L44 31 L42 41 L36 40Z','#d6bc8e');
-  shape(c,'M43 31 Q48 31 54 34 L61 37 Q64 39 61 40 L57 39 L61 42 L59 43 L50 39 L43 40Z','#d4b188','#665b49',1.2);
+  // The seated passenger is visible above the near side of the skiff.
 }
 function wide(c,t){
   const d=t-355,move=smooth(d,.5,9);
@@ -196,157 +192,29 @@ function wide(c,t){
     oval(c,3,-h,4,h*.13,'#4b5c47',.12);c.restore();
   }
 }
-// Open and curled poses, from the knuckle to the pad. The proximal joint
-// takes weight on the edge before the last two joints close against the wood.
-const graspDigits=[
-  {open:[[-56,-55],[-105,-64],[-137,-63],[-153,-55]],held:[[-56,-55],[-88,-30],[-99,0],[-93,23]],r:[19,16.5,13.1,10.3]},
-  {open:[[-23,-61],[-76,-61],[-115,-53],[-141,-38]],held:[[-23,-61],[-57,-28],[-70,9],[-60,39]],r:[20,18,15,11.8]},
-  {open:[[8,-54],[-38,-42],[-78,-30],[-103,-15]],held:[[8,-54],[-20,-24],[-30,16],[-20,44]],r:[20,17.7,14.4,11.6]},
-  {open:[[36,-43],[2,-32],[-29,-13],[-44,1]],held:[[36,-43],[12,-15],[7,15],[17,34]],r:[16.5,14.5,12.1,9.4]}
-];
-const nailTone='#dbb590';
-function curledDigit(c,points,widths,skin,thumb=false){
-  // A single tapered contour over all three phalanges. Round caps keep the
-  // foreshortened fingertip readable as its direction turns towards us.
-  const spine=[];
-  for(let j=0;j<3;j++){
-    const a=points[Math.max(0,j-1)],b=points[j],d=points[j+1],e=points[Math.min(3,j+2)];
-    for(let k=0;k<8;k++){
-      const f=k/8,g=1-f;
-      const xy=b.map((n,i)=>g*g*g*n+3*g*g*f*(n+(d[i]-a[i])/6)
-        +3*g*f*f*(d[i]-(e[i]-n)/6)+f*f*f*d[i]);
-      spine.push([...xy,lerp(widths[j],widths[j+1],smooth(f,0,1))]);
-    }
-  }
-  spine.push([...points[3],widths[3]]);
-  const edge=[],end=spine.length-1;
-  for(let i=0;i<=end;i++){
-    const prev=spine[Math.max(0,i-1)],next=spine[Math.min(end,i+1)];
-    const dx=next[0]-prev[0],dy=next[1]-prev[1],len=Math.hypot(dx,dy)||1;
-    const [x,y,r]=spine[i];edge.push({x,y,r,nx:-dy/len,ny:dx/len,dx:dx/len,dy:dy/len});
-  }
-  c.beginPath();
-  for(let i=0;i<=end;i++){
-    const {x,y,r,nx,ny}=edge[i];
-    if(i===0)c.moveTo(x+r*nx,y+r*ny);else c.lineTo(x+r*nx,y+r*ny);
-  }
-  const tip=edge[end],{x,y,r,nx,ny,dx,dy}=tip;
-  c.bezierCurveTo(x+r*nx+r*dx,y+r*ny+r*dy,x-r*nx+r*dx,y-r*ny+r*dy,x-r*nx,y-r*ny);
-  for(let i=end-1;i>=0;i--){const p=edge[i];c.lineTo(p.x-p.r*p.nx,p.y-p.r*p.ny);}
-  const knuckle=edge[10],ribbon=c.createLinearGradient(
-    knuckle.x-knuckle.nx*knuckle.r,knuckle.y-knuckle.ny*knuckle.r,
-    knuckle.x+knuckle.nx*knuckle.r,knuckle.y+knuckle.ny*knuckle.r);
-  for(const [where,tone] of [[0,'#9b7659'],[.22,skin],[.51,'#e7c49d'],[.81,skin],[1,'#b18968']])ribbon.addColorStop(where,tone);
-  c.fillStyle=ribbon;c.fill();c.strokeStyle='#795d46';c.lineWidth=2.6;c.lineJoin='round';c.stroke();
-  for(const idx of thumb?[11]:[8,16]){
-    const p=edge[idx],w=p.r*(idx===16?.41:.63);
-    c.beginPath();c.moveTo(p.x+p.nx*w,p.y+p.ny*w);
-    c.quadraticCurveTo(p.x+p.dx*2.7,p.y+p.dy*2.7,p.x-p.nx*w*.85,p.y-p.ny*w*.85);
-    c.strokeStyle='#ad8666';c.lineWidth=idx===16?1.15:1.65;c.stroke();
-  }
-  const n=edge[end-2];c.save();c.translate(n.x,n.y);c.transform(n.nx,n.ny,n.dx,n.dy,0,0);
-  c.beginPath();c.moveTo(-r*.54,2);c.quadraticCurveTo(-r*.6,-r*.62,-r*.11,-r*.73);
-  c.quadraticCurveTo(r*.61,-r*.68,r*.57,r*.04);c.quadraticCurveTo(r*.42,r*.58,0,r*.64);
-  c.quadraticCurveTo(-r*.39,r*.62,-r*.54,2);c.fillStyle=nailTone;c.fill();c.lineWidth=1.05;c.strokeStyle='#b28e70';c.stroke();c.restore();
-}
-function grip(c,closed,load){
-  c.save();c.translate(0,-3*(1-closed));
-  const squeeze=closed*load;
-  const poses=graspDigits.map((digit,i)=>digit.open.map((p,j)=>{
-    const curl=smooth(closed,.037*i+j*.042,.63+.050*i+j*.066);
-    // Keep the rail contact stationary under load; only the knuckle rolls.
-    return [lerp(p[0],digit.held[j][0],curl),
-      lerp(p[1],digit.held[j][1],curl)+(j===1||j===2?1.3*squeeze:0)];
-  }));
-  // A continuous soft cast shadow under the palm is separated from the tight
-  // contact at each pad. Clip it to the top and near side of the wooden rail.
-  c.save();c.beginPath();c.rect(-210,-43,660,196);c.clip();
-  c.translate(44,-8);c.rotate(.08);c.scale(1,.37);
-  const shade=c.createRadialGradient(0,0,20,0,0,171);
-  shade.addColorStop(0,'rgba(66,47,32,'+(.16+.25*closed)+')');
-  shade.addColorStop(.6,'rgba(70,50,33,'+(.12+.14*closed)+')');
-  shade.addColorStop(1,'rgba(66,47,32,0)');
-  c.fillStyle=shade;c.fillRect(-174,-174,348,348);c.restore();
-  if(closed>.05){
-    c.save();c.globalAlpha*=closed*.49;
-    for(let i=0;i<poses.length;i++){
-      const [px,py]=poses[i][3];
-      oval(c,px+3.7,py+5.5,graspDigits[i].r[3]*1.16,graspDigits[i].r[3]*.85,'#5a493d',-.18);
-    }
-    c.restore();
-  }
-  shape(c,'M163 -96 C211 -107 277 -81 340 -46 Q466 33 608 101 L1115 272 L1026 649 L537 355 Q345 237 255 134 Q191 53 145 -5Z',grad(c,250,-87,172,124,[[0,'#91a094'],[.25,'#66857a'],[.58,'#45695f'],[1,'#254a49']]),'#203e3e',6);
-  shape(c,'M177 -80 Q254 -72 338 -26 Q456 58 557 102 Q447 83 342 16 Q242 -44 177 -48Z','#769083');
-  shape(c,'M248 54 Q361 153 519 228 L807 358 Q567 306 427 227 Q325 168 248 54Z','#345852');
-  shape(c,'M153 -90 Q185 -113 217 -91 Q248 -80 269 -60 Q238 -20 226 31 Q195 39 169 18 L133 -6Z','#bea16e','#304c45',4);
-  shape(c,'M257 -32 Q310 -10 349 25 Q416 94 509 134 M267 -4 Q327 33 366 75 M308 53 Q382 140 508 191',null,'rgba(164,181,154,.35)',2.7);
-  shape(c,'M166 -76 Q184 -92 207 -86 L243 -71 Q231 -58 224 -37 L203 -43 Q183 -55 163 -58Z','#cbb586');
-  // Fingers overlap in the same order in both shots. The shadow side of each
-  // curl is a little warmer than the ridge of the hand in the sunset.
-  const skins=['#caa37b','#d3ac83','#d6b087','#d5af85'];
-  for(let i=0;i<poses.length;i++)curledDigit(c,poses[i],graspDigits[i].r,skins[i]);
-  const back='M229 -62 Q208 -76 166 -90 C140 -101 123 -105 97 -104 Q57 -105 20 -97 Q-17 -90 -47 -78 Q-65 -73 -75 -60 Q-82 -53 -81 -45 Q-77 -45 -69 -48 Q-47 -53 -36 -40 Q-24 -48 -9 -38 Q4 -40 12 -28 Q27 -32 36 -25 Q51 -22 66 -26 Q94 -27 114 -23 Q153 -18 191 -7 Q205 -2 211 -10 Q226 -34 229 -62Z';
-  shape(c,back,grad(c,41,-103,58,-18,[[0,'#eed3a7'],[.30,'#dec098'],[.65,'#d2a87f'],[1,'#ad8664']]));
-  shape(c,'M229 -62 Q207 -77 167 -91 Q134 -106 97 -104 Q56 -105 20 -97 Q-18 -89 -48 -77 Q-65 -72 -76 -59',null,'#534c3e',3.9);
-  shape(c,'M207 -8 Q199 -5 189 -8 L148 -19',null,'#705941',2.5);
-  shape(c,'M-60 -65 Q-14 -92 52 -97 Q95 -103 133 -96 Q85 -96 49 -87 Q-4 -82 -60 -61Z','#e4c59e');
-  shape(c,'M-48 -62 Q-30 -67 -13 -65 M-14 -70 Q6 -73 22 -70 M19 -68 Q38 -69 51 -63 M61 -65 Q96 -66 126 -73',null,'#be9771',1.7);
-  // The thumb opposes the four fingers. Its pad settles next to the near lip
-  // while the fingers turn over the edge; the thumb saddle blends into the palm.
-  const thumbCurl=smooth(closed,.08,.92),tx=lerp(55,68,thumbCurl),ty=lerp(-44,-27,thumbCurl);
-  // The thumb saddle shares the same gradient as the back of the hand.
-  // Only its free edges are inked; the web stays visibly joined to the palm.
-  const thumbSkin=c.createLinearGradient(85,-79,105,-32);
-  thumbSkin.addColorStop(0,'rgba(218,183,142,0)');
-  thumbSkin.addColorStop(.52,'#d8b38a');thumbSkin.addColorStop(1,'#d2a781');
-  c.beginPath();c.moveTo(155,-85);c.bezierCurveTo(119,-86,104,-70,91,-59);
-  c.bezierCurveTo(80,-50,tx-5,ty-12,tx-7,ty-5);
-  c.bezierCurveTo(tx-12,ty+4,tx-5,ty+13,tx+4,ty+11);
-  c.bezierCurveTo(tx+17,ty+11,98,-34,118,-40);c.bezierCurveTo(139,-44,152,-59,157,-72);c.closePath();
-  c.fillStyle=thumbSkin;c.fill();
-  c.beginPath();c.moveTo(107,-70);c.bezierCurveTo(96,-65,94,-54,81,-48);
-  c.quadraticCurveTo(tx-9,ty-11,tx-8,ty-1);c.quadraticCurveTo(tx-7,ty+14,tx+6,ty+11);
-  c.bezierCurveTo(tx+20,ty+9,97,-30,110,-34);c.strokeStyle='#87684e';c.lineWidth=2.1;c.stroke();
-  oval(c,tx+1,ty+2,7,5,nailTone,-.56);
-  shape(c,'M88 -51 Q93 -54 96 -57 M115 -42 Q128 -45 134 -52',null,'#b18d68',1.4);
-  // The cuff opening curves around the outside of the wrist.
-  const cuffShade=grad(c,182,-84,239,20,[[0,'#d6bd8a'],[.44,'#ae905f'],[.84,'#ccb27f'],[1,'#917b56']]);
-  shape(c,'M175 -90 Q199 -98 214 -88 Q247 -79 269 -60 Q244 -26 225 31 Q207 32 180 18 L163 8 Q190 1 199 -22 Q217 -58 204 -73 Q194 -86 175 -90Z',cuffShade);
-  shape(c,'M176 -89 Q195 -89 204 -73 Q219 -54 198 -19 Q185 2 164 8',null,'#6d654e',2.7);
-  shape(c,'M185 -90 Q210 -88 217 -71 M208 -13 Q203 -2 193 8 M220 22 Q238 -18 258 -51',null,'#dec79a',1.5);
-  c.restore();
-}
 function onboard(c,t,returning){
   const u=t-(returning?456:364);
-  const pull=returning ? 1-smooth(u,2.8,9.25) : smooth(u,.6,3.35);
   const force=returning ? lerp(.83,.095,smooth(u,.55,8.55)) : .4+.58*smooth(u,.4,2.9)-.23*smooth(u,9.0,13.7);
   const roll=returning ? (.065*Math.cos(u*.79)-.019*Math.sin(u*1.2))*(1-smooth(u,.8,9.5))+.002*Math.sin(u*.58) :
     .046*Math.sin(u*.83+.7)+.014*Math.sin(u*1.93)+.067*Math.exp(-((u-2.2)**2)/2)-.020;
   const heave=force*(8*Math.sin(u*1.5)-5*Math.cos(u*.72));
   riverWorld(c,t,force,roll,heave,1.16);
   // A crest passes just outside the port side. On the return it has already
-  // passed: the eye can keep one far landing and the newly uncovered peg in view.
+  // passed, and the bank settles behind the fixed near rail.
   if(!returning){
     const arrival=smooth(u,.55,4.7), passing=smooth(u,4.6,8.7);
     const alpha=smooth(u,.55,2.45)*(1-smooth(u,6.1,8.7));
     breakingWave(c,lerp(300,748,arrival)+440*passing,lerp(526,631,arrival)+63*passing,lerp(.65,1.86,arrival),alpha*.95);
   }
-  // Side of the hull and one thwart help orient the viewer before the close grip.
+  // The thwart and the near rail give the viewer a fixed point aboard the boat.
   shape(c,'M-68 906 L1622 627 L1993 720 L1970 1100 L-80 1100Z','#3b4740');
   shape(c,'M-45 973 L1438 698 L1653 741 L-61 1114Z','#74634a','#3b4a40',4);
   c.save();c.translate(1045,596);c.rotate(-.117);
-  const tighten=returning?0:smooth(u,.2,3.0);
   c.translate(0,3*Math.sin(u*.9)*force);
   drawRail(c,u,force);
-  const open=1-pull;
-  // First the grip unloads finger by finger. The whole arm then retreats,
-  // exposing the same flush peg that lay beneath the middle finger.
-  const retreat=returning ? smooth(u,6.05,10.7) : 1-smooth(u,.0,2.7);
-  c.save();c.translate(1+178*retreat,-49*retreat-5*open);c.rotate(-.045*retreat);
-  c.scale(1.37,1.37);grip(c,pull,force*Math.sin(u*.83+.7));c.restore();
   c.restore();
   // A few wet beads cling to the near edge; no bubbles follow the calm return.
-  if(!returning&&tighten>0){
+  if(!returning){
     for(let j=0;j<7;j++){
       // One brief gust passes the left edge of the boat.
       const v=clamp((u-1.38-j*.09)/1.25),fade=Math.sin(v*Math.PI);

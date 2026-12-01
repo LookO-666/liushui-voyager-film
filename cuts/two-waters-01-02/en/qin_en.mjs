@@ -462,13 +462,13 @@ function startRuler(c,shared,t){
     type(c,'0:00',x,y+48,22,paper,mono);type(c,'7:37',x+w,y+48,22,paper,mono,'right');
   });
 }
-function sceneHarm(c,t,shared,header=textHeader) {
+function sceneHarm(c,t,shared,header=textHeader,listeningStrip=strip) {
   const intro=ease(t,55,59.5);
   withAlpha(c,intro,()=>{
     header(c,'Flowing Streams · Guqin solo','《流水》· 古琴独奏',
       'How far can one note travel?','一声能走多远？');
     mainQin(c,t);
-    strip(c,shared,t,{title:['Harmonics','泛音选段'],source:36.5,duration:20,key:'harm',start:70,end:90,absolute:1});
+    listeningStrip(c,shared,t,{title:['Harmonics','泛音选段'],source:36.5,duration:20,key:'harm',start:70,end:90,absolute:1});
   });
   startRuler(c,shared,t);
 }

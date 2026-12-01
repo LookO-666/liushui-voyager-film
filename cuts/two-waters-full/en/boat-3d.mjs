@@ -312,7 +312,7 @@ function buildRail(){
 export function drawRail(c,t,force){
   rail??=buildRail();
   const {scene,cam}=rail;
-  // Keep the point beneath the pads locked while the far edge shifts with the roll.
+  // Keep the near rail anchored while the far edge shifts with the roll.
   const lean=Math.sin(t*.83+.3)*force;
   cam.position.set(19*lean,423+16*lean,1150);cam.lookAt(0,-6,57);cam.updateMatrixWorld();
   const picture=renderModel(scene,cam,detailWidth,detailHeight);

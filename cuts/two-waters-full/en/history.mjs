@@ -1,3 +1,4 @@
+import {clipRiver} from './pitch-playback.mjs';
 import {recordStory} from './record-story.mjs';
 import {boyaStory} from './boya-story.mjs';
 import {scoreStory} from './score-story.mjs';
@@ -38,32 +39,17 @@ function heading(c,a,b){
 function notes(c,top,bottom,x,y,scale=1){
   type(c,top,x,y,Math.round(27*scale),mist,ui);type(c,bottom,x,y+Math.round(35*scale),Math.round(25*scale),'#94a7a5',ui)
 }
-function wavePath(data,x,y,w,h){
-  const p=new Path2D();if(!data?.length)return p;
-  const n=Math.min(1200,data.length);
-  const top=i=>Math.pow(Math.max(0,data[Math.round(i*(data.length-1)/(n-1))]),.82)*h;
-  p.moveTo(x,y);for(let i=0;i<n;i++)p.lineTo(x+w*i/(n-1),y-Math.max(1,top(i)));
-  for(let i=n-1;i>=0;i--)p.lineTo(x+w*i/(n-1),y+Math.max(1,top(i))*.51);
-  p.closePath();return p;
-}
 function listening(c,t,shared){
   const a=window(t,308.46,309.25,324.8,325.36);if(!a)return;
-  const clip=shared?.peaks?.clips?.rolls,arr=clip?.rms||clip?.peak;
+  const clip=shared.peaks.clips.rolls;
   layer(c,a,()=>{
     heading(c,'Guan Pinghu · Flowing Streams','管平湖 ·《流水》');
     type(c,'第六段',151,310,90,paper,song);type(c,'Section six',158,383,51,gold,display);
-    const begin=309,duration=16,u=clamp((t-begin)/duration);
-    const x=152,y=592,w=1616,px=x+w*u;
-    rule(c,x,y,x+w,y,'rgba(168,185,171,.4)');
-    if(arr?.length){
-      if(arr!==art.rms){art.rms=arr;const mx=Math.max(...arr)||1;art.wave=wavePath(arr.map(v=>v/mx),x,y,w,125);}
-      c.fillStyle='rgba(154,178,162,.27)';c.fill(art.wave);
-      c.save();c.beginPath();c.rect(x-1,y-138,w*u+1,220);c.clip();c.fillStyle='#d7bb84';c.fill(art.wave);c.restore();
-    }
+    const x=152,w=1616;
+    clipRiver(c,t,clip,{x,y:420,w,h:242});
     for(let j=0;j<=16;j++){const xx=x+w*j/16,l=j%4?7:15;
       rule(c,xx,692,xx,692+l,j%4?'rgba(169,187,180,.3)':'rgba(191,202,180,.62)',1);
       if(j%4===0)type(c,j+'s',xx,747,23,mist,mono,j===16?'right':'left')}
-    rule(c,px,450,px,663,'#f2e6c9',1.8);c.fillStyle=gold;c.beginPath();c.arc(px,450,4.1,0,TAU);c.fill();
     type(c,'Original recording  /  原速实录',1768,381,26,mist,ui,'right');
   });
 }

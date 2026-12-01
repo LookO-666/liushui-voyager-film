@@ -34,6 +34,8 @@ def main():
         if opts.full_cut:
             shutil.copyfile(HERE/'qin_en.mjs',engine/'qin-base.mjs')
             shutil.copyfile(full_opening/'listening-picture.mjs',engine/'qin.mjs')
+            for name in ('pitch-river.mjs', 'pitch-playback.mjs', 'pitch-tracks.json'):
+                shutil.copyfile(full_opening.parent/name, engine/name)
         else:
             shutil.copyfile(HERE/'qin_en.mjs',engine/'qin.mjs')
         cues=opts.cues or (full_opening/'cues.json' if opts.full_cut else HERE/'cues_en.json')
