@@ -1,4 +1,4 @@
-"""Finish the pitch-driven water and boat-hand inserts over a verified classroom master."""
+"""Finish the guqin listening and boat scenes over a verified classroom master."""
 import argparse
 import os
 from pathlib import Path
@@ -9,9 +9,9 @@ from replace_performance import digest
 
 
 BASE_SHA256 = "a3e3b9ba7c26698a8ca7eeac30c8341011a05901d9920343fa1eb2805ad89307"
-WINDOWS = ((54, 136), (308, 326), (362, 378), (380, 648), (680, 696), (704, 720))
+WINDOWS = ((54, 136), (308, 326), (354, 378), (380, 648), (680, 696), (704, 720))
 PR16_SHA256 = "3cebbd9b94d3708ae3c502cb80f61d63432c4d411da1178aac4ce517d11578f7"
-GRIP_WINDOWS = ((362, 378), (456, 470))
+BOAT_WINDOWS = ((354, 378), (456, 470))
 
 
 def main():
@@ -23,7 +23,7 @@ def main():
     parser.add_argument("--ffmpeg", default=os.environ.get("FFMPEG") or shutil.which("ffmpeg"))
     args = parser.parse_args()
     source, output, work = (p.resolve() for p in (args.master, args.output, args.work))
-    windows = {BASE_SHA256: WINDOWS, PR16_SHA256: GRIP_WINDOWS}.get(digest(source))
+    windows = {BASE_SHA256: WINDOWS, PR16_SHA256: BOAT_WINDOWS}.get(digest(source))
     if source == output or not args.ffmpeg or windows is None:
         parser.error("Supply FFmpeg, the PR #15 or initial PR #16 master, and a separate output file")
     work.mkdir(parents=True, exist_ok=True)

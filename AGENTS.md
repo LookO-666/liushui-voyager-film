@@ -4,7 +4,7 @@ look 已独立完成《金唱片上的两种水》六节全片。组员和 agent
 
 ## 找到当前版本
 
-- 先打开 [本版完整审片](cuts/two-waters-full/en/pitch-film.mp4) 或 [握船与琴声流水节选](cuts/two-waters-full/en/pitch-preview.mp4)。PR #16 首版（`9bf41b4`）含音高流水图，后续握舷精修接在同一分支。核对掌背和手指的动作时，将两版对齐到船舷上的同一枚木钉，连续播放 06:04–06:18 和 07:36–07:50。[重建说明](cuts/two-waters-full/en/README.md) · [PR #16](https://github.com/LookO-666/liushui-voyager-film/pull/16)
+- 先打开 [完整审片](cuts/two-waters-full/en/pitch-film.mp4)、[“危舟”两段全幅节选](cuts/two-waters-full/en/grip-free-boat.mp4) 或 [船舷与听琴节选](cuts/two-waters-full/en/pitch-preview.mp4)。本版以 PR #16 首版（`9bf41b4`）的 1080p60 母版为底片。连续看 05:55 的远景、06:04–06:18 的舷边近景与 07:36–07:50 的回望，即可核对乘客在船内的位置和两次水势的变化。古琴教学中的按弦、滑音和拨弦示范仍按原版审片。[重建说明](cuts/two-waters-full/en/README.md) · [PR #16](https://github.com/LookO-666/liushui-voyager-film/pull/16)
 - 修改琴声图时，金色水脊高度对应可信的单音基频，底部三层水纹对应低、中、高频能量。`build_pitch.py` 按原始录音生成数据。两次播放同一录音段落时，按原曲时点取样。审片反馈仍记全片时码。[原曲与成片剪辑表](cuts/two-waters-full/en/music_plan.json)
 
 - 新开微调从最新 `origin/main` 起步，续改审查中的版本就沿用该 PR 的分支。`f17ab5a` 是 look 完成单一声线版时的历史提交。全片共六节，时长 12:00，课堂母版为 1080p60。仓库里另有连续审片和高清分节。[成片入口](cuts/two-waters-full/en/README.md) · [交付清单](cuts/two-waters-full/en/delivery.json)

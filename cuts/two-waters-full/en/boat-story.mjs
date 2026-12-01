@@ -1,7 +1,7 @@
 import {drawSkiff,drawRail} from './boat-3d.mjs';
 
 // An imagined listener's boat, after the image in Qin Xue Cong Shu.
-// Both onboard shots share the same hull, shore and hand. Times use the film clock.
+// Both onboard shots share the same hull and shore. Times use the film clock.
 const W = 1920, H = 1080;
 const TAU = Math.PI * 2;
 const ink = '#1d3239', skyGold = '#e7d4a6', blue = '#10222c';
@@ -176,11 +176,7 @@ function paintPassenger(c){
   shape(c,'M2 -37 Q8 -40 13 -37 M7 -33 Q11 -35 14 -33 M12 -24 Q15 -23 16 -24',null,'#594d3e',1.45);
   shape(c,'M-14 -22 Q-19 -34 -12 -37 Q-8 -37 -8 -31 L-10 -26Z','#be9672');
   shape(c,'M-14 -6 L-3 5 L8 -5 L5 -9 L-3 -1 L-10 -10Z','#b9ab85');
-  // Stable bracing hand, with the sleeve between the face and the gunwale.
-  shape(c,'M-18 0 Q-4 -1 3 9 L17 24 Q26 28 43 31 L41 40 Q21 44 7 37 L-16 20Z',
-    grad(c,-12,8,28,37,[[0,'#a1ad98'],[.48,'#708d7f'],[1,'#42665e']]),'#3c5750',1.9);
-  shape(c,'M37 30 L44 31 L42 41 L36 40Z','#d6bc8e');
-  shape(c,'M43 31 Q48 31 54 34 L61 37 Q64 39 61 40 L57 39 L61 42 L59 43 L50 39 L43 40Z','#d4b188','#665b49',1.2);
+  // The seated passenger is visible above the near side of the skiff.
 }
 function wide(c,t){
   const d=t-355,move=smooth(d,.5,9);
@@ -196,315 +192,29 @@ function wide(c,t){
     oval(c,3,-h,4,h*.13,'#4b5c47',.12);c.restore();
   }
 }
-// Open and curled poses, from the knuckle to the pad. The proximal joint
-// takes weight on the edge before the last two joints close against the wood.
-const graspDigits=[
-  {open:[[-56,-55],[-105,-64],[-137,-63],[-153,-55]],held:[[-56,-55],[-88,-30],[-99,0],[-93,23]],r:[19,16.5,13.1,10.3]},
-  {open:[[-23,-61],[-76,-61],[-115,-53],[-141,-38]],held:[[-23,-61],[-57,-28],[-70,9],[-60,39]],r:[20,18,15,11.8]},
-  {open:[[8,-54],[-38,-42],[-78,-30],[-103,-15]],held:[[8,-54],[-20,-24],[-30,16],[-20,44]],r:[20,17.7,14.4,11.6]},
-  {open:[[36,-43],[2,-32],[-29,-13],[-44,1]],held:[[36,-43],[12,-15],[7,15],[17,34]],r:[16.5,14.5,12.1,9.4]}
-];
-const nailTone='#dbb590';
-function curledDigit(c,points,widths,skin,pressure){
-  // A single tapered contour over all three phalanges. Round caps keep the
-  // foreshortened fingertip readable as its direction turns towards us.
-  const spine=[];
-  for(let j=0;j<3;j++){
-    const a=points[Math.max(0,j-1)],b=points[j],d=points[j+1],e=points[Math.min(3,j+2)];
-    for(let k=0;k<8;k++){
-      const f=k/8,g=1-f;
-      const xy=b.map((n,i)=>g*g*g*n+3*g*g*f*(n+(d[i]-a[i])/6)
-        +3*g*f*f*(d[i]-(e[i]-n)/6)+f*f*f*d[i]);
-      spine.push([...xy,lerp(widths[j],widths[j+1],smooth(f,0,1))]);
-    }
-  }
-  spine.push([...points[3],widths[3]]);
-  const edge=[],end=spine.length-1;
-  for(let i=0;i<=end;i++){
-    const prev=spine[Math.max(0,i-1)],next=spine[Math.min(end,i+1)];
-    const dx=next[0]-prev[0],dy=next[1]-prev[1],len=Math.hypot(dx,dy)||1;
-    const [x,y,r]=spine[i];edge.push({x,y,r,nx:-dy/len,ny:dx/len,dx:dx/len,dy:dy/len});
-  }
-  c.beginPath();
-  for(let i=0;i<=end;i++){
-    const {x,y,r,nx,ny}=edge[i];
-    if(i===0)c.moveTo(x+r*nx,y+r*ny);else c.lineTo(x+r*nx,y+r*ny);
-  }
-  const tip=edge[end],{x,y,r,nx,ny,dx,dy}=tip;
-  c.bezierCurveTo(x+r*nx+r*dx,y+r*ny+r*dy,x-r*nx+r*dx,y-r*ny+r*dy,x-r*nx,y-r*ny);
-  for(let i=end-1;i>=0;i--){const p=edge[i];c.lineTo(p.x-p.r*p.nx,p.y-p.r*p.ny);}
-  const knuckle=edge[10],ribbon=c.createLinearGradient(
-    knuckle.x-knuckle.nx*knuckle.r,knuckle.y-knuckle.ny*knuckle.r,
-    knuckle.x+knuckle.nx*knuckle.r,knuckle.y+knuckle.ny*knuckle.r);
-  for(const [where,tone] of [[0,'#9b7659'],[.22,skin],[.51,'#e7c49d'],[.81,skin],[1,'#b18968']])ribbon.addColorStop(where,tone);
-  c.fillStyle=ribbon;c.fill();c.strokeStyle='#795d46';c.lineWidth=2.6;c.lineJoin='round';c.stroke();
-  for(const idx of [8,16]){
-    const p=edge[idx],w=p.r*(idx===16?.41:.63);
-    c.beginPath();c.moveTo(p.x+p.nx*w,p.y+p.ny*w);
-    c.quadraticCurveTo(p.x+p.dx*2.7,p.y+p.dy*2.7,p.x-p.nx*w*.85,p.y-p.ny*w*.85);
-    c.strokeStyle='rgba(128,91,64,'+(.36+.30*pressure)+')';c.lineWidth=idx===16?1.05:1.45;c.stroke();
-  }
-  const n=edge[end-2];c.save();c.translate(n.x,n.y);c.transform(n.nx,n.ny,n.dx,n.dy,0,0);
-  c.scale(1-.09*pressure,1.10-.32*pressure);
-  c.beginPath();c.moveTo(-r*.54,2);c.quadraticCurveTo(-r*.6,-r*.62,-r*.11,-r*.73);
-  c.quadraticCurveTo(r*.61,-r*.68,r*.57,r*.04);c.quadraticCurveTo(r*.42,r*.58,0,r*.64);
-  c.quadraticCurveTo(-r*.39,r*.62,-r*.54,2);c.fillStyle=nailTone;c.fill();c.lineWidth=1.05;c.strokeStyle='#b28e70';c.stroke();c.restore();
-}
-// Two fingertips keep their purchase while the other pair finds a new spot
-// further along the gunwale. All displacements here are relative to the timber.
-function handAction(u,returning){
-  const phase=(a,b)=>smooth(u,a,b);
-  if(returning){
-    // The weight starts on the near side. The thumb opens, then the fingers
-    // peel off, with the middle finger carrying the load until the end.
-    const release=[[3.15,4.95],[5.25,7.45],[4.15,6.20],[2.35,4.30]];
-    const curl=release.map(([a,b],i)=>1-phase(a,b)-
-      [0.12,0.06,0.10,0.23][i]*(1-phase(.05,1.40)));
-    const lift=phase(7.30,10.20),exit=phase(8.55,13.47);
-    const seat=[-49,-47,-42,-38];
-    const carry=phase(7.50,12.00);
-    const shape=curl.map((amount,i)=>amount+carry*(1-exit*.44)*[.23,.35,.41,.49][i]);
-    return {curl:shape,seat,pressure:curl,thumb:.94-.86*phase(1.58,4.68)+.21*carry,
-      roll:-.45+.98*phase(.14,2.18)-1.19*phase(2.36,5.67)+.46*phase(5.75,7.73)+.60*lift,
-      lean:.16-.53*phase(.1,2.05)+.79*phase(3.57,6.63)+.45*lift,
-      dx:154*lift+1090*exit,dy:-125*lift-118*exit,turn:-.20*lift+.105*exit};
-  }
-  // Reach, catch, walk the grip left across the rail, then take a second load.
-  const settle=[[.76,2.04],[.92,2.20],[1.22,2.57],[1.47,2.95]];
-  const changes=[[3.66,4.59,5.14,6.12],[4.26,5.15,5.76,6.58],
-                 [6.10,6.95,7.48,8.38],[6.69,7.46,8.08,8.98]];
-  const distance=[-49,-47,-42,-38];
-  const seat=[],curl=[];
-  for(let i=0;i<4;i++){
-    const [a,b,c,d]=changes[i];
-    const lift=phase(a,b)*(1-phase(c,d));
-    seat.push(distance[i]*phase(b-.23,c+.20));
-    curl.push(phase(...settle[i])*(1-[.76,.66,.59,.67][i]*lift)
-      -[.02,.01,.11,.32][i]*phase(10.05+i*.15,11.12+i*.19)*(1-phase(11.80+i*.10,13.16+i*.12)));
-  }
-  const back=1-phase(0,2.08);
-  return {curl,seat,pressure:curl,
-    thumb:.08+.87*phase(1.15,2.80)-.51*phase(3.11,4.49)+.52*phase(5.15,6.25)
-      -.20*phase(6.70,7.45)+.23*phase(8.00,9.05)-.30*phase(11.70,13.73),
-    roll:-.32+1.20*phase(.84,2.87)-1.38*phase(3.18,5.28)+1.26*phase(5.67,7.97)
-      -.92*phase(8.00,9.70)+1.02*phase(9.75,11.26)-1.39*phase(11.41,13.95),
-    lean:.7-.99*phase(.54,3.09)-.40*phase(3.55,5.60)+.94*phase(6.12,8.45)
-      -.94*phase(9.00,11.17)+.98*phase(11.38,13.97),
-    dx:174*back,dy:-61*back,turn:-.07*back};
-}
-
-// Rotate and flex the heel around the bearing fingers. Each knuckle's dorsal
-// skin follows its own finger; the moving finger roots ease the palm forward.
-function handSurface(action){
-  const {curl,seat,roll,lean}=action;
-  const mean=a=>a.reduce((sum,v)=>sum+v,0)/a.length;
-  const closed=mean(curl),shift=mean(seat);
-  const angle=.030-.055*closed+.145*roll;
-  const co=Math.cos(angle),si=Math.sin(angle);
-  const wristX=shift+9-15*closed+11*lean;
-  const wristY=-4-9*closed+22*roll;
-  function point(x,y){
-    const wrist=smooth(x,12,179);
-    // Blend the nearest two knuckles rather than moving a single skin plate.
-    let local=0,spread=0,total=0;
-    for(let i=0;i<4;i++){
-      const delta=(x-graspDigits[i].held[0][0])/32;
-      const weight=1/(1+delta*delta*delta*delta);
-      local+=weight*curl[i];spread+=weight*seat[i];total+=weight;
-    }
-    local/=total;spread/=total;
-    const dorsal=clamp((-32-y)/64);
-    const knuckle=1-smooth(x,21,127);
-    const twist=roll*(.43+.57*wrist);
-    const bow=knuckle*((1-local)*9-11*local)*dorsal;
-    const knuckleX=x+lerp(spread,shift,.40)+lean*(4+9*dorsal)+2*local;
-    const knuckleY=y+bow+twist*(13+12*dorsal)+4.5*local*(1-dorsal);
-    const u=(x-194)*co-(y+45)*si+194+wristX;
-    const v=(x-194)*si+(y+45)*co-45+wristY;
-    return [lerp(knuckleX,u,wrist),lerp(knuckleY,v,wrist)];
-  }
-  return {point,wristX,wristY,angle,closed};
-}
-function cuffSpace(c,surface){
-  c.translate(194+surface.wristX,-45+surface.wristY);
-  c.rotate(surface.angle);c.translate(-194,45);
-}
-function grip(c,action){
-  const surface=handSurface(action),p=surface.point,closed=surface.closed;
-  c.save();
-  const poses=graspDigits.map((digit,i)=>digit.open.map((rest,j)=>{
-    const amount=action.curl[i],curl=smooth(amount,.035*j,.82+.06*j);
-    const rx=lerp(rest[0],digit.held[j][0],curl),ry=lerp(rest[1],digit.held[j][1],curl);
-    const [skinX,skinY]=p(rx,ry);
-    // The two middle phalanges transmit the moving root into a planted pad.
-    const weight=[1,.68,.26,0][j];
-    const x=lerp(rx+action.seat[i],skinX,weight);
-    const y=lerp(ry,skinY,weight)-[0,2.4,1.2,0][j]*action.roll;
-    return [x,y];
-  }));
-  // A continuous soft cast shadow under the palm is separated from the tight
-  // contact at each pad. Clip it to the top and near side of the wooden rail.
-  const nearRail=clamp(1+action.dy/72);
-  c.save();c.globalAlpha*=nearRail;c.beginPath();c.rect(-210,-43,660,196);c.clip();
-  c.translate(44+surface.wristX*.55,-8+surface.wristY*.28);c.rotate(.08);c.scale(1,.37);
-  const shade=c.createRadialGradient(0,0,20,0,0,171);
-  shade.addColorStop(0,'rgba(66,47,32,'+(.16+.25*closed)+')');
-  shade.addColorStop(.6,'rgba(70,50,33,'+(.12+.14*closed)+')');
-  shade.addColorStop(1,'rgba(66,47,32,0)');
-  c.fillStyle=shade;c.fillRect(-174,-174,348,348);c.restore();
-  if(closed>.05){
-    c.save();c.globalAlpha*=closed*.49*nearRail;
-    for(let i=0;i<poses.length;i++){
-      const [px,py]=poses[i][3];
-      c.save();c.globalAlpha*=smooth(action.pressure[i],.53,.94);
-      oval(c,px+3.7,py+5.5,graspDigits[i].r[3]*1.16,graspDigits[i].r[3]*.85,'#5a493d',-.18);
-      c.restore();
-    }
-    c.restore();
-  }
-  c.save();cuffSpace(c,surface);
-  shape(c,'M163 -96 C211 -107 277 -81 340 -46 Q466 33 608 101 L1115 272 L1026 649 L537 355 Q345 237 255 134 Q191 53 145 -5Z',grad(c,250,-87,172,124,[[0,'#91a094'],[.25,'#66857a'],[.58,'#45695f'],[1,'#254a49']]),'#203e3e',6);
-  shape(c,'M177 -80 Q254 -72 338 -26 Q456 58 557 102 Q447 83 342 16 Q242 -44 177 -48Z','#769083');
-  shape(c,'M248 54 Q361 153 519 228 L807 358 Q567 306 427 227 Q325 168 248 54Z','#345852');
-  shape(c,'M153 -90 Q185 -113 217 -91 Q248 -80 269 -60 Q238 -20 226 31 Q195 39 169 18 L133 -6Z','#bea16e','#304c45',4);
-  shape(c,'M257 -32 Q310 -10 349 25 Q416 94 509 134 M267 -4 Q327 33 366 75 M308 53 Q382 140 508 191',null,'rgba(164,181,154,.35)',2.7);
-  shape(c,'M166 -76 Q184 -92 207 -86 L243 -71 Q231 -58 224 -37 L203 -43 Q183 -55 163 -58Z','#cbb586');
-  c.restore();
-  const skins=['#caa37b','#d3ac83','#d6b087','#d5af85'];
-  for(let i=0;i<poses.length;i++)curledDigit(c,poses[i],graspDigits[i].r,skins[i],action.pressure[i]);
-
-  // Trace one contour from the wrist, around the moving thumb and back to the
-  // finger roots. The thumb is part of the palm; there is no pasted-on cap.
-  const opposition=clamp(action.thumb);
-  const thumbX=lerp(35,71,opposition),thumbY=lerp(-55,-13,opposition);
-  const palm=new Path2D();
-  palm.moveTo(...p(205,-76));
-  palm.bezierCurveTo(...p(159,-96),...p(134,-103),...p(104,-100));
-  palm.bezierCurveTo(...p(68,-99),...p(53,-90),...p(25,-85));
-  palm.bezierCurveTo(...p(3,-81),...p(-13,-86),...p(-38,-77));
-  palm.quadraticCurveTo(...p(-67,-73),...p(-76,-57));
-  palm.quadraticCurveTo(...p(-77,-53),...p(-76,-49));
-  palm.quadraticCurveTo(...p(-61,-56),...p(-52,-51));
-  palm.quadraticCurveTo(...p(-44,-48),...p(-36,-42));
-  palm.quadraticCurveTo(...p(-23,-47),...p(-10,-39));
-  palm.quadraticCurveTo(...p(-1,-39),...p(12,-29));
-  palm.quadraticCurveTo(...p(23,-34),...p(35,-28));
-  palm.quadraticCurveTo(...p(47,-25),...p(57,-34));
-  // The web narrows during opposition; the blunt pad rolls onto the upper lip.
-  palm.quadraticCurveTo(...p(72,-43-7*opposition),...p(thumbX+15,thumbY-19));
-  palm.bezierCurveTo(...p(thumbX+5,thumbY-11),...p(thumbX-12,thumbY-4),...p(thumbX-8,thumbY+3));
-  palm.bezierCurveTo(...p(thumbX-4,thumbY+11),...p(thumbX+9,thumbY+10),...p(thumbX+18,thumbY+4));
-  palm.quadraticCurveTo(...p(111,-23+5*opposition),...p(126,-28));
-  palm.quadraticCurveTo(...p(150,-27),...p(167,-20));
-  palm.quadraticCurveTo(...p(188,-15),...p(202,-8));
-  palm.bezierCurveTo(...p(218,-20),...p(224,-55),...p(205,-76));
-  palm.closePath();
-  const wash=c.createLinearGradient(...p(51,-104),...p(67,-14));
-  for(const [stop,tone] of [[0,'#edcca2'],[.32,'#e3be94'],[.69,'#d5ad83'],[1,'#c09671']])wash.addColorStop(stop,tone);
-  c.fillStyle=wash;c.fill(palm);
-
-  c.save();c.clip(palm);
-  // Tendons separate when the four knuckles take weight. Each wash fades
-  // into the surrounding skin before reaching the wrist or the finger.
-  for(let i=0;i<4;i++){
-    const [rootX,rootY]=graspDigits[i].open[0];
-    const flex=action.curl[i];
-    const start=p(143-i*8,-73+i*9),end=p(rootX-5,rootY-9-3*flex);
-    const tendon=c.createLinearGradient(...start,...end);
-    tendon.addColorStop(0,'rgba(242,213,170,0)');
-    tendon.addColorStop(.53,'rgba(245,215,176,'+(.21+.27*flex)+')');
-    tendon.addColorStop(1,'rgba(245,215,176,.05)');
-    c.beginPath();c.moveTo(...start);
-    c.bezierCurveTo(...p(103,-77+i*8),...p(23+i*5,-81+i*6),...end);
-    c.quadraticCurveTo(...p(35,-72+i*8),...start);
-    c.fillStyle=tendon;c.fill();
-    // Skin draws up over a bent knuckle and flattens out as that finger reaches.
-    c.save();c.translate(...end);c.rotate(-.32-.25*flex);c.scale(1,.52+.24*flex);
-    const relief=c.createRadialGradient(-4,-4,1,0,0,24);
-    relief.addColorStop(0,'rgba(255,228,186,'+(.10+.25*flex)+')');
-    relief.addColorStop(.62,'rgba(218,174,130,.05)');
-    relief.addColorStop(1,'rgba(186,143,102,0)');
-    c.fillStyle=relief;c.fillRect(-25,-25,50,50);c.restore();
-  }
-  // A short fold over each metacarpal head changes direction and gains
-  // contrast during flexion. Its ends disappear into the skin wash.
-  for(const [x,y,span] of [[-53,-65,18],[-26,-70,21],[4,-65,20]]){
-    const a=p(x,y+5), b=p(x+span,y-1-2.5*opposition);
-    const fold=c.createLinearGradient(...a,...b);
-    fold.addColorStop(0,'rgba(145,106,73,0)');
-    fold.addColorStop(.48,'rgba(145,106,73,'+(.21+.28*opposition)+')');
-    fold.addColorStop(1,'rgba(145,106,73,0)');
-    c.beginPath();c.moveTo(...a);
-    c.quadraticCurveTo(...p(x+span*.43,y+.4-3*opposition),...b);
-    c.strokeStyle=fold;c.lineWidth=1.55;c.stroke();
-  }
-  const heel=p(112,-36);
-  const mound=c.createRadialGradient(...heel,2,...heel,37);
-  mound.addColorStop(0,'rgba(244,205,158,'+(.07+.19*opposition)+')');
-  mound.addColorStop(1,'rgba(244,205,158,0)');
-  c.fillStyle=mound;c.fill(palm);c.restore();
-
-  // Only the free edges receive ink. Soft short joints at the origins of the
-  // fingers replace the straight dividing line between the palm and digits.
-  c.lineCap='round';c.strokeStyle='#62533f';c.lineWidth=2.9;
-  c.beginPath();c.moveTo(...p(205,-76));
-  c.bezierCurveTo(...p(159,-96),...p(134,-103),...p(104,-100));
-  c.bezierCurveTo(...p(68,-99),...p(53,-90),...p(25,-85));
-  c.bezierCurveTo(...p(3,-81),...p(-13,-86),...p(-38,-77));
-  c.stroke();
-  // When the outside finger reaches, its own contour becomes the free edge.
-  // Fade the dorsal ink into it instead of leaving a stroke across the finger.
-  const seam=c.createLinearGradient(...p(-38,-77),...p(-76,-57));
-  seam.addColorStop(0,'#62533f');
-  seam.addColorStop(1,'rgba(98,83,63,'+(.07+.77*action.curl[0])+')');
-  c.strokeStyle=seam;c.beginPath();c.moveTo(...p(-38,-77));
-  c.quadraticCurveTo(...p(-67,-73),...p(-76,-57));c.stroke();
-  c.lineWidth=1.85;c.strokeStyle='#947152';c.beginPath();
-  c.moveTo(...p(106,-64+6*opposition));c.quadraticCurveTo(...p(90,-57),...p(thumbX+15,thumbY-19));
-  c.bezierCurveTo(...p(thumbX+5,thumbY-11),...p(thumbX-12,thumbY-4),...p(thumbX-8,thumbY+3));
-  c.bezierCurveTo(...p(thumbX-4,thumbY+11),...p(thumbX+9,thumbY+10),...p(thumbX+18,thumbY+4));
-  c.quadraticCurveTo(...p(108,-19+5*opposition),...p(124,-27));c.stroke();
-  c.beginPath();c.moveTo(...p(155,-24));c.quadraticCurveTo(...p(186,-16),...p(202,-8));c.stroke();
-  const nail=p(thumbX+1,thumbY+1);
-  oval(c,...nail,6.2,3.7,'#e1c2a0',-.36-.27*opposition);
-  c.beginPath();c.moveTo(...p(143,-40));
-  c.quadraticCurveTo(...p(134,-37+4*opposition),...p(128,-37+5*opposition));
-  c.strokeStyle='rgba(139,105,74,'+(.23+.30*opposition)+')';c.lineWidth=1.4;c.stroke();
-  c.save();cuffSpace(c,surface);
-  // The cuff opening curves around the outside of the wrist.
-  const cuffShade=grad(c,182,-84,239,20,[[0,'#d6bd8a'],[.44,'#ae905f'],[.84,'#ccb27f'],[1,'#917b56']]);
-  shape(c,'M175 -90 Q199 -98 214 -88 Q247 -79 269 -60 Q244 -26 225 31 Q207 32 180 18 L163 8 Q190 1 199 -22 Q217 -58 204 -73 Q194 -86 175 -90Z',cuffShade);
-  shape(c,'M176 -89 Q195 -89 204 -73 Q219 -54 198 -19 Q185 2 164 8',null,'#6d654e',2.7);
-  shape(c,'M185 -90 Q210 -88 217 -71 M208 -13 Q203 -2 193 8 M220 22 Q238 -18 258 -51',null,'#dec79a',1.5);
-  c.restore();c.restore();
-}
 function onboard(c,t,returning){
   const u=t-(returning?456:364);
-  const action=handAction(u,returning);
   const force=returning ? lerp(.83,.095,smooth(u,.55,8.55)) : .4+.58*smooth(u,.4,2.9)-.23*smooth(u,9.0,13.7);
   const roll=returning ? (.065*Math.cos(u*.79)-.019*Math.sin(u*1.2))*(1-smooth(u,.8,9.5))+.002*Math.sin(u*.58) :
     .046*Math.sin(u*.83+.7)+.014*Math.sin(u*1.93)+.067*Math.exp(-((u-2.2)**2)/2)-.020;
   const heave=force*(8*Math.sin(u*1.5)-5*Math.cos(u*.72));
   riverWorld(c,t,force,roll,heave,1.16);
   // A crest passes just outside the port side. On the return it has already
-  // passed: the eye can keep one far landing and the newly uncovered peg in view.
+  // passed, and the bank settles behind the fixed near rail.
   if(!returning){
     const arrival=smooth(u,.55,4.7), passing=smooth(u,4.6,8.7);
     const alpha=smooth(u,.55,2.45)*(1-smooth(u,6.1,8.7));
     breakingWave(c,lerp(300,748,arrival)+440*passing,lerp(526,631,arrival)+63*passing,lerp(.65,1.86,arrival),alpha*.95);
   }
-  // Side of the hull and one thwart help orient the viewer before the close grip.
+  // The thwart and the near rail give the viewer a fixed point aboard the boat.
   shape(c,'M-68 906 L1622 627 L1993 720 L1970 1100 L-80 1100Z','#3b4740');
   shape(c,'M-45 973 L1438 698 L1653 741 L-61 1114Z','#74634a','#3b4a40',4);
   c.save();c.translate(1045,596);c.rotate(-.117);
-  const tighten=returning?0:smooth(u,.2,3.0);
   c.translate(0,3*Math.sin(u*.9)*force);
   drawRail(c,u,force);
-  c.save();c.translate(1+action.dx,action.dy);c.rotate(action.turn);
-  c.scale(1.37,1.37);grip(c,action);c.restore();
   c.restore();
   // A few wet beads cling to the near edge; no bubbles follow the calm return.
-  if(!returning&&tighten>0){
+  if(!returning){
     for(let j=0;j<7;j++){
       // One brief gust passes the left edge of the boat.
       const v=clamp((u-1.38-j*.09)/1.25),fade=Math.sin(v*Math.PI);

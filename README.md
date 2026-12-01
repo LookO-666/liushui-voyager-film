@@ -2,9 +2,9 @@
 
 UCUG 2500 *Music of China* 课堂短片，全长 12:00，六节，英语旁白配中英双语字幕。look 已独立完成整片制作。其他组员现在可以审片、核实细节，并和自己的 AI 助手一起提交局部修改。
 
-**[观看本版完整成片（12 分钟，720p）](cuts/two-waters-full/en/pitch-film.mp4)** · [握船新旧同镜对照（28 秒）](cuts/two-waters-full/en/grip-comparison.mp4) · [握船与听琴节选](cuts/two-waters-full/en/pitch-preview.mp4)
+**[观看本版完整成片（12 分钟，720p）](cuts/two-waters-full/en/pitch-film.mp4)** · [两处“危舟”镜头（28 秒，全幅原声）](cuts/two-waters-full/en/grip-free-boat.mp4) · [船舷与听琴节选（40 秒）](cuts/two-waters-full/en/pitch-preview.mp4)
 
-本版沿用 PR #15 的彩绘人物与 1080p60 底片（`2aff86c`）。抓紧船舷时，手背随着手指弯曲，腕部也牵动袖口。听琴时，可以顺着水面上的金色曲线听高低音，低处的水纹和浪花则随三个频段的强弱变化。第五节两次试听可对照同一段演奏的水纹。[成片与制作说明](cuts/two-waters-full/en/README.md) · [金线字幕 ASS](cuts/two-waters-full/en/captions-gold.ass) · [双语字幕 SRT](cuts/two-waters-full/en/captions.srt)
+“危舟”先从远处看船上的乘客，再从舷边看浪头逼近。第二次回到同一视角时，江面已渐渐平静。古琴教学中的双手示范照常呈现。听琴时，金色曲线随音高起伏，低处的水纹和浪花随三个频段的强弱变化。第五节两次试听可对照同一段演奏的水纹。[成片与制作说明](cuts/two-waters-full/en/README.md) · [金线字幕 ASS](cuts/two-waters-full/en/captions-gold.ass) · [双语字幕 SRT](cuts/two-waters-full/en/captions.srt)
 
 历史版本可供对照。[PR #15 彩绘三维版](https://github.com/LookO-666/liushui-voyager-film/pull/15) · [该版全片](cuts/two-waters-full/en/painted-film.mp4) · [该版同镜头对照](cuts/two-waters-full/en/painted-comparison.mp4) · [PR #14 完整底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-three-scene-focus-3109dbe/two-waters-three-scene-focus.mp4) · [PR #13 剪影底片](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/two-waters-gold-silhouettes.mp4) · [底片的 17 秒预览](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-gold-silhouettes-1468672/silhouette-scenes.mp4) · [此前的金线字幕版](https://github.com/LookO-666/liushui-voyager-film/releases/download/review-pr11-gold-cfc945f/two-waters-pr11-gold.mp4) · [PR #11 原始审片](cuts/two-waters-full/en/review.mp4) · [原版交付清单](cuts/two-waters-full/en/delivery.json)
 

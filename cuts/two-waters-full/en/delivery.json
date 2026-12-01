@@ -9,9 +9,9 @@
   "voiceTakes": 59,
   "narrator": "en-US-BrianMultilingualNeural",
   "classroomMaster": {
-    "file": "two-waters-grip-action.mp4",
-    "bytes": 651526547,
-    "sha256": "e9c2dd95f1bc4a185801537123e556df8f1c57465978c52cba2951fbb50be8c8",
+    "file": "two-waters-open-gunwale.mp4",
+    "bytes": 644461914,
+    "sha256": "f9ecd314aa2a4644f981287a7fa9a9566e157c1082c2ff5fb4884d5a27a37d99",
     "baseCommit": "9bf41b446880a15a0dfae92b8af1b0fda9be4aaa",
     "baseMasterSha256": "3cebbd9b94d3708ae3c502cb80f61d63432c4d411da1178aac4ce517d11578f7"
   },
@@ -94,8 +94,8 @@
   },
   "pitchReview": {
     "file": "pitch-film.mp4",
-    "bytes": 85842069,
-    "sha256": "dfb3527af49f217c31a37d9f7dca0e7127dc1f10196be3b68c3fb422f80a1ca6",
+    "bytes": 85847064,
+    "sha256": "59950f355a03e048618b7ed761cdd24d17e22f3130df83e807c23dcccd59480e",
     "width": 1280,
     "height": 720,
     "fps": 30,
@@ -103,20 +103,20 @@
   },
   "pitchPreview": {
     "file": "pitch-preview.mp4",
-    "bytes": 17433872,
-    "sha256": "fe9ba80774cbc9f1f6026a66acec545792af40708af72329053b3f7f0ebcd761",
+    "bytes": 13618669,
+    "sha256": "b1af650f13fd72fdc0b99e8dc451e6078194241acbecda586c49868ba67b9a99",
     "width": 1920,
     "height": 1080,
     "fps": 60,
     "seconds": 40
   },
-  "gripComparison": {
-    "file": "grip-comparison.mp4",
-    "bytes": 6649832,
-    "sha256": "f99adc2ee89935273975b41268a62e3683d77b1460f479f0109b14e616451f39",
-    "width": 1280,
-    "height": 720,
-    "fps": 30,
+  "boatExcerpt": {
+    "file": "grip-free-boat.mp4",
+    "bytes": 23126166,
+    "sha256": "03c3b45818116408d61026ebca8162e78ae825d1523c3c65b1db643dc4437d4f",
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
     "seconds": 28
   }
 }
