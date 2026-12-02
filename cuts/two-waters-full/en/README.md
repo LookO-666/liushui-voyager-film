@@ -1,6 +1,10 @@
 # Two Waters on the Golden Record · 金唱片上的两种水
 
-UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名与引文由同一声线讲述。[下载完整审片](review.mp4) · [中英双语字幕](captions.srt)
+**当前定稿：[最终正片与下载说明](final/README.md) · [完整分享版](final/two-waters-share.mp4) · [本版双语字幕](final/captions.srt)。** 本次定稿为 12:00、720p30，不是下方历史版本的 1080p60 分节拼接。
+
+## 历史工程：单一声线版与 1080p60 分节
+
+UCUG 2500 *Music of China*，全片 12:00。六节的英文叙述、中文人名与引文由同一声线讲述。[旧版完整审片](review.mp4) · [旧版双语字幕](captions.srt)
 
 完整审片采用 960×540、24 fps，便于组员整片检查叙事、语音及转场。下载或克隆仓库后，可用 VLC 打开 [1080p60 顺序播放清单](review-1080.m3u)。各段也可直接单独观看。
 

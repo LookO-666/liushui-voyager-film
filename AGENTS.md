@@ -4,8 +4,8 @@
 
 ## 找到当前版本
 
-- 用最新 `origin/main` 作为改动基线。`f17ab5a` 是负责人完成单一声线版时的历史提交。全片共六节，时长 12:00，课堂母版为 1080p60。仓库里另有连续审片和高清分节。[成片入口](cuts/two-waters-full/en/README.md) · [交付清单](cuts/two-waters-full/en/delivery.json)
-- 按**全片时码**定位，注意后四节部分重建文件从 3:35 起计。调整声音或字幕时，以全片的 `opening/`、`narration_plan.json`、`narration_cues.json` 及相关重建流程为准。前两节独立版保留着较早的旁白，部分画面源码仍由全片复用。[工程文件索引](cuts/two-waters-full/en/README.md)
+- 用最新 `origin/main` 作为改动基线。从[最终成片](cuts/two-waters-full/en/final/README.md)开始审片；[交付清单](cuts/two-waters-full/en/final/delivery.json)标明了 12:00、720p30 最终版的 SHA-256。`f17ab5a` 的单一声线版本及旧 1080p60 分节是历史版本，不能代替最终版。
+- 按**全片时码**定位。核对现行台词用[本版字幕](cuts/two-waters-full/en/final/captions.srt)和最终正片。旧工程的后四节有从 3:35 起算的重建文件，旧版 `opening/`、`narration_plan.json` 和 `narration_cues.json` 仅供追溯。[历史工程索引](cuts/two-waters-full/en/README.md)
 - `scenes/`、`project/project.json` 和 `tools/project.py` 记录早期七段方案。那里列出的人员、720p24 参数和合片命令只适用于旧实验。当前 PR 的验证按实际改动选择。
 
 ## Git 约定
