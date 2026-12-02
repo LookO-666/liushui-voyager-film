@@ -1,0 +1,474 @@
+﻿1
+00:00:00,350 --> 00:00:01,895
+Listen to these two sounds.
+先听这两种声音。
+
+2
+00:00:20,700 --> 00:00:23,437
+A is the sound of waves breaking on shore.
+A 是海浪拍岸的声音。
+
+3
+00:00:24,000 --> 00:00:27,164
+B is a guqin, a seven-string zither.
+B 是古琴，一种七弦乐器。
+
+4
+00:00:27,550 --> 00:00:29,455
+Both sounds made the same journey.
+这两种声音有一个共同的去处。
+
+5
+00:00:31,150 --> 00:00:35,494
+In 1977, two Voyager spacecraft left Earth.
+1977 年，两艘旅行者号飞离地球。
+
+6
+00:00:35,950 --> 00:00:37,615
+Each carried a Golden Record
+它们各带着一张金唱片。
+
+7
+00:00:37,615 --> 00:00:39,873
+on which you can hear the song of the surf
+唱片里能听见海浪的歌声，
+
+8
+00:00:39,873 --> 00:00:42,171
+and Guan Pinghu playing Flowing Streams.
+还有管平湖弹奏的《流水》。
+
+9
+00:00:43,850 --> 00:00:46,739
+Seven minutes, thirty-seven seconds.
+曲长七分三十七秒。
+
+10
+00:00:48,100 --> 00:00:50,696
+The waves carried the sound of water.
+海浪已经带去了水的声音。
+
+11
+00:00:50,696 --> 00:00:52,623
+What else can the music carry?
+这首琴曲又能带去什么？
+
+12
+00:00:55,550 --> 00:00:59,815
+Flowing Streams opens with a few soft, widely spaced notes.
+《流水》以几声疏落、轻柔的琴音开篇。
+
+13
+00:01:00,100 --> 00:01:04,125
+Each pluck of the guqin leaves a clear tone hanging in the air.
+琴弦轻拨，清亮的余音仍在空中回荡。
+
+14
+00:01:04,750 --> 00:01:07,715
+Pick one note. Follow it until it fades.
+挑其中一声，听它怎样慢慢消失。
+
+15
+00:01:30,450 --> 00:01:31,750
+Those are harmonics.
+这些清亮的声音叫作泛音。
+
+16
+00:01:33,300 --> 00:01:36,175
+The left hand lightly touches the string.
+左手轻轻触弦，
+
+17
+00:01:36,175 --> 00:01:37,676
+The right hand plucks it.
+右手将弦拨响。
+
+18
+00:01:38,050 --> 00:01:39,786
+Now, section six.
+现在听第六段。
+
+19
+00:01:39,786 --> 00:01:42,593
+Can you still follow a single note to the end?
+还能把其中一声一直听到尾吗？
+
+20
+00:02:15,050 --> 00:02:17,504
+Watch the right hand sweep out, then back.
+看右手怎样向外一扫，再扫回来。
+
+21
+00:02:20,050 --> 00:02:22,042
+The outward stroke is gǔn.
+向外的一扫，叫作“滚”。
+
+22
+00:02:22,042 --> 00:02:25,010
+The ring finger sweeps across several strings.
+无名指依次扫过几根弦。
+
+23
+00:02:28,100 --> 00:02:30,115
+The return stroke is fú.
+扫回来的动作叫作“拂”。
+
+24
+00:02:30,115 --> 00:02:33,219
+The index finger sweeps back across the strings.
+食指沿反方向扫回来。
+
+25
+00:02:35,050 --> 00:02:36,799
+As the strokes alternate,
+这两种指法交替出现，
+
+26
+00:02:36,799 --> 00:02:39,798
+one sweep is still ringing when the next begins.
+前一串余音还在，下一串已经响起。
+
+27
+00:02:43,750 --> 00:02:47,493
+Meanwhile, the left hand slides along the string,
+与此同时，左手沿着琴弦滑动，
+
+28
+00:02:47,493 --> 00:02:50,217
+bending the pitch up or down as the note rings.
+让仍在响着的音升高或降低。
+
+29
+00:02:53,400 --> 00:02:55,015
+How do the two figures meet?
+两串拨弦，怎样相接？
+
+30
+00:03:12,500 --> 00:03:15,244
+When B begins, A is still ringing.
+B 进来时，A 的尾音还在响。
+
+31
+00:03:17,550 --> 00:03:19,440
+The new plucks stand out.
+新的拨弦清晰可辨，
+
+32
+00:03:19,440 --> 00:03:21,659
+The ringing strings blend together.
+弦上的余音却交叠在一起。
+
+33
+00:03:22,350 --> 00:03:25,310
+On the guqin, one sweep overtakes the last.
+古琴上一串拨弦追上了前一串。
+
+34
+00:03:25,310 --> 00:03:27,802
+That’s how the rapids take shape.
+急流就这样成形了。
+
+35
+00:03:35,500 --> 00:03:38,675
+Picture the scene. Boya plucks a string.
+想象一下。伯牙拨响一根琴弦。
+
+36
+00:03:38,675 --> 00:03:41,876
+Across from him, Zhong Ziqi listens.
+对面坐着钟子期，正侧耳听。
+
+37
+00:03:45,800 --> 00:03:48,851
+As the tune turns, Boya pictures a river.
+曲调一转，伯牙心里想到了流水。
+
+38
+00:03:48,851 --> 00:03:51,197
+Can the man across from him hear it?
+对面的人，能听出来吗？
+
+39
+00:03:53,250 --> 00:03:57,364
+Then comes the answer: “Vast and surging, like flowing water.”
+钟子期开口了：“汤汤乎若流水。”
+
+40
+00:03:57,364 --> 00:03:58,936
+A great rush of water.
+好一股浩荡的水势。
+
+41
+00:04:02,000 --> 00:04:06,929
+For a moment, two men share one river. A few notes carried it between them.
+这一刻，两人心里有了同一条河。几声琴音，让两个人心意相通。
+
+42
+00:04:08,000 --> 00:04:12,330
+But look back at those hands. Which finger set that river moving?
+再看那双手。是哪根手指，让这条河流动起来？
+
+43
+00:04:14,150 --> 00:04:19,380
+The Annals of Lü Buwei keeps the listener’s words. The sound itself is gone.
+《吕氏春秋》留下了听者的话。那一刻的琴声已经消散。
+
+44
+00:04:19,380 --> 00:04:22,714
+To follow a player’s fingers, follow the ink.
+想追到琴人的手指，就顺着纸上的墨迹走。
+
+45
+00:04:31,100 --> 00:04:35,791
+1425. Open the pages of Shenqi Mipu.
+一四二五年。翻开《神奇秘谱》。
+
+46
+00:04:35,791 --> 00:04:37,650
+There it is: Flowing Streams.
+《流水》两个字，已经在这里了。
+
+47
+00:04:39,950 --> 00:04:43,254
+A finger lands here. This string answers.
+手指落在这里，这根弦应声而响。
+
+48
+00:04:43,254 --> 00:04:45,640
+The signs tell the hands how to move.
+这些谱字，指给琴人的手下一步怎么走。
+
+49
+00:04:47,150 --> 00:04:51,010
+Four centuries later, the trail leads to Sichuan.
+顺着线索走过四百年，到了四川。
+
+50
+00:04:51,010 --> 00:04:54,717
+Zhang Kongshan passes down a much longer sixth section.
+张孔山传下的版本里，第六段的急流长得多了。
+
+51
+00:04:57,000 --> 00:05:02,912
+1876. Tianwenge Qinpu puts those sweeping strokes on paper.
+一八七六年。《天闻阁琴谱》把这连串滚拂留在纸上。
+
+52
+00:05:02,912 --> 00:05:05,659
+What does all that ink sound like? Listen.
+这么多墨迹，听起来是什么声音？听。
+
+53
+00:05:25,550 --> 00:05:29,359
+The Chinese Music Archive lists a 1956 performance
+中国民族音乐资料馆记录了1956年的一版演奏，
+
+54
+00:05:29,359 --> 00:05:32,977
+based on this score. The player was Guan Pinghu.
+依据的就是这部琴谱。演奏者是管平湖。
+
+55
+00:05:35,700 --> 00:05:40,656
+In 1977, the two Voyagers carried his playing into space.
+1977 年，两艘旅行者号带着他的琴声飞向太空。
+
+56
+00:05:40,656 --> 00:05:44,544
+Find China in NASA's list of music and read across the row.
+在 NASA 音乐目录里找到“中国”，沿着这一行读过去。
+
+57
+00:05:46,100 --> 00:05:50,123
+Alongside the title and the length, there is the player’s name:
+曲名和时长旁边，还列着演奏者的名字：
+
+58
+00:05:50,123 --> 00:05:51,129
+Guan Pinghu.
+管平湖。
+
+59
+00:05:55,600 --> 00:06:00,015
+One account of this passage puts the listener in a precarious little boat.
+一份琴评把听者放进了一条险象环生的小船里。
+
+60
+00:06:04,150 --> 00:06:08,534
+“As if sitting in a boat in peril.”
+“宛然坐危舟。”
+
+61
+00:06:08,534 --> 00:06:11,798
+Those five characters put the listener right on the water.
+短短五个字，听者已经置身水上。
+
+62
+00:06:14,100 --> 00:06:17,563
+Keep listening as the sweeps grow dense and then thin out.
+把这段连着听下去，留意扫弦怎样密起来，又怎样疏开。
+
+63
+00:06:22,000 --> 00:06:26,517
+Once that rush has passed, what's the first sound you can pick out again?
+等那阵急流过去，哪种声音最先又能分辨出来？
+
+64
+00:07:20,450 --> 00:07:23,351
+Hear the bright harmonics come through again?
+听见重新露出来的清亮泛音了吗？
+
+65
+00:07:23,351 --> 00:07:26,962
+There’s room now for one note to ring before the next begins.
+现在，一声响完，还有空隙等下一声。
+
+66
+00:07:28,700 --> 00:07:32,617
+That change gives us a way into the Chinese idea of yijing.
+这处变化，让人听见了中国艺术里所说的“意境”。
+
+67
+00:07:36,750 --> 00:07:40,475
+The spacing between the notes gives the water its shape.
+琴声的疏密让人听见水势的起落。
+
+68
+00:07:40,475 --> 00:07:44,689
+The danger the writer feels belongs to someone riding those waters.
+而琴评里的惊险，属于那个置身其中的人。
+
+69
+00:07:46,850 --> 00:07:50,718
+You might feel the swell, or the relief as it passes.
+听到同一段，有人感到水势逼近，有人听见它退去时的松弛。
+
+70
+00:07:50,718 --> 00:07:57,147
+The old image leaves a question. Listening to the same stretch of water, where do you find yourself?
+那条危舟留下一个问题：同样听水，你觉得自己身在何处？
+
+71
+00:08:00,600 --> 00:08:03,715
+Try an experiment with a second recording.
+我们用另一份录音做个比较。
+
+72
+00:08:03,715 --> 00:08:06,231
+Listen to this short phrase on its own.
+先把这一小句单独听一遍。
+
+73
+00:08:08,400 --> 00:08:11,883
+Hold on to one word that describes how it feels to you.
+听的时候，在心里留下一个形容词。
+
+74
+00:08:35,600 --> 00:08:37,826
+Now hear the same phrase again.
+再听同一句。
+
+75
+00:08:37,826 --> 00:08:41,199
+This time the recording starts twelve seconds earlier.
+这次把录音的起点往前挪十二秒。
+
+76
+00:08:43,500 --> 00:08:45,964
+Listen all the way to the same last note.
+一直听到上一次的那个末音。
+
+77
+00:09:22,450 --> 00:09:25,730
+The last twenty seconds were exactly the same:
+最后二十秒，两遍完全相同。
+
+78
+00:09:25,730 --> 00:09:28,644
+the same performance, at the same speed and volume.
+同一段演奏，速度、音量都一样。
+
+79
+00:09:30,400 --> 00:09:32,381
+On its own: “quiet.”
+单独听，很静。
+
+80
+00:09:32,381 --> 00:09:34,500
+After the rush: “growing quiet.”
+听过那阵急流，静下来了。
+
+81
+00:09:39,800 --> 00:09:42,194
+“Growing” gives quiet a past.
+“下来”说的是一个过程。
+
+82
+00:09:42,194 --> 00:09:47,209
+The dense strokes have already passed, but you still carry them into the next sound.
+密集拨弦已经过去，记忆却跟着你进入了下一声。
+
+83
+00:09:50,000 --> 00:09:52,340
+Now listen again to Guan Pinghu.
+现在，再听管平湖的演奏。
+
+84
+00:09:52,340 --> 00:09:56,957
+Late in his performance, a familiar sound brings that memory back.
+到了曲子后面，熟悉的声音会把先前的记忆带回来。
+
+85
+00:10:00,550 --> 00:10:05,196
+Near the end of the eighth section, the sweeping strokes return: gun and fu.
+第八段末尾，滚、拂又回来了。
+
+86
+00:10:05,196 --> 00:10:07,745
+Listen for how long they last this time.
+听听这一次，它们持续多久。
+
+87
+00:10:46,550 --> 00:10:52,453
+Just a brief burst. Earlier, the long sweeps drove the music to its crest.
+只有短短一阵。先前，连片的扫弦把乐曲推向高潮。
+
+88
+00:10:54,600 --> 00:10:58,541
+Just a handful of strokes brings that whole current back to mind.
+只需几下扫弦，就足以把先前那股水势带回耳边。
+
+89
+00:10:58,541 --> 00:11:02,280
+Think of them as yubo, the ripples left in its wake.
+可以把它们听作“余波”，急流退去后留下的涟漪。
+
+90
+00:11:05,050 --> 00:11:07,602
+Back to the Golden Record. Listen.
+再回到金唱片。听。
+
+91
+00:11:17,350 --> 00:11:20,839
+One track keeps the sound of surf breaking on the shore.
+一项录音保存了海浪在岸边破碎的声音。
+
+92
+00:11:28,450 --> 00:11:32,247
+The other keeps the way one player made seven strings rise and fall,
+另一项保存了一个人怎样拨动七弦、弹出起伏，
+
+93
+00:11:32,247 --> 00:11:34,000
+so someone else could hear water.
+让另一个人也能从中听见水。
+
+94
+00:11:34,350 --> 00:11:39,239
+Both sounds went into space. For someone who's never seen this instrument,
+两种声音都被送往太空。对一个从没见过古琴的听者来说，
+
+95
+00:11:39,239 --> 00:11:44,043
+which note in seven minutes and thirty-seven seconds might first bring water to mind?
+这七分三十七秒里，哪一声会最先让他想到水？

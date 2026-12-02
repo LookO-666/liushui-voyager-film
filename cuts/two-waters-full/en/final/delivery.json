@@ -1,0 +1,201 @@
+{
+  "base_commit": "198b21325123de63000dffe459a944e8aca48012",
+  "frame_clock": "zero-based half-open intervals at 30 fps",
+  "base_sha256": "59950f355a03e048618b7ed761cdd24d17e22f3130df83e807c23dcccd59480e",
+  "full_film": {
+    "filename": "two-waters-full-polish.mp4",
+    "bytes": 191746865,
+    "sha256": "0176df55f814006f6127fb0da11c733190c1d95b9746ae79874bf21adeff52c0",
+    "seconds": 720,
+    "frames": 21600,
+    "dimensions": [
+      1280,
+      720
+    ],
+    "audio_hz": 48000,
+    "audio_channels": 2,
+    "chapter_starts_s": [
+      0,
+      55,
+      215,
+      355,
+      480,
+      600
+    ],
+    "download_url": "https://github.com/LookO-666/liushui-voyager-film/releases/download/two-waters-final-0176df55/two-waters-full-polish.mp4"
+  },
+  "highlight_reel": {
+    "filename": "highlights-90s.mp4",
+    "bytes": 33471024,
+    "sha256": "eb4a9922b920b4a12e5f5ccd02ec5de44b5fda7520759114891824d37ebe4e76",
+    "seconds": 90,
+    "frames": 2700,
+    "source_windows": [
+      [
+        900,
+        1290
+      ],
+      [
+        6450,
+        6660
+      ],
+      [
+        6978,
+        7218
+      ],
+      [
+        8130,
+        8370
+      ],
+      [
+        8901,
+        9201
+      ],
+      [
+        9765,
+        10065
+      ],
+      [
+        10917,
+        11187
+      ],
+      [
+        13694,
+        13964
+      ],
+      [
+        19620,
+        20100
+      ]
+    ],
+    "download_url": "https://github.com/LookO-666/liushui-voyager-film/releases/download/two-waters-final-0176df55/highlights-90s.mp4"
+  },
+  "edits": [
+    {
+      "category": "director/open",
+      "first_frame": 0,
+      "end_exclusive": 1221
+    },
+    {
+      "category": "director/teaching",
+      "first_frame": 2094,
+      "end_exclusive": 2730
+    },
+    {
+      "category": "director/teaching",
+      "first_frame": 3118,
+      "end_exclusive": 4020
+    },
+    {
+      "category": "director/teaching",
+      "first_frame": 4925,
+      "end_exclusive": 5199
+    },
+    {
+      "category": "director/people-final",
+      "first_frame": 6450,
+      "end_exclusive": 6660
+    },
+    {
+      "category": "director/people-final",
+      "first_frame": 6822,
+      "end_exclusive": 6987
+    },
+    {
+      "category": "director/people-final",
+      "first_frame": 6987,
+      "end_exclusive": 7257
+    },
+    {
+      "category": "director/people-final",
+      "first_frame": 7257,
+      "end_exclusive": 7587
+    },
+    {
+      "category": "archive",
+      "first_frame": 8130,
+      "end_exclusive": 8392
+    },
+    {
+      "category": "archive",
+      "first_frame": 8907,
+      "end_exclusive": 9078
+    },
+    {
+      "category": "archive",
+      "first_frame": 9767,
+      "end_exclusive": 10071
+    },
+    {
+      "category": "boat",
+      "first_frame": 10920,
+      "end_exclusive": 11340
+    },
+    {
+      "category": "boat",
+      "first_frame": 13680,
+      "end_exclusive": 14100
+    },
+    {
+      "category": "director/finish",
+      "first_frame": 19620,
+      "end_exclusive": 20130
+    }
+  ],
+  "frames_outside_edit_windows": 15505,
+  "whole_audio_sample_checksums": [
+    "137a50c29696f43007e5b2aa7e421866cb910310a90e91c8ea2846cafab47b02",
+    "70bf89dc6c34b4ef258c453ca6c49489e1efdbf5b8965065463c946d2269a8b3"
+  ],
+  "picture_checks": {
+    "director/open": {
+      "sampled_frames": 53,
+      "mean_dB": 42.19,
+      "minimum_dB": 39.67,
+      "worst_frame": 1177
+    },
+    "outside": {
+      "sampled_frames": 580,
+      "mean_dB": 43.49,
+      "minimum_dB": 37.5,
+      "worst_frame": 8737
+    },
+    "director/teaching": {
+      "sampled_frames": 77,
+      "mean_dB": 43.0,
+      "minimum_dB": 40.32,
+      "worst_frame": 5197
+    },
+    "director/people-final": {
+      "sampled_frames": 57,
+      "mean_dB": 40.34,
+      "minimum_dB": 35.09,
+      "worst_frame": 7447
+    },
+    "archive": {
+      "sampled_frames": 44,
+      "mean_dB": 40.37,
+      "minimum_dB": 35.06,
+      "worst_frame": 9787
+    },
+    "boat": {
+      "sampled_frames": 40,
+      "mean_dB": 40.18,
+      "minimum_dB": 36.39,
+      "worst_frame": 14099
+    },
+    "director/finish": {
+      "sampled_frames": 28,
+      "mean_dB": 43.58,
+      "minimum_dB": 39.47,
+      "worst_frame": 19747
+    }
+  },
+  "smaller_copy": {
+    "filename": "two-waters-share.mp4",
+    "bytes": 89281066,
+    "sha256": "175da271b85da79a08556a8544806e94a2f809924b20d0ca74ba61166dc6e769",
+    "repository_path": "cuts/two-waters-full/en/final/two-waters-share.mp4"
+  },
+  "release_tag": "two-waters-final-0176df55"
+}
