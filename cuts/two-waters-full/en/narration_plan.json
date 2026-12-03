@@ -4,166 +4,181 @@
   "speech": [
     {
       "id": "story",
-      "start": 215.65,
-      "end": 223.8,
-      "en": "Long before this recording, there was a story about a musician and the person who understood him.",
-      "zh": "早在这段录音出现之前，就有一个琴家与知音的故事。",
+      "start": 215.5,
+      "end": 225.4,
+      "en": "Picture the scene. Boya plucks a string. Across from him, Zhong Ziqi listens.",
+      "zh": "想象一下。伯牙拨响一根琴弦。对面坐着钟子期，正侧耳听。",
       "parts": [
         {
-          "spoken": "Long before this recording, there was a story about a musician and the person who understood him.",
-          "en": "Long before this recording, there was a story about a musician and the person who understood him.",
-          "zh": "早在这段录音出现之前，就有一个琴家与知音的故事。"
+          "spoken": "Picture the scene. 伯牙 plucks a string.",
+          "en": "Picture the scene. Boya plucks a string.",
+          "zh": "想象一下。伯牙拨响一根琴弦。"
+        },
+        {
+          "spoken": "Across from him, 钟子期 listens.",
+          "en": "Across from him, Zhong Ziqi listens.",
+          "zh": "对面坐着钟子期，正侧耳听。"
         }
       ]
     },
     {
       "id": "boya",
-      "start": 224,
-      "end": 230.75,
-      "en": "An old account tells the story, the Annals of Lü Buwei. At his qin, Boya is thinking of running water.",
-      "zh": "古书《吕氏春秋》记着这个故事。伯牙抚琴，心里想到了流水。",
+      "start": 225.8,
+      "end": 232.85,
+      "en": "As the tune turns, Boya pictures a river. Can the man across from him hear it?",
+      "zh": "曲调一转，伯牙心里想到了流水。对面的人，能听出来吗？",
       "parts": [
         {
-          "spoken": "An old account tells the story, 吕氏春秋.",
-          "en": "An old account tells the story, the Annals of Lü Buwei.",
-          "zh": "古书《吕氏春秋》记着这个故事。"
+          "spoken": "As the tune turns, 伯牙 pictures a river.",
+          "en": "As the tune turns, Boya pictures a river.",
+          "zh": "曲调一转，伯牙心里想到了流水。"
         },
         {
-          "spoken": "At his qin, 伯牙 is thinking of running water.",
-          "en": "At his qin, Boya is thinking of running water.",
-          "zh": "伯牙抚琴，心里想到了流水。"
+          "spoken": "Can the man across from him hear it?",
+          "en": "Can the man across from him hear it?",
+          "zh": "对面的人，能听出来吗？"
         }
       ]
     },
     {
       "id": "ziqi",
-      "start": 231,
-      "end": 240.8,
-      "en": "His listener, Zhong Ziqi, answers, “Vast and surging, like flowing water.”",
-      "zh": "听琴的钟子期答道：“汤汤乎若流水。”",
+      "start": 233.25,
+      "end": 241.75,
+      "en": "Then comes the answer: “Vast and surging, like flowing water.” A great rush of water.",
+      "zh": "钟子期开口了：“汤汤乎若流水。”好一股浩荡的水势。",
       "parts": [
         {
-          "spoken": "His listener, 钟子期, answers, “商商乎若流水.” Vast and surging, like flowing water.",
-          "en": "His listener, Zhong Ziqi, answers, “Vast and surging, like flowing water.”",
-          "zh": "听琴的钟子期答道：“汤汤乎若流水。”"
+          "spoken": "Then comes the answer: “商商乎若流水.”",
+          "en": "Then comes the answer: “Vast and surging, like flowing water.”",
+          "zh": "钟子期开口了：“汤汤乎若流水。”"
+        },
+        {
+          "spoken": "A great rush of water.",
+          "en": "A great rush of water.",
+          "zh": "好一股浩荡的水势。"
         }
       ]
     },
     {
       "id": "recognition",
-      "start": 241.05,
-      "end": 247.45,
-      "en": "He even catches the force of the water. The player knows he has been understood.",
-      "zh": "连水势的浩大都听出来了。伯牙知道，对面这个人听懂了。",
+      "start": 242.0,
+      "end": 247.8,
+      "en": "For a moment, two men share one river. A few notes carried it between them.",
+      "zh": "这一刻，两人心里有了同一条河。几声琴音，让两个人心意相通。",
       "parts": [
         {
-          "spoken": "He even catches the force of the water. The player knows he has been understood.",
-          "en": "He even catches the force of the water. The player knows he has been understood.",
-          "zh": "连水势的浩大都听出来了。伯牙知道，对面这个人听懂了。"
+          "spoken": "For a moment, two men share one river. A few notes carried it between them.",
+          "en": "For a moment, two men share one river. A few notes carried it between them.",
+          "zh": "这一刻，两人心里有了同一条河。几声琴音，让两个人心意相通。"
         }
       ]
     },
     {
       "id": "old_rolls",
-      "start": 247.7,
-      "end": 254.65,
-      "en": "Were those the very same sweeping strokes that Boya played?",
-      "zh": "伯牙当年弹的，就是刚才这几下滚拂吗？",
+      "start": 248.0,
+      "end": 253.95,
+      "en": "But look back at those hands. Which finger set that river moving?",
+      "zh": "再看那双手。是哪根手指，让这条河流动起来？",
       "parts": [
         {
-          "spoken": "Were those the very same sweeping strokes that 伯牙 played?",
-          "en": "Were those the very same sweeping strokes that Boya played?",
-          "zh": "伯牙当年弹的，就是刚才这几下滚拂吗？"
+          "spoken": "But look back at those hands. Which finger set that river moving?",
+          "en": "But look back at those hands. Which finger set that river moving?",
+          "zh": "再看那双手。是哪根手指，让这条河流动起来？"
         }
       ]
     },
     {
       "id": "what_survives",
-      "start": 254.8,
-      "end": 264.75,
-      "en": "The story preserves what one listener said. To trace what a player's hands did, we need a different kind of evidence: a score.",
-      "zh": "古书记下了听琴者说的话。要追查演奏者双手怎样动作，就得看另一类证据：琴谱。",
+      "start": 254.15,
+      "end": 264.9,
+      "en": "The Annals of Lü Buwei keeps the listener’s words. The sound itself is gone. To follow a player’s fingers, follow the ink.",
+      "zh": "《吕氏春秋》留下了听者的话。那一刻的琴声已经消散。想追到琴人的手指，就顺着纸上的墨迹走。",
       "parts": [
         {
-          "spoken": "The story preserves what one listener said.",
-          "en": "The story preserves what one listener said.",
-          "zh": "古书记下了听琴者说的话。"
+          "spoken": "吕氏春秋 keeps the listener’s words. The sound itself is gone.",
+          "en": "The Annals of Lü Buwei keeps the listener’s words. The sound itself is gone.",
+          "zh": "《吕氏春秋》留下了听者的话。那一刻的琴声已经消散。"
         },
         {
-          "spoken": "To trace what a player's hands did, we need a different kind of evidence: a score.",
-          "en": "To trace what a player's hands did, we need a different kind of evidence: a score.",
-          "zh": "要追查演奏者双手怎样动作，就得看另一类证据：琴谱。"
+          "spoken": "To follow a player’s fingers, follow the ink.",
+          "en": "To follow a player’s fingers, follow the ink.",
+          "zh": "想追到琴人的手指，就顺着纸上的墨迹走。"
         }
       ]
     },
     {
       "id": "first_score",
-      "start": 271.35,
-      "end": 279.8,
-      "en": "In 1425, Flowing Streams appears in a collection called the Shenqi Mipu.",
-      "zh": "1425年刊行的《神奇秘谱》，已经收有《流水》。",
+      "start": 271.1,
+      "end": 279.7,
+      "en": "1425. Open the pages of Shenqi Mipu. There it is: Flowing Streams.",
+      "zh": "一四二五年。翻开《神奇秘谱》。《流水》两个字，已经在这里了。",
       "parts": [
         {
-          "spoken": "In fourteen twenty-five, Flowing Streams appears in a collection called 神奇秘谱.",
-          "en": "In 1425, Flowing Streams appears in a collection called the Shenqi Mipu.",
-          "zh": "1425年刊行的《神奇秘谱》，已经收有《流水》。"
+          "spoken": "Fourteen twenty-five. Open the pages of 神奇秘谱.",
+          "en": "1425. Open the pages of Shenqi Mipu.",
+          "zh": "一四二五年。翻开《神奇秘谱》。"
+        },
+        {
+          "spoken": "There it is: Flowing Streams.",
+          "en": "There it is: Flowing Streams.",
+          "zh": "《流水》两个字，已经在这里了。"
         }
       ]
     },
     {
       "id": "hands_score",
-      "start": 280.05,
-      "end": 287,
-      "en": "The tablature shows where to place a finger, which string to sound, and how to set it ringing.",
-      "zh": "琴谱会告诉演奏者手指落在哪里，拨哪根弦，又怎样让它响起来。",
+      "start": 279.95,
+      "end": 286.98,
+      "en": "A finger lands here. This string answers. The signs tell the hands how to move.",
+      "zh": "手指落在这里，这根弦应声而响。这些谱字，指给琴人的手下一步怎么走。",
       "parts": [
         {
-          "spoken": "The tablature shows where to place a finger,",
-          "en": "The tablature shows where to place a finger,",
-          "zh": "琴谱会告诉演奏者手指落在哪里，"
+          "spoken": "A finger lands here. This string answers.",
+          "en": "A finger lands here. This string answers.",
+          "zh": "手指落在这里，这根弦应声而响。"
         },
         {
-          "spoken": "which string to sound, and how to set it ringing.",
-          "en": "which string to sound, and how to set it ringing.",
-          "zh": "拨哪根弦，又怎样让它响起来。"
+          "spoken": "The signs tell the hands how to move.",
+          "en": "The signs tell the hands how to move.",
+          "zh": "这些谱字，指给琴人的手下一步怎么走。"
         }
       ]
     },
     {
       "id": "zhang",
-      "start": 287.3,
+      "start": 287.15,
       "end": 296.8,
-      "en": "Four centuries later, a much longer sixth section emerged in Sichuan. The musician who passed it down was Zhang Kongshan.",
-      "zh": "四百多年后，四川传出一个大幅扩展第六段的版本。传下这一版本的琴家，名叫张孔山。",
+      "en": "Four centuries later, the trail leads to Sichuan. Zhang Kongshan passes down a much longer sixth section.",
+      "zh": "顺着线索走过四百年，到了四川。张孔山传下的版本里，第六段的急流长得多了。",
       "parts": [
         {
-          "spoken": "Four centuries later, a much longer sixth section emerged in 四川.",
-          "en": "Four centuries later, a much longer sixth section emerged in Sichuan.",
-          "zh": "四百多年后，四川传出一个大幅扩展第六段的版本。"
+          "spoken": "Four centuries later, the trail leads to 四川.",
+          "en": "Four centuries later, the trail leads to Sichuan.",
+          "zh": "顺着线索走过四百年，到了四川。"
         },
         {
-          "spoken": "The musician who passed it down was 张孔山.",
-          "en": "The musician who passed it down was Zhang Kongshan.",
-          "zh": "传下这一版本的琴家，名叫张孔山。"
+          "spoken": "张孔山 passes down a much longer sixth section.",
+          "en": "Zhang Kongshan passes down a much longer sixth section.",
+          "zh": "张孔山传下的版本里，第六段的急流长得多了。"
         }
       ]
     },
     {
       "id": "later_score",
-      "start": 297,
-      "end": 308.5,
-      "en": "In 1876, his version appeared in a collection called the Tianwenge Qinpu. Listen to the rush of strings late in that sixth section.",
-      "zh": "1876年刊行的《天闻阁琴谱》保存了这个版本。听听第六段后半，那阵急促的琴声。",
+      "start": 297.0,
+      "end": 307.85,
+      "en": "1876. Tianwenge Qinpu puts those sweeping strokes on paper. What does all that ink sound like? Listen.",
+      "zh": "一八七六年。《天闻阁琴谱》把这连串滚拂留在纸上。这么多墨迹，听起来是什么声音？听。",
       "parts": [
         {
-          "spoken": "In eighteen seventy-six, his version appeared in a collection called 天闻阁琴谱.",
-          "en": "In 1876, his version appeared in a collection called the Tianwenge Qinpu.",
-          "zh": "1876年刊行的《天闻阁琴谱》保存了这个版本。"
+          "spoken": "Eighteen seventy-six. 天闻阁琴谱 puts those sweeping strokes on paper.",
+          "en": "1876. Tianwenge Qinpu puts those sweeping strokes on paper.",
+          "zh": "一八七六年。《天闻阁琴谱》把这连串滚拂留在纸上。"
         },
         {
-          "spoken": "Listen to the rush of strings late in that sixth section.",
-          "en": "Listen to the rush of strings late in that sixth section.",
-          "zh": "听听第六段后半，那阵急促的琴声。"
+          "spoken": "What does all that ink sound like? Listen.",
+          "en": "What does all that ink sound like? Listen.",
+          "zh": "这么多墨迹，听起来是什么声音？听。"
         }
       ]
     },
